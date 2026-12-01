@@ -378,7 +378,11 @@
     }
   ],
   "redirects": {
-    "/us-clients/": "/about/"
+    "/us-clients/": "/about/",
+    "/tools/": "/services/",
+    "/tools/report-reconciliation/": "/services/reporting-automation/",
+    "/tools/customer-portal-permissions/": "/services/customer-portal-development/",
+    "/tools/employee-chatbot-evaluation/": "/services/employee-ai-chatbots/"
   },
   "workExamples": [
     "Moving reporting into a cloud warehouse",
