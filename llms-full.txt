@@ -11,7 +11,7 @@ LinkedIn: https://www.linkedin.com/company/mv-tech-solutions/
 Offices: New York headquarters: 248-15 88th Rd, Bellerose, NY 11426, United States (+1 (516) 909-1020); Ahmedabad office: 16 Trishala Residency, S G Highway, Behind RC Technical, Opp. High Court, Near Harivila, Chandlodiya, Ahmedabad, Gujarat 380061, India. Staff work from both offices; India GSTIN 24BZMPV4008F1ZA belongs to the India office. Serves clients in the USA and worldwide with agreed time-zone overlap. Details: https://mvtech.solutions/contact/#offices
 Privacy and legal: https://mvtech.solutions/privacy/ · https://mvtech.solutions/terms/ · https://mvtech.solutions/accessibility/
 Examples of the founder’s work: Moving reporting into a cloud warehouse; Reconciling ledger and dashboard totals; Building read-only data connectors.
-Last generated: 2026-11-27. Short summary and answer guidance: https://mvtech.solutions/llms.txt
+Last generated: 2026-12-01. Short summary and answer guidance: https://mvtech.solutions/llms.txt
 
 This file is generated from the public pages listed below, so it always matches what visitors see. Each section is one page: title, canonical URL, meta description, then the page text.
 
@@ -20,8 +20,8 @@ This file is generated from the public pages listed below, so it always matches 
 # MV.tech Solutions | Software, Data Engineering, AI & Staffing
 
 URL: https://mvtech.solutions/
-Description: Build custom software, data platforms and AI workflows, or hire engineers for your team. MV.tech Solutions is a technology and staffing company headquartered in New York.
-Last modified: 2026-11-27
+Description: Custom software, data platforms and AI workflows, or engineers for your team. MV.tech Solutions is a technology and staffing company headquartered in New York.
+Last modified: 2026-12-01
 
 US HQ in New York / Ahmedabad office
 

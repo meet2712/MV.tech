@@ -80,6 +80,7 @@ for (const file of files) {
   descriptions.add(description);
   assert.equal(all('h1').length, 1, `${file}: expected exactly one <h1>`);
   assert.equal(attr(one('link', 'rel', 'canonical'), 'href'), url, `${file}: wrong canonical`);
+  assert(html.includes("location.replace(location.pathname.replace(/index\\.html$/,'')"), `${file}: the /index.html address must resolve to the clean address`);
   assert.equal(attr(one('meta', 'property', 'og:url'), 'content'), url, `${file}: wrong og:url`);
   assert(!attr(one('meta', 'name', 'robots'), 'content')?.includes('noindex'), `${file}: page is blocked from indexing`);
   assert(one('main', 'id', 'main-content'), `${file}: <main id="main-content"> missing`);
@@ -251,6 +252,14 @@ assert(await exists('404.html'), '404.html must exist');
 const notFound = await readFile('404.html', 'utf8');
 checkAssetVersions(walk(parse(notFound)), '404.html');
 assert(notFound.includes('noindex'), '404.html must be noindex');
+// Old .html addresses from the pre-2026 site are forwarded by the 404 page (GitHub Pages cannot redirect them and a
+// root-level stub would shadow the clean route). Its list must match the public pages and the retired routes exactly.
+{
+  const forwarder = notFound.match(/var routes=(\[[^\]]*\]),moved=(\{[^}]*\})/);
+  assert(forwarder, '404.html must carry the old-address forwarder');
+  assert.deepEqual(new Set(JSON.parse(forwarder[1])), new Set([...routes].filter((route) => route !== '/')), '404.html forwarder routes differ from the public pages');
+  assert.deepEqual(JSON.parse(forwarder[2]), redirects, '404.html forwarder must know every retired route');
+}
 // 404.html is not covered by publicPages(), so check its own image references here (og:image, icons).
 for (const ref of new Set(notFound.match(/\/images\/[A-Za-z0-9._/-]+/g) ?? [])) {
   assert(await exists(ref.slice(1)), `404.html references a missing image: ${ref}`);

@@ -39,6 +39,12 @@ Sources: [Google AI search guidance](https://developers.google.com/search/docs/f
 5. Check the actual IndexNow workflow run and public key file. Submit new, changed or removed URLs once they are live. HTTP 200 means received; 202 means received with key validation pending. Neither proves indexing. Do not report a warning-only workflow as successful submission. [IndexNow protocol](https://www.indexnow.org/documentation)
 6. In the existing Search Console and Bing properties, confirm the sitemap and inspect priority URLs after a substantive release. Request indexing where supported; repeated requests cannot force crawl timing. Record the report date and URL-specific result separately from the deployment date.
 
+7. The published site is checked every day by the "Live site check" workflow (`npm run check:live`): every sitemap URL answers 200 with a self-canonical, the `www`/HTTP redirects and the 404 behave, crawler files are reachable and both certificates have more than two weeks left. A failed run emails the repository owner; read the log before changing anything.
+
+### Retired addresses
+
+GitHub Pages cannot issue redirects, and a root-level `<name>.html` file shadows the clean route `/<name>/`, so the build handles old addresses in three ways. Retired directory routes listed under `redirects` in `content/site.json` become noindex stub pages with a canonical and an instant refresh to the replacement. The pre-2026 `.html` addresses (`/faq.html`, `/services.html` and similar, which Bing still listed in December 2026) return 404 and the 404 page forwards the visitor to the replacement page. Every page sends `/index.html` and `/<route>/index.html` to the clean address, because Google had indexed `/index.html` next to the home page. Do not add root-level `.html` files to "fix" an old address.
+
 An excluded HTTP/`www` redirect or `/index.html` duplicate can be correct canonicalisation. Prioritise canonical service pages that remain discovered-but-not-indexed, failed fetches, accidental exclusions and broken redirects. Do not try to index every URL variant.
 
 ## Company name consistency

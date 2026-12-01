@@ -152,6 +152,11 @@ if (${JSON.stringify([new URL(origin).hostname, 'www.' + new URL(origin).hostnam
 }
 </script>`;
 
+// GitHub Pages serves /index.html and /<route>/index.html as copies of / and /<route>/ and cannot redirect them.
+// Google indexed /index.html next to the home page (Search Console, November 2026) although its canonical
+// pointed at "/". Sending the browser to the clean address makes the duplicate resolve the way a redirect would.
+const cleanAddress = `<script>if(/\\/index\\.html$/.test(location.pathname))location.replace(location.pathname.replace(/index\\.html$/,'')+location.search+location.hash);</script>`;
+
 // ---------------------------------------------------------------------------------------------
 // Structured data
 // ---------------------------------------------------------------------------------------------
@@ -249,6 +254,7 @@ function layout(page, { noindex = false } = {}) {
 <meta name="description" content="${h(page.description)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'}
 <link rel="canonical" href="${url}">
+${cleanAddress}
 ${page.route === '/' ? `<meta name="google-site-verification" content="${site.googleSiteVerification}">${site.bingSiteVerification ? `\n<meta name="msvalidate.01" content="${h(site.bingSiteVerification)}">` : ''}` : ''}
 <meta name="author" content="${h(page.kind === 'article' ? site.founder.name : site.name)}">
 <meta name="theme-color" content="#ffffff">
@@ -308,10 +314,14 @@ for (const page of pages) {
 }
 
 // 404 page (GitHub Pages serves /404.html for unknown routes).
+// The site used /about.html, /services.html, /faq.html and similar addresses until 2026. Bing still listed some of
+// them in December 2026, and a root-level <name>.html stub would shadow the clean route /<name>/ (see check-site.mjs),
+// so the 404 page itself sends an old .html address to the page that replaced it. Unknown addresses stay on the 404.
+const forwardOldAddresses = `<script>(function(){var routes=${JSON.stringify([...routes].filter((route) => route !== '/').sort())},moved=${JSON.stringify(site.redirects ?? {})};var path=location.pathname.toLowerCase().replace(/\\/index\\.html$/,'/');if(!/\\.html$/.test(path))return;var clean=path.replace(/\\.html$/,'/');var target=moved[clean]||(routes.indexOf(clean)>-1?clean:'');if(target)location.replace(target+location.search+location.hash);})();</script>`;
 await writeFile('404.html', layout({
   route: '/404.html', kind: 'page', name: 'Page not found', title: 'Page not found | MV.tech Solutions', description: 'The page you requested does not exist. Find MV.tech Solutions services, insights and contact details.',
   published: latest, modified: latest, ogTitle: 'Page not found', ogSlug: 'home',
-  body: `<main id="main-content"><section class="page-hero"><div class="container"><p class="eyebrow">404</p><h1>That page is not here.</h1><p class="lead">The address may have changed. These links cover most of what people look for.</p><div class="action-row"><a class="button-primary" href="/">Go to the homepage ${icon('arrow-right')}</a><a class="button-secondary" href="/services/">Browse services</a></div><div class="proof-links"><a href="/remote-consulting/">How we work across time zones</a><a href="/insights/">Insights</a><a href="/about/">About ${h(site.name)}</a><a href="/contact/">Contact</a></div></div></section></main>`,
+  body: `${forwardOldAddresses}<main id="main-content"><section class="page-hero"><div class="container"><p class="eyebrow">404</p><h1>That page is not here.</h1><p class="lead">The address may have changed. These links cover most of what people look for.</p><div class="action-row"><a class="button-primary" href="/">Go to the homepage ${icon('arrow-right')}</a><a class="button-secondary" href="/services/">Browse services</a></div><div class="proof-links"><a href="/remote-consulting/">How we work across time zones</a><a href="/insights/">Insights</a><a href="/about/">About ${h(site.name)}</a><a href="/contact/">Contact</a></div></div></section></main>`,
 }, { noindex: true }).replace(`<link rel="canonical" href="${origin}/404.html">\n`, ''));
 
 // Retired routes become small redirect pages, kept out of the sitemap and llms-full.txt.
