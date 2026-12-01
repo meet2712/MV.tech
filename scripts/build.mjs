@@ -320,7 +320,7 @@ ${isArticle ? `<meta property="article:published_time" content="${page.published
 <meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:image:alt" content="${h(page.ogTitle ?? page.name)} – ${h(site.name)}">
 <link rel="preload" href="/fonts/inter-latin-site.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${stylesheetUrl}">
+${page.route === '/' ? `<link rel="preload" href="/images/brand-monogram-light.svg" as="image" type="image/svg+xml">\n` : ''}<link rel="stylesheet" href="${stylesheetUrl}">
 <script src="${iconsUrl}" defer></script>
 <script src="${siteScriptUrl}" defer></script>
 <script type="application/ld+json">${jsonLd(schemaGraph(page))}</script>
