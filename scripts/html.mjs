@@ -80,7 +80,8 @@ export function htmlToText(html) {
       // Block children (a heading plus a paragraph inside a card-style list item) are joined with a separator.
       const parts = own.map((c) => textContent(c).replace(/\s+/g, ' ').trim()).filter(Boolean);
       const blocky = own.some((c) => c.tagName && BLOCK.has(c.tagName));
-      const text = blocky ? parts.join(' — ') : parts.join('').replace(/\s+/g, ' ').trim();
+      // Inline children keep the spaces between them: "<strong>Check.</strong> Each report" must not become "Check.Each report".
+      const text = blocky ? parts.join(' — ') : own.map((c) => textContent(c)).join('').replace(/\s+/g, ' ').trim();
       if (text) out.push((tag === 'dd' ? '  ' : '- ') + text);
       nested.forEach(visit);
       return;

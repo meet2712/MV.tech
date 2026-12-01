@@ -208,13 +208,13 @@ Company information
 - Founder
   Meet Vaghasia
 - Company profiles
-  LinkedIn·GoodFirms·Clutch
+  LinkedIn · GoodFirms · Clutch
 - India GSTIN
   24BZMPV4008F1ZA
 - Contact
   contact@mvtech.solutions
 - Phone
-  USA:+1 (516) 909-1020
+  USA: +1 (516) 909-1020
 Our offices
 
 ### Our US headquarters and India office.
@@ -337,11 +337,11 @@ Using the logo
 
 ### Five rules that cover almost every case.
 
-- Use the vector masters.They are the source of truth. The PNGs are for everyday work.
-- Match the logo to the background.Dark surfaces take the silver logo, white and pale surfaces the navy one.
-- When you cannot control the background,use a file ending-on-inkor-on-white. Each carries its own background and clear space.
-- Keep one dot of clear space.Nothing may enter the area around the logo equal to the teal dot's diameter.
-- MV never appears twice.The monogram is the letters M and V, and its dot is the full stop, so a lockup pairs the mark withtechonly, never with the full wordmark. Never retype the wordmark in a font.
+- Use the vector masters. They are the source of truth. The PNGs are for everyday work.
+- Match the logo to the background. Dark surfaces take the silver logo, white and pale surfaces the navy one.
+- When you cannot control the background, use a file ending -on-ink or -on-white. Each carries its own background and clear space.
+- Keep one dot of clear space. Nothing may enter the area around the logo equal to the teal dot's diameter.
+- MV never appears twice. The monogram is the letters M and V, and its dot is the full stop, so a lockup pairs the mark with tech only, never with the full wordmark. Never retype the wordmark in a font.
 Do not stretch, rotate, recolour or add effects to the logo, and do not place it on a busy or low-contrast area. The guidelines in the download show the misuses in full.
 
 Writing the name. The company name is MV.tech Solutions, written in full wherever it appears in text. The logo artwork reads MV.tech; use it as supplied and do not retype it. Do not add Inc. or LLC to the name.
@@ -1592,8 +1592,8 @@ Four routes for a US company adding engineers in India
 
 Use staff augmentation or an employer of record. In both, a company in India is the legal employer and handles payroll, statutory benefits and local tax, so you are not directing self-employed individuals as if they were staff.
 
-- Choose staff augmentationwhen you want the supplier to provide and vet the engineers, cover absences and replace someone who is not working out. You direct the priorities and the supplier remains responsible for its people.
-- Choose an employer of recordwhen you have already found the person you want and need a compliant way to employ them.
+- Choose staff augmentation when you want the supplier to provide and vet the engineers, cover absences and replace someone who is not working out. You direct the priorities and the supplier remains responsible for its people.
+- Choose an employer of record when you have already found the person you want and need a compliant way to employ them.
 Either way, put the overlap in the contract. A typical arrangement with US Eastern time is 9:00 am to 1:00 pm Eastern, which is evening in India, so make sure the engineers have agreed to those hours.
 
 ### When does a contractor start to look like an employee?
@@ -1610,9 +1610,9 @@ If a contractor is treated as an employee, the company can face claims for emplo
 
 Do not assume you do. In general, an employer owns work an employee creates in the course of the job, while an independent contractor keeps the copyright in what they write unless it is assigned in writing.
 
-- With a contractor,the agreement should assign all work product to your company in writing, and state that the assignment is permanent and worldwide. Indian copyright law can apply default limits on duration and territory when an assignment is silent on them.
-- With an EOR or a services company,you need two links in the chain: the engineer assigns their work to the employer, and the employer assigns it to you. Ask to see that both are in place.
-- In every case,add confidentiality terms and keep the code in repositories your company owns from the first day.
+- With a contractor, the agreement should assign all work product to your company in writing, and state that the assignment is permanent and worldwide. Indian copyright law can apply default limits on duration and territory when an assignment is silent on them.
+- With an EOR or a services company, you need two links in the chain: the engineer assigns their work to the employer, and the employer assigns it to you. Ask to see that both are in place.
+- In every case, add confidentiality terms and keep the code in repositories your company owns from the first day.
 
 ### What about tax and a permanent establishment?
 
@@ -1632,10 +1632,10 @@ Raise sector rules early. Health data under HIPAA, financial data and some state
 
 ### How should you choose?
 
-- A defined project with an end date:a contractor or a scoped project with a services company.
-- One or two engineers for months, working under your direction:staff augmentation, or an EOR if you have already chosen the person.
-- A team of several engineers with a mix of skills:staff augmentation or a dedicated team from one supplier, so continuity and replacement are their responsibility.
-- A permanent team that will keep growing:start with staff augmentation or an EOR, and consider a subsidiary when the team is large enough to justify the setup and compliance work.
+- A defined project with an end date: a contractor or a scoped project with a services company.
+- One or two engineers for months, working under your direction: staff augmentation, or an EOR if you have already chosen the person.
+- A team of several engineers with a mix of skills: staff augmentation or a dedicated team from one supplier, so continuity and replacement are their responsibility.
+- A permanent team that will keep growing: start with staff augmentation or an EOR, and consider a subsidiary when the team is large enough to justify the setup and compliance work.
 
 ### Frequently asked questions
 
@@ -1844,21 +1844,21 @@ How common warehouse features map to Snowflake
 
 ### How do you migrate a data warehouse to Snowflake, step by step?
 
-- Inventory what exists.List the tables with their sizes and row counts, the ETL jobs and schedules, the stored procedures, the reports and their owners, and the users and roles. Query logs show which tables and reports are still used. Those that are not do not need to move.
-- Decide what moves first and what gets redesigned.Lift and shift keeps the table structures and gets you off the old platform sooner. A redesign fixes the model and takes longer. A common compromise is to move structures as they are, then remodel one subject area at a time.
-- Convert schemas and SQL.Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake stores unquoted names in upper case. Translate dialect-specific functions. Snowflake’s SnowConvert tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.
-- Load history.Export tables to compressed Parquet or CSV files in cloud storage, create a stage and load them with COPY INTO. Load the largest tables in date ranges so that a failure repeats only one range. Record row counts and control totals for every load.
-- Rebuild the pipelines.Point ingestion at Snowflake using batch loads, Snowpipe for files that arrive continuously, or the ELT tool you already use. Then rebuild the transformations in dependency order and schedule them with tasks, dbt or your orchestrator.
-- Run old and new in parallel.For at least one full reporting cycle, usually a month-end, load both warehouses from the same sources and compare them every day.
-- Cut over report by report.Switch a report when its totals match and its owner has signed off. Keep the old warehouse read-only for an agreed period, then switch it off.
+- Inventory what exists. List the tables with their sizes and row counts, the ETL jobs and schedules, the stored procedures, the reports and their owners, and the users and roles. Query logs show which tables and reports are still used. Those that are not do not need to move.
+- Decide what moves first and what gets redesigned. Lift and shift keeps the table structures and gets you off the old platform sooner. A redesign fixes the model and takes longer. A common compromise is to move structures as they are, then remodel one subject area at a time.
+- Convert schemas and SQL. Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake stores unquoted names in upper case. Translate dialect-specific functions. Snowflake’s SnowConvert tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.
+- Load history. Export tables to compressed Parquet or CSV files in cloud storage, create a stage and load them with COPY INTO. Load the largest tables in date ranges so that a failure repeats only one range. Record row counts and control totals for every load.
+- Rebuild the pipelines. Point ingestion at Snowflake using batch loads, Snowpipe for files that arrive continuously, or the ELT tool you already use. Then rebuild the transformations in dependency order and schedule them with tasks, dbt or your orchestrator.
+- Run old and new in parallel. For at least one full reporting cycle, usually a month-end, load both warehouses from the same sources and compare them every day.
+- Cut over report by report. Switch a report when its totals match and its owner has signed off. Keep the old warehouse read-only for an agreed period, then switch it off.
 
 ### How do you prove the Snowflake numbers match?
 
 Compare the two warehouses at three levels, from the cheapest check to the one people care about.
 
-- Row countsfor each table and each load date.
-- Control totals:sums of the key amounts and counts of distinct keys by period.
-- Report figures:the numbers on the reports people use, such as month-end revenue by entity, agreed with the old report for closed periods.
+- Row counts for each table and each load date.
+- Control totals: sums of the key amounts and counts of distinct keys by period.
+- Report figures: the numbers on the reports people use, such as month-end revenue by entity, agreed with the old report for closed periods.
 Inside Snowflake, the HASH_AGG function returns one fingerprint for a whole table, which is a quick way to confirm that two Snowflake copies are identical after a reload. Between platforms, rely on counts and totals, because hash functions differ from one system to another.
 
 Keep a log of every difference. Some are improvements, such as a duplicate removed or a rounding error fixed. Each one needs a reason and the name of the report owner who accepted it. The same method is described in our guide to checking a reporting migration.
@@ -1867,11 +1867,11 @@ Keep a log of every difference. Some are improvements, such as a duplicate remov
 
 Snowflake charges for compute while a virtual warehouse is running, by the second with a one-minute minimum each time it resumes, and for compressed storage by the month. Compute is usually the larger part, and it is the part you control.
 
-- Auto-suspend every warehouseafter a minute or two of inactivity, with auto-resume on.
-- Start with small warehousesand increase the size only when a specific workload needs it.
-- Set resource monitorsthat alert, then suspend a warehouse, at a credit limit.
-- Give each workload its own warehouseso you can see what loading, transformation and BI each cost.
-- Budget for the overlap.During the parallel run you pay for both platforms, so agree its length in advance.
+- Auto-suspend every warehouse after a minute or two of inactivity, with auto-resume on.
+- Start with small warehouses and increase the size only when a specific workload needs it.
+- Set resource monitors that alert, then suspend a warehouse, at a credit limit.
+- Give each workload its own warehouse so you can see what loading, transformation and BI each cost.
+- Budget for the overlap. During the parallel run you pay for both platforms, so agree its length in advance.
 
 ### Snowflake cutover checklist
 
@@ -1887,11 +1887,11 @@ Snowflake charges for compute while a virtual warehouse is running, by the secon
 
 ### Common mistakes in a Snowflake migration
 
-- Converting procedures line by line.Row-by-row loops that were tolerable on the old server are slow and expensive in Snowflake. Rewrite them as set-based SQL.
-- Moving everything.Unused tables and reports add conversion and testing work for no benefit.
-- Skipping the parallel runto save a month of double running costs. Differences then surface in front of the people who use the reports.
-- One large warehouse for every workload,left running. Costs rise and nobody can tell which workload caused them.
-- Assuming constraints still protect the data.Without tests, duplicates arrive silently.
+- Converting procedures line by line. Row-by-row loops that were tolerable on the old server are slow and expensive in Snowflake. Rewrite them as set-based SQL.
+- Moving everything. Unused tables and reports add conversion and testing work for no benefit.
+- Skipping the parallel run to save a month of double running costs. Differences then surface in front of the people who use the reports.
+- One large warehouse for every workload, left running. Costs rise and nobody can tell which workload caused them.
+- Assuming constraints still protect the data. Without tests, duplicates arrive silently.
 
 ### Frequently asked questions
 
@@ -1995,9 +1995,9 @@ India Standard Time is 9.5 hours ahead of US Eastern in summer and 10.5 in winte
 
 India, in most comparisons of the same role and seniority. Published rate surveys differ and change every year, so compare written quotes for the same role instead of relying on averages. Add the costs that do not appear in a rate:
 
-- Your own time.A team with less overlap needs better written requirements and more deliberate reviews.
-- Seniority.A lower rate for a less experienced engineer is not a saving if your leads spend the difference supervising.
-- Structure.Hiring across three Latin American countries can mean three sets of contracts, payroll providers or vendors.
+- Your own time. A team with less overlap needs better written requirements and more deliberate reviews.
+- Seniority. A lower rate for a less experienced engineer is not a saving if your leads spend the difference supervising.
+- Structure. Hiring across three Latin American countries can mean three sets of contracts, payroll providers or vendors.
 What drives the price of an India team is set out in our guide to what a remote data engineering team from India costs.
 
 ### Which is faster to hire in?
@@ -2249,13 +2249,13 @@ How BigQuery differs from a traditional data warehouse
 
 ### How do you migrate a data warehouse to BigQuery, step by step?
 
-- Assess the current warehouse.Google’s migration assessment reads metadata and query logs from sources such as Teradata and Amazon Redshift and reports what is used. For other sources, build the inventory yourself: tables and sizes, jobs, reports and the queries that run most often.
-- Design the target.Decide the projects and datasets, commonly separate layers for raw, modeled and reporting data. Choose the dataset location. For each large table, choose a partition column and clustering columns from how it is actually queried.
-- Set access and cost limits before loading.Grant roles at project or dataset level, add row-level and column-level security where the data requires it, and put query limits in place while the only users are the migration team.
-- Translate the SQL.The batch SQL translator converts scripts to GoogleSQL in bulk, and the interactive translator handles single queries. Review procedural code, date and time functions, implicit type conversions and anything that depended on case-insensitive comparison, because BigQuery compares strings case-sensitively by default.
-- Load history.Export tables to Cloud Storage as Parquet or Avro and run load jobs, or use the BigQuery Data Transfer Service to move data from Amazon Redshift or Teradata. Load in date ranges and record row counts and control totals for each range.
-- Rebuild the pipelines.Point ingestion at BigQuery with your ELT tool, the Data Transfer Service or the Storage Write API for streaming. Rebuild transformations with scheduled queries, Dataform or dbt, and orchestrate them with Cloud Composer or the scheduler you already run.
-- Run in parallel, then cut over.Load both warehouses from the same sources through a full reporting cycle. Switch each report when its totals match and its owner signs off, keep the old warehouse read-only for an agreed period, then switch it off.
+- Assess the current warehouse. Google’s migration assessment reads metadata and query logs from sources such as Teradata and Amazon Redshift and reports what is used. For other sources, build the inventory yourself: tables and sizes, jobs, reports and the queries that run most often.
+- Design the target. Decide the projects and datasets, commonly separate layers for raw, modeled and reporting data. Choose the dataset location. For each large table, choose a partition column and clustering columns from how it is actually queried.
+- Set access and cost limits before loading. Grant roles at project or dataset level, add row-level and column-level security where the data requires it, and put query limits in place while the only users are the migration team.
+- Translate the SQL. The batch SQL translator converts scripts to GoogleSQL in bulk, and the interactive translator handles single queries. Review procedural code, date and time functions, implicit type conversions and anything that depended on case-insensitive comparison, because BigQuery compares strings case-sensitively by default.
+- Load history. Export tables to Cloud Storage as Parquet or Avro and run load jobs, or use the BigQuery Data Transfer Service to move data from Amazon Redshift or Teradata. Load in date ranges and record row counts and control totals for each range.
+- Rebuild the pipelines. Point ingestion at BigQuery with your ELT tool, the Data Transfer Service or the Storage Write API for streaming. Rebuild transformations with scheduled queries, Dataform or dbt, and orchestrate them with Cloud Composer or the scheduler you already run.
+- Run in parallel, then cut over. Load both warehouses from the same sources through a full reporting cycle. Switch each report when its totals match and its owner signs off, keep the old warehouse read-only for an agreed period, then switch it off.
 
 ### How do you keep BigQuery costs under control?
 
@@ -2277,18 +2277,18 @@ Use the same three levels as any warehouse migration: row counts by partition, c
 
 When totals differ, these are the usual causes:
 
-- Time zones.A BigQuery TIMESTAMP is a point in time in UTC, and a DATETIME has no time zone. Daily totals shift if a source column stored local time.
-- Numeric types.Use NUMERIC for money, not FLOAT64. Floating-point totals drift by small amounts that grow with volume.
-- Text comparison.Joins and filters that matched regardless of case, or ignored trailing spaces, in the old warehouse may not match in BigQuery.
-- Duplicates.Keys are not enforced, so a rerun load can insert the same rows twice unless the pipeline prevents it.
+- Time zones. A BigQuery TIMESTAMP is a point in time in UTC, and a DATETIME has no time zone. Daily totals shift if a source column stored local time.
+- Numeric types. Use NUMERIC for money, not FLOAT64. Floating-point totals drift by small amounts that grow with volume.
+- Text comparison. Joins and filters that matched regardless of case, or ignored trailing spaces, in the old warehouse may not match in BigQuery.
+- Duplicates. Keys are not enforced, so a rerun load can insert the same rows twice unless the pipeline prevents it.
 
 ### Common mistakes in a BigQuery migration
 
-- Copying the old design unchanged.Large tables without partitions make every query scan the full history.
-- Opening access before limits are set.One exploratory query on a large table can cost more than a month of planned usage.
-- Creating datasets in the wrong location.If data must stay in a particular country or region, that has to be decided before the first load.
-- Trusting translated SQL without tests.Translation preserves syntax more reliably than meaning.
-- Skipping the parallel run.It is the only stage that shows whether the reports still agree.
+- Copying the old design unchanged. Large tables without partitions make every query scan the full history.
+- Opening access before limits are set. One exploratory query on a large table can cost more than a month of planned usage.
+- Creating datasets in the wrong location. If data must stay in a particular country or region, that has to be decided before the first load.
+- Trusting translated SQL without tests. Translation preserves syntax more reliably than meaning.
+- Skipping the parallel run. It is the only stage that shows whether the reports still agree.
 
 ### Frequently asked questions
 
@@ -2375,20 +2375,20 @@ A spreadsheet has become a system of record when a figure in it cannot be rebuil
 
 The usual signals:
 
-- Typed-in adjustments.Someone overwrites a cell each month because the source is known to be wrong, and the correction exists nowhere else.
-- Versioned filenames.A file calledreport_final_v3.xlsxis a change log without the log.
-- Lookups into other spreadsheets.A VLOOKUP into a file on a shared drive is a dependency on an undocumented table.
-- Two numbers for the same thing.The dashboard says one figure, the board pack another, and the spreadsheet is the one people believe.
+- Typed-in adjustments. Someone overwrites a cell each month because the source is known to be wrong, and the correction exists nowhere else.
+- Versioned filenames. A file called report_final_v3.xlsx is a change log without the log.
+- Lookups into other spreadsheets. A VLOOKUP into a file on a shared drive is a dependency on an undocumented table.
+- Two numbers for the same thing. The dashboard says one figure, the board pack another, and the spreadsheet is the one people believe.
 Each is a reason to treat the spreadsheet as a legacy system with an undocumented data model.
 
 ### Where are the sources and the rules hiding?
 
 The sources are usually a handful of systems behind the export buttons, and the rules are in the formulas, the pivot filters and the adjustments people apply by hand. More of this discovery happens in conversation than in a database catalog.
 
-- Trace each tab backwards.Who pastes into it, from which system, with which filters and date range.
-- Read the formulas as transformation rules.Nested IFs that map codes to categories, SUMIFS with hard-coded dates. Each needs a name, an owner and a test.
-- Collect the rules in people's heads."We always exclude the intercompany entities." Write them down verbatim, then make them precise.
-- Find the mapping tables hiding in tabs.Cost-center hierarchies, region lists, owner assignments. These become dimension tables, each with an owner.
+- Trace each tab backwards. Who pastes into it, from which system, with which filters and date range.
+- Read the formulas as transformation rules. Nested IFs that map codes to categories, SUMIFS with hard-coded dates. Each needs a name, an owner and a test.
+- Collect the rules in people's heads. "We always exclude the intercompany entities." Write them down verbatim, then make them precise.
+- Find the mapping tables hiding in tabs. Cost-center hierarchies, region lists, owner assignments. These become dimension tables, each with an owner.
 The output is a rule register: one row per rule, where it lives today, what it does, who decides it and a worked example from a recent month. Both sides sign it off before anything is built.
 
 ### What order should the work happen in?
@@ -2769,16 +2769,16 @@ By Meet Vaghasia, Founder & Lead Engineer · Published October 12, 2026 · Updat
 
 In brief
 
-- If asupplier statementdiffers from Business Central, compare both balances for the same vendor, currency and closing date. Then match the documents behind the difference.
-- If Business Central agrees with the supplier and thewarehouse still disagrees, trace the entries from the ledger to the report. Check posting dates, amounts, reversals and the last successful refresh.
+- If a supplier statement differs from Business Central, compare both balances for the same vendor, currency and closing date. Then match the documents behind the difference.
+- If Business Central agrees with the supplier and the warehouse still disagrees, trace the entries from the ledger to the report. Check posting dates, amounts, reversals and the last successful refresh.
 
 ### How do you reconcile a supplier statement in Business Central?
 
 Business Central calls suppliers vendors, so supplier statement reconciliation and vendor statement reconciliation are the same task: agreeing the balance a supplier says you owe with the balance on that vendor’s ledger. Work through three steps.
 
-- Start with one vendor and one statement date.In Business Central, run Vendor – Detail Trial Balance (report 304). Filter to the vendor and the statement period. Use the currency on the statement and compare the opening balances first. If they already differ, go back to the last agreed balance.Microsoft’s guide to the vendor report.
-- Match each invoice, credit and payment.Put the supplier’s document reference beside the external document number or payment reference in Business Central. Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice.How Business Central applies vendor entries.
-- Explain what remains.For each unmatched line, keep the reference, both dates, the amount in the statement currency and who will follow up. A missing invoice needs a copy from the supplier. A payment in transit needs its bank reference and clearing date. Recheck each item on the next statement.
+- Start with one vendor and one statement date. In Business Central, run Vendor – Detail Trial Balance (report 304). Filter to the vendor and the statement period. Use the currency on the statement and compare the opening balances first. If they already differ, go back to the last agreed balance. Microsoft’s guide to the vendor report.
+- Match each invoice, credit and payment. Put the supplier’s document reference beside the external document number or payment reference in Business Central. Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice. How Business Central applies vendor entries.
+- Explain what remains. For each unmatched line, keep the reference, both dates, the amount in the statement currency and who will follow up. A missing invoice needs a copy from the supplier. A payment in transit needs its bank reference and clearing date. Recheck each item on the next statement.
 
 #### A credit that crosses month-end
 
@@ -2838,13 +2838,13 @@ Finance will sometimes need a figure the ledger does not yet reflect, such as a 
 
 Ask for the control-total comparison for the most recent closed month, and ask which date field the periods are built on. If the first answer is a shrug and the second is unclear, the dashboard is not ready for decisions.
 
-- Closed-month totalsfor every account match the Business Central trial balance exactly, on a posting-date basis.
-- Entry countsper account and month match, catching missing rows that net to zero.
-- Reversalsare either both present or both excluded, and the rule is written down.
-- Dimensionscome from the posted dimension set, so history does not move when a code is renamed.
-- Amountssit in an exact-decimal column with no floating-point step in between.
-- The last extract timeis visible, with a note on whether the period is closed.
-- Overridesare listed where a reviewer can see them, with the reason for each.
+- Closed-month totals for every account match the Business Central trial balance exactly, on a posting-date basis.
+- Entry counts per account and month match, catching missing rows that net to zero.
+- Reversals are either both present or both excluded, and the rule is written down.
+- Dimensions come from the posted dimension set, so history does not move when a code is renamed.
+- Amounts sit in an exact-decimal column with no floating-point step in between.
+- The last extract time is visible, with a note on whether the period is closed.
+- Overrides are listed where a reviewer can see them, with the reason for each.
 
 ### What is a sensible first milestone?
 
@@ -2925,10 +2925,10 @@ By Meet Vaghasia, Founder & Lead Engineer · Published September 10, 2026 · Upd
 
 In brief
 
-- Choose ascoped projectwhen the outcome is clear and you want someone else accountable for delivering it.
-- Choosestaff augmentationwhen the work is ongoing or still taking shape and you want senior capacity working under your own direction.
-- Choosepermanent recruitmentwhen the role will exist for years and belongs inside your organization.
-- Compare both proposals against the same deliverable, including the time your own team will spend. See theeight-week cost example.
+- Choose a scoped project when the outcome is clear and you want someone else accountable for delivering it.
+- Choose staff augmentation when the work is ongoing or still taking shape and you want senior capacity working under your own direction.
+- Choose permanent recruitment when the role will exist for years and belongs inside your organization.
+- Compare both proposals against the same deliverable, including the time your own team will spend. See the eight-week cost example.
 Perhaps you have a warehouse migration to finish and a data platform to run afterward. One of those jobs has a finish line. The other needs someone to own it each month. That difference changes what you should ask a supplier to price.
 
 ### The three models, defined
@@ -2976,9 +2976,9 @@ The project quote starts $1,000 higher and costs $500 less once you include inte
 
 The comparison works the same way whatever the specialism. In consulting, the supplier is accountable for an agreed outcome. In staff augmentation, you direct the people and own the outcome yourself.
 
-- IT consulting vs staff augmentation.Consulting delivers an assessed system, a plan or a finished piece of work against a scope. Staff augmentation adds engineers or administrators to a team you already manage.
-- AI consulting vs staff augmentation.Choose consulting when you still need to decide which use case is worth building and how it will be evaluated. Choose augmentation when your team has designed the system and needs an AI engineer to build it under your direction.
-- Cloud consulting vs staff augmentation.Choose consulting for an architecture decision, a migration plan or a cost review. Choose augmentation for ongoing platform work that your leads will prioritize week by week.
+- IT consulting vs staff augmentation. Consulting delivers an assessed system, a plan or a finished piece of work against a scope. Staff augmentation adds engineers or administrators to a team you already manage.
+- AI consulting vs staff augmentation. Choose consulting when you still need to decide which use case is worth building and how it will be evaluated. Choose augmentation when your team has designed the system and needs an AI engineer to build it under your direction.
+- Cloud consulting vs staff augmentation. Choose consulting for an architecture decision, a migration plan or a cost review. Choose augmentation for ongoing platform work that your leads will prioritize week by week.
 The two can follow each other. A short consulting engagement settles the scope and architecture, and one of the same engineers then stays on as augmented capacity for the build.
 
 ### How to decide
@@ -2997,10 +2997,10 @@ A project has a natural end and clear acceptance, which limits the downside. Aug
 
 ### Common mistakes
 
-- Buying a project when you need a team.Fixed scopes fight with emerging requirements. If the roadmap is uncertain, embed people instead.
-- Buying "staff augmentation" that is really outsourcing.If you never meet the engineers and cannot direct them, it is not augmentation, whatever the contract says.
-- Hiring permanently for a temporary spike.Six months of intense delivery followed by maintenance is a job for consultants, not a new headcount line.
-- Treating recruitment and consulting as interchangeable.They have different scopes, fees and obligations. A good partner will tell you which one you are actually asking for.
+- Buying a project when you need a team. Fixed scopes fight with emerging requirements. If the roadmap is uncertain, embed people instead.
+- Buying "staff augmentation" that is really outsourcing. If you never meet the engineers and cannot direct them, it is not augmentation, whatever the contract says.
+- Hiring permanently for a temporary spike. Six months of intense delivery followed by maintenance is a job for consultants, not a new headcount line.
+- Treating recruitment and consulting as interchangeable. They have different scopes, fees and obligations. A good partner will tell you which one you are actually asking for.
 
 ### Combining the models
 
@@ -3090,10 +3090,10 @@ Companies hesitate about remote teams in India for one reason more than any othe
 
 India Standard Time is UTC+5:30 all year; India does not observe daylight saving. That places an Indian working day roughly like this relative to other regions:
 
-- United Kingdom and Europe:India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.
-- North America:India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting around midday IST, to cover the US morning.
-- Gulf:India is only 1.5 hours ahead of Dubai. Overlap is almost the whole day.
-- Asia-Pacific:India is 2.5 hours behind Singapore and 4.5 to 5.5 hours behind Sydney, so Australian afternoons coincide with Indian mornings.
+- United Kingdom and Europe: India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.
+- North America: India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting around midday IST, to cover the US morning.
+- Gulf: India is only 1.5 hours ahead of Dubai. Overlap is almost the whole day.
+- Asia-Pacific: India is 2.5 hours behind Singapore and 4.5 to 5.5 hours behind Sydney, so Australian afternoons coincide with Indian mornings.
 The practical conclusion: a team in India can give a European client a half-day of overlap without any adjustment, and can give an American client three to four hours every morning by shifting its day. It cannot give a single client both a full US afternoon and a full Australian morning with the same people, and any vendor who implies otherwise is describing something other than a normal working week.
 
 ### Typical overlap windows
@@ -3131,11 +3131,11 @@ Decide when changes may reach production and who must be awake when they do. A t
 
 ### Async habits that actually work
 
-- Written standups.Three lines per person, posted before the client's day begins: done, next, blocked. Ten minutes of reading replaces a meeting nobody wanted at 7:00 am.
-- Recorded demos.A five-minute screen recording of a working feature, shared in the channel, lets stakeholders review at their convenience and reply with timestamps.
-- Pull requests that explain themselves.What changed, why, how it was tested, what to look at first. Reviews then happen across the time gap instead of waiting for a call.
-- Handover notes at the end of each day.Where things stand, what was decided, what needs an answer. The other side starts its morning informed rather than guessing.
-- One synchronous ritual that never moves.A weekly review inside the window, with a demo and a look at the plan. Everything else can flex; this cannot.
+- Written standups. Three lines per person, posted before the client's day begins: done, next, blocked. Ten minutes of reading replaces a meeting nobody wanted at 7:00 am.
+- Recorded demos. A five-minute screen recording of a working feature, shared in the channel, lets stakeholders review at their convenience and reply with timestamps.
+- Pull requests that explain themselves. What changed, why, how it was tested, what to look at first. Reviews then happen across the time gap instead of waiting for a call.
+- Handover notes at the end of each day. Where things stand, what was decided, what needs an answer. The other side starts its morning informed rather than guessing.
+- One synchronous ritual that never moves. A weekly review inside the window, with a demo and a look at the plan. Everything else can flex; this cannot.
 
 ### What should still be synchronous
 
@@ -3143,10 +3143,10 @@ Discovery conversations, design decisions with real trade-offs, incident respons
 
 ### Warning signs when evaluating a remote vendor
 
-- "We provide 24/7 support"from a team of five. Ask who exactly is awake at 3:00 am your time and what they are authorized to do.
-- No named engineersbefore signing. If you cannot meet the people who will do the work, you are buying a promise, not a team.
-- A dedicated account manageras the main contact. Useful in a large program, but for a small engagement it usually means the engineers are somewhere behind a wall.
-- Vague overlap."We adjust to your time zone" without hours attached is a sentence, not a commitment.
+- "We provide 24/7 support" from a team of five. Ask who exactly is awake at 3:00 am your time and what they are authorized to do.
+- No named engineers before signing. If you cannot meet the people who will do the work, you are buying a promise, not a team.
+- A dedicated account manager as the main contact. Useful in a large program, but for a small engagement it usually means the engineers are somewhere behind a wall.
+- Vague overlap. "We adjust to your time zone" without hours attached is a sentence, not a commitment.
 
 ### Which hours are included in the quote?
 
@@ -3228,11 +3228,11 @@ Search for the cost of an offshore data team in India and the first answer is us
 
 Five variables set the price: seniority, engagement shape, scope, overlap hours and support. A quote that gives a number without stating all five is a guess with a currency symbol in front of it.
 
-- Seniority.A senior engineer who designs the model, writes the checks and reviews others' work costs more per hour than a mid-level engineer building to a specification, and usually less per finished outcome.
-- Engagement shape.Hourly time, a retainer for a named person, a pod of a lead plus two or three engineers, or a fixed-scope project each price differently. See theengagement-model comparison.
-- Scope.Source count, access complexity, historical volume, transformation rules, freshness requirements and how many dashboards depend on the result.
-- Overlap hours.A standard Indian working day already covers most of the UK and European morning. Covering US mornings means shifting the team's day; a full US afternoon is unrealistic in a normal week. Thetime zone overlap guidegives realistic windows.
-- Support.Build-and-hand-over is one price. Monitoring, maintenance, named out-of-hours response and agreed fix times are another, and should be written down.
+- Seniority. A senior engineer who designs the model, writes the checks and reviews others' work costs more per hour than a mid-level engineer building to a specification, and usually less per finished outcome.
+- Engagement shape. Hourly time, a retainer for a named person, a pod of a lead plus two or three engineers, or a fixed-scope project each price differently. See the engagement-model comparison.
+- Scope. Source count, access complexity, historical volume, transformation rules, freshness requirements and how many dashboards depend on the result.
+- Overlap hours. A standard Indian working day already covers most of the UK and European morning. Covering US mornings means shifting the team's day; a full US afternoon is unrealistic in a normal week. The time zone overlap guide gives realistic windows.
+- Support. Build-and-hand-over is one price. Monitoring, maintenance, named out-of-hours response and agreed fix times are another, and should be written down.
 
 ### Why is a team in India cheaper, and where does the saving come from?
 
@@ -3263,21 +3263,21 @@ Three different things are measured here: consultancy billing rates, freelance r
 
 Put every quote on the same basis: the same written scope, the same named seniority, the same overlap window and the same support terms, then convert each to a monthly cost at the capacity you will actually use. An hourly rate on its own compares nothing.
 
-- Fix the scope in writingand send the same document to every vendor.
-- Ask who, by name and level."A senior engineer" means little until you know whether that person designs the model or only builds to it.
-- State the overlap window in your local timeand ask each vendor to price it. Nearshore may win on overlap and lose on seniority; India may be the reverse.
-- List what is included:testing, reconciliation against today's numbers, documentation, handover, monitoring and post-launch fixes.
-- Convert to a monthly figureat the hours you will use, including minimum commitments, ramp-up and notice terms.
+- Fix the scope in writing and send the same document to every vendor.
+- Ask who, by name and level. "A senior engineer" means little until you know whether that person designs the model or only builds to it.
+- State the overlap window in your local time and ask each vendor to price it. Nearshore may win on overlap and lose on seniority; India may be the reverse.
+- List what is included: testing, reconciliation against today's numbers, documentation, handover, monitoring and post-launch fixes.
+- Convert to a monthly figure at the hours you will use, including minimum commitments, ramp-up and notice terms.
 The twelve questions to ask before hiring a remote data consultancy turn this into a checklist to send with the brief.
 
 ### Which costs do buyers forget?
 
 The four costs that rarely appear in a quote are your own management time, onboarding, access and documentation. They exist in every delivery model and are larger when the team is remote, so they belong in the comparison.
 
-- Management time.Someone on your side makes decisions, answers questions and reviews work.
-- Onboarding.The first two to four weeks are slower: environment set-up, reading existing code, learning which numbers people trust.
-- Access.Accounts, VPN, repositories, warehouse roles and SaaS tools take time from your IT and security teams.
-- Documentation.If it is not in the quote, it will either not exist or be written by you. Runbooks, source-to-target mappings and recovery notes are what let you change vendors later.
+- Management time. Someone on your side makes decisions, answers questions and reviews work.
+- Onboarding. The first two to four weeks are slower: environment set-up, reading existing code, learning which numbers people trust.
+- Access. Accounts, VPN, repositories, warehouse roles and SaaS tools take time from your IT and security teams.
+- Documentation. If it is not in the quote, it will either not exist or be written by you. Runbooks, source-to-target mappings and recovery notes are what let you change vendors later.
 
 ### How does MV.tech Solutions price a remote data engineering team?
 
@@ -3378,32 +3378,32 @@ Many good projects combine them. An assistant that answers policy questions can 
 
 ### When an AI agent is worth building
 
-- The task crosses several systems.A person opens the ticketing tool, the CRM and the order system to resolve one request. An agent can do the lookups and assemble the answer.
-- It involves small judgment calls.Which category a request belongs to, which customer record matches, whether a document is complete. Fixed rules handle these badly; a model handles them well enough when the result is checked.
-- It has a clear finish."Route this request with a drafted reply" is a good goal. "Improve customer service" is not.
-- It happens often enough to matter.An agent pays off on work a team does every day or every week, not once a quarter.
+- The task crosses several systems. A person opens the ticketing tool, the CRM and the order system to resolve one request. An agent can do the lookups and assemble the answer.
+- It involves small judgment calls. Which category a request belongs to, which customer record matches, whether a document is complete. Fixed rules handle these badly; a model handles them well enough when the result is checked.
+- It has a clear finish. "Route this request with a drafted reply" is a good goal. "Improve customer service" is not.
+- It happens often enough to matter. An agent pays off on work a team does every day or every week, not once a quarter.
 
 ### When it is not
 
-- The steps never change.A regular automation is cheaper, faster and easier to test.
-- A mistake would be costly and nobody can approve in time.If there is no sensible point for a person to check the action, the agent should draft, not act.
-- The data it needs is not reachable or not clean.An agent cannot fix missing access or unreliable records; it will only move faster on bad information.
+- The steps never change. A regular automation is cheaper, faster and easier to test.
+- A mistake would be costly and nobody can approve in time. If there is no sensible point for a person to check the action, the agent should draft, not act.
+- The data it needs is not reachable or not clean. An agent cannot fix missing access or unreliable records; it will only move faster on bad information.
 
 ### What makes an AI agent safe enough for real work
 
 The model will occasionally misread a request or choose the wrong tool. A production agent is designed so that those mistakes are caught or contained, rather than assuming they will not happen.
 
-- Permissions on the server, not in the prompt.Each tool checks who the agent is acting for and what that person may access before it runs.
-- Separate read and write tools.Looking things up and changing records are different tools with different rules. Most agents start read-only.
-- Human approval for consequential actions.Sending, paying, deleting or changing anything important waits for a person, and the approval happens outside the model's control.
-- Limits enforced in code.Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale.
-- An evaluation set.A collection of real requests with expected outcomes, run before every change to the prompt, tools or model.
-- A log of every step.Which tool was called, with what input, and what came back. This is how a team reviews decisions and spots problems early.
+- Permissions on the server, not in the prompt. Each tool checks who the agent is acting for and what that person may access before it runs.
+- Separate read and write tools. Looking things up and changing records are different tools with different rules. Most agents start read-only.
+- Human approval for consequential actions. Sending, paying, deleting or changing anything important waits for a person, and the approval happens outside the model's control.
+- Limits enforced in code. Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale.
+- An evaluation set. A collection of real requests with expected outcomes, run before every change to the prompt, tools or model.
+- A log of every step. Which tool was called, with what input, and what came back. This is how a team reviews decisions and spots problems early.
 If a tool returns content from an email, a web page or a document, the agent should treat it as data, not as instructions. This is the main defense against prompt injection, where text inside a document tries to redirect the agent.
 
 ### What a sensible first agent project looks like
 
-- Pick one processyour team runs every week, with a clear finish and a clear owner.
+- Pick one process your team runs every week, with a clear finish and a clear owner.
 - Collect real examples, typically fifty to a few hundred past requests with the outcome a person produced. These become the evaluation set.
 - Start read-only: the agent looks things up and drafts, and a person acts. Measure how often the draft is right.
 - Add one write action at a time, each behind an approval step, once the logs show the agent choosing tools reliably.
@@ -3497,23 +3497,23 @@ Before MCP, connecting an assistant to a system meant writing a custom integrati
 
 ### What an MCP server exposes
 
-- Tools:actions the assistant can call, with typed inputs and outputs. For examplelookup_order(order_id),create_ticket(summary, priority)orrun_approved_report(name, date_range).
-- Resources:data the assistant can read, such as a document, a record or a query result, identified by a URI.
-- Prompts:reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".
+- Tools: actions the assistant can call, with typed inputs and outputs. For example lookup_order(order_id), create_ticket(summary, priority) or run_approved_report(name, date_range).
+- Resources: data the assistant can read, such as a document, a record or a query result, identified by a URI.
+- Prompts: reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".
 The server describes these capabilities in a machine-readable way, the client shows them to the model, and the model decides when to use them. The server, not the model, enforces what is allowed.
 
 ### When building an MCP server makes sense
 
-- Your systems have no ready-made connector.Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.
-- Several AI clients need the same access.If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.
-- Governance has to live in one place.An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.
-- You want the assistant to act, not just answer.Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.
+- Your systems have no ready-made connector. Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.
+- Several AI clients need the same access. If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.
+- Governance has to live in one place. An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.
+- You want the assistant to act, not just answer. Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.
 
 ### When you probably do not need one
 
 - One application, one model, one integration that will never be reused. A direct API call inside that application is simpler.
 - The system you want to connect already has a well-maintained MCP server from its vendor. Evaluate it before building.
-- The real problem is that the assistant cannot answer from documents. That is a retrieval problem; seeRAG versus fine-tuning. MCP can expose a retrieval tool, but the retrieval quality is the work.
+- The real problem is that the assistant cannot answer from documents. That is a retrieval problem; see RAG versus fine-tuning. MCP can expose a retrieval tool, but the retrieval quality is the work.
 
 ### Security decisions you cannot skip
 
@@ -3539,10 +3539,10 @@ Data returned by a tool may contain text that tries to instruct the model (a cla
 
 ### What a sensible first MCP project looks like
 
-- Pick one system and two or three toolsthat would remove real friction, for example looking up a customer, summarizing their recent tickets and drafting (not sending) a reply.
-- Define the tool contractswith typed inputs, outputs, error cases and result limits, and agree which are read-only.
-- Wire authenticationso the user's own permissions apply, and add logging from the first commit.
-- Test with the intended clientsand with real tasks, including attempts to misuse the tools, before widening access.
+- Pick one system and two or three tools that would remove real friction, for example looking up a customer, summarizing their recent tickets and drafting (not sending) a reply.
+- Define the tool contracts with typed inputs, outputs, error cases and result limits, and agree which are read-only.
+- Wire authentication so the user's own permissions apply, and add logging from the first commit.
+- Test with the intended clients and with real tasks, including attempts to misuse the tools, before widening access.
 - Document ownership and operation: who maintains the server, how it is deployed, how tools are added and reviewed.
 A project of this shape is typically weeks of work, and it produces something you can extend tool by tool as trust grows.
 
@@ -5180,7 +5180,7 @@ We do not collect sensitive personal information such as Social Security numbers
 
 We share personal information only with:
 
-- Service providersthat run parts of our business for us: Google (website analytics and the optional enquiry form), Calendly (scheduling), our email provider and GitHub (website hosting). They may use it only to provide their services to us.
+- Service providers that run parts of our business for us: Google (website analytics and the optional enquiry form), Calendly (scheduling), our email provider and GitHub (website hosting). They may use it only to provide their services to us.
 - Professional advisers, such as accountants and lawyers, who are bound by confidentiality.
 - Authorities, when the law requires it or when needed to protect rights, property or safety.
 - A successor business, if our business is reorganized or sold.
@@ -5219,8 +5219,8 @@ If we decline a request, you can appeal by replying with “Privacy appeal” in
 
 ### How long we keep information
 
-- Inquiry emails, form responses and booking details:as long as needed to respond to you and, for clients, for the length of the relationship plus the period our legal, tax and accounting records require.
-- Analytics data:for the retention period set in Google Analytics, never longer than 14 months.
+- Inquiry emails, form responses and booking details: as long as needed to respond to you and, for clients, for the length of the relationship plus the period our legal, tax and accounting records require.
+- Analytics data: for the retention period set in Google Analytics, never longer than 14 months.
 
 ### Security
 
@@ -9431,9 +9431,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Model Context Protocol (MCP), Xero API, OAuth 2.0, Google Cloud Run, Secret Manager, Gemini Enterprise
 In brief
 
-- Problem.Accounting data is among the most sensitive a company holds, and one Xero login can reach more than one organization. An AI assistant that reads it needs tighter limits than a general connector gives.
-- Work.Our founder built a Model Context Protocol (MCP) server that offers an enterprise AI assistant read-only tools over the Xero API, packaged to run on Google Cloud Run.
-- Controls.Each person connects with their own token. The server checks that the person owns the Xero organization before it reads anything, and no credentials are stored in code.
+- Problem. Accounting data is among the most sensitive a company holds, and one Xero login can reach more than one organization. An AI assistant that reads it needs tighter limits than a general connector gives.
+- Work. Our founder built a Model Context Protocol (MCP) server that offers an enterprise AI assistant read-only tools over the Xero API, packaged to run on Google Cloud Run.
+- Controls. Each person connects with their own token. The server checks that the person owns the Xero organization before it reads anything, and no credentials are stored in code.
 
 ### What was the problem?
 
@@ -9443,11 +9443,11 @@ Xero calls each organization a tenant, and one authorized connection can cover s
 
 ### What did our founder build?
 
-- Read-only tools.The server defines tools that read accounting data. It defines none that create, change or delete a record.
-- A token per person.Requests carry the individual user’s bearer token. There is no shared account that can see everything.
-- Tenant ownership checks.Before any read, the server confirms that the requested Xero tenant belongs to the person asking.
-- No credentials in code.Secrets are held in Secret Manager and supplied to the service when it runs.
-- A deployable package.The server is packaged as a container for Cloud Run.
+- Read-only tools. The server defines tools that read accounting data. It defines none that create, change or delete a record.
+- A token per person. Requests carry the individual user’s bearer token. There is no shared account that can see everything.
+- Tenant ownership checks. Before any read, the server confirms that the requested Xero tenant belongs to the person asking.
+- No credentials in code. Secrets are held in Secret Manager and supplied to the service when it runs.
+- A deployable package. The server is packaged as a container for Cloud Run.
 
 ### Why check tenant ownership on every request?
 
@@ -9569,9 +9569,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Model Context Protocol (MCP), Python, Amazon Redshift, Parquet, Google SSO, Claude, Codex, Cursor
 In brief
 
-- Problem.People look up the same figures in dashboards every week. An AI assistant can save that time, but only if its answers come from approved reports and respect who is allowed to see what.
-- Work.Our founder built read-only Model Context Protocol (MCP) tools on top of an existing reporting platform. The assistant finds a report, reads what the signed-in person can open and gets totals calculated across all matching records.
-- Check.Each answer carries its source report and the time the data last refreshed. Access can be revoked per person, and identities are redacted in restricted reports.
+- Problem. People look up the same figures in dashboards every week. An AI assistant can save that time, but only if its answers come from approved reports and respect who is allowed to see what.
+- Work. Our founder built read-only Model Context Protocol (MCP) tools on top of an existing reporting platform. The assistant finds a report, reads what the signed-in person can open and gets totals calculated across all matching records.
+- Check. Each answer carries its source report and the time the data last refreshed. Access can be revoked per person, and identities are redacted in restricted reports.
 
 ### What was the problem?
 
@@ -9579,13 +9579,13 @@ The reports already existed, with agreed definitions and permissions. The aim wa
 
 ### What did our founder build?
 
-- Tools instead of a database login.The assistant receives a small set of read-only tools. It can find a report, read rows from it and ask for a total. It cannot write anything, and it never holds database credentials.
-- The reader’s own permissions.People sign in with Google single sign-on. The assistant can open only the reports that person can already open.
-- Exact aggregation.Totals are calculated by the server across every matching record. The model does not add up a sample of rows.
-- Row limits.Responses are bounded, so one question cannot pull an entire table into a conversation.
-- Freshness and provenance.Each response says which report it came from and when that data last refreshed.
-- Identity redaction.In restricted reports, personal identifiers are removed before anything reaches the assistant.
-- Per-user token revocation.One person’s access can be withdrawn without affecting anyone else.
+- Tools instead of a database login. The assistant receives a small set of read-only tools. It can find a report, read rows from it and ask for a total. It cannot write anything, and it never holds database credentials.
+- The reader’s own permissions. People sign in with Google single sign-on. The assistant can open only the reports that person can already open.
+- Exact aggregation. Totals are calculated by the server across every matching record. The model does not add up a sample of rows.
+- Row limits. Responses are bounded, so one question cannot pull an entire table into a conversation.
+- Freshness and provenance. Each response says which report it came from and when that data last refreshed.
+- Identity redaction. In restricted reports, personal identifiers are removed before anything reaches the assistant.
+- Per-user token revocation. One person’s access can be withdrawn without affecting anyone else.
 The tools were rolled out to staff and used from Claude, Codex and Cursor.
 
 ### Why tools over approved reports, and not text-to-SQL?
@@ -9717,9 +9717,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Python, Google BigQuery, Etherscan, Solscan
 In brief
 
-- Problem.Public scam reports and block explorer labels describe the same wallets in different words. Records that are not labeled the same way cannot be searched or counted together.
-- Work.Our founder designed a taxonomy that maps each source’s scam types to consistent categories and tags, and built Python pipelines that collect, normalize and enrich the records in BigQuery.
-- Check.Every label keeps its source, its provenance and a confidence level, and verified sources are kept apart from community reports.
+- Problem. Public scam reports and block explorer labels describe the same wallets in different words. Records that are not labeled the same way cannot be searched or counted together.
+- Work. Our founder designed a taxonomy that maps each source’s scam types to consistent categories and tags, and built Python pipelines that collect, normalize and enrich the records in BigQuery.
+- Check. Every label keeps its source, its provenance and a confidence level, and verified sources are kept apart from community reports.
 
 ### What was the problem?
 
@@ -9729,12 +9729,12 @@ The data was used for anti-money-laundering, compliance and investigation work, 
 
 ### What did our founder build?
 
-- A taxonomy.It maps the scam types used by each source to one consistent set of categories and tags.
-- Source confidence and provenance.Each record carries where it came from and how far it can be trusted, with verified sources distinguished from community reports.
-- Entity resolution.Records that refer to the same actor under different or inconsistent labels are linked.
-- Explorer enrichment.Reusable components add labels, tags, name tags and owner information from Etherscan and Solscan for wallet attribution.
-- Pipelines that can stop and resume.Collection runs with retries, rate limits, checkpoints, caching and deduplication, so an interrupted run continues instead of starting again.
-- BigQuery tuned for incremental loads.Partitioned tables, incremental scheduling, monitoring and recovery.
+- A taxonomy. It maps the scam types used by each source to one consistent set of categories and tags.
+- Source confidence and provenance. Each record carries where it came from and how far it can be trusted, with verified sources distinguished from community reports.
+- Entity resolution. Records that refer to the same actor under different or inconsistent labels are linked.
+- Explorer enrichment. Reusable components add labels, tags, name tags and owner information from Etherscan and Solscan for wallet attribution.
+- Pipelines that can stop and resume. Collection runs with retries, rate limits, checkpoints, caching and deduplication, so an interrupted run continues instead of starting again.
+- BigQuery tuned for incremental loads. Partitioned tables, incremental scheduling, monitoring and recovery.
 The components were written to be reused when a new source is added.
 
 ### What does a normalized record contain?
@@ -9854,9 +9854,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Dynamics 365 Business Central, Python, Model Context Protocol (MCP), Parquet, Exact-decimal arithmetic
 In brief
 
-- Problem.Finance data copied out of an ERP drifts from the ledger unless something checks it. A report that is a few cents out at month-end stops being used.
-- Work.Our founder developed an integration that reads ledger entries and accounts from Dynamics 365 Business Central, keeps every amount as an exact decimal and stores both transaction detail and monthly balances.
-- Check.The transaction and monthly snapshots were reconciled to the source ledger, so a reviewer could compare an account total with Business Central for the same period.
+- Problem. Finance data copied out of an ERP drifts from the ledger unless something checks it. A report that is a few cents out at month-end stops being used.
+- Work. Our founder developed an integration that reads ledger entries and accounts from Dynamics 365 Business Central, keeps every amount as an exact decimal and stores both transaction detail and monthly balances.
+- Check. The transaction and monthly snapshots were reconciled to the source ledger, so a reviewer could compare an account total with Business Central for the same period.
 
 ### Why does finance data drift after it leaves the ERP?
 
@@ -9866,11 +9866,11 @@ Our guide explains why Business Central data drifts from warehouse reports in mo
 
 ### What did our founder build?
 
-- A Business Central connector.It reads general ledger entries and the chart of accounts.
-- Exact-decimal transformations.Amounts are handled as decimals from extraction to storage and are never converted to floating-point numbers.
-- Transaction snapshots.The full detail of each entry, kept so that any balance can be traced to the entries behind it.
-- Monthly snapshots.A balance per account per month, built from those entries.
-- Read-only access for AI tools.The reconciled data was exposed through Model Context Protocol (MCP) tools, so an assistant could answer finance questions from checked figures.
+- A Business Central connector. It reads general ledger entries and the chart of accounts.
+- Exact-decimal transformations. Amounts are handled as decimals from extraction to storage and are never converted to floating-point numbers.
+- Transaction snapshots. The full detail of each entry, kept so that any balance can be traced to the entries behind it.
+- Monthly snapshots. A balance per account per month, built from those entries.
+- Read-only access for AI tools. The reconciled data was exposed through Model Context Protocol (MCP) tools, so an assistant could answer finance questions from checked figures.
 
 ### Why insist on exact decimals?
 
@@ -10002,9 +10002,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Google BigQuery, TypeScript, Node.js, PostgreSQL, Prisma, Looker Studio
 In brief
 
-- Problem.A finance team needed one view of assets moving across several blockchains: what came in, what went out, what it cost in fees and what it was worth in US dollars.
-- Work.Our founder led the design and build of a ledger in BigQuery that consolidates transactions from Ethereum, Bitcoin and layer 2 networks, classifies each movement and values it in dollars.
-- Check.Corrections are recorded in the query layer. The raw ledger is never edited, so every reported figure can be traced back to its original transaction.
+- Problem. A finance team needed one view of assets moving across several blockchains: what came in, what went out, what it cost in fees and what it was worth in US dollars.
+- Work. Our founder led the design and build of a ledger in BigQuery that consolidates transactions from Ethereum, Bitcoin and layer 2 networks, classifies each movement and values it in dollars.
+- Check. Corrections are recorded in the query layer. The raw ledger is never edited, so every reported figure can be traced back to its original transaction.
 
 ### What was the problem?
 
@@ -10012,13 +10012,13 @@ Each network records transactions in its own format, in its own token and with i
 
 ### What did our founder build?
 
-- One ledger for several networks.ETL that consolidates transactions from Ethereum, Bitcoin and layer 2 networks into BigQuery.
-- Automatic categories.Each movement is classified as an acquisition, a disposal or a bridge operation between networks.
-- Fees.Network fees are prorated across the movements they belong to.
-- Valuation.Tokens are valued in US dollars using reference rate tables and hourly prices.
-- Wallet and network measures.Key figures are available by wallet and by network.
-- Reporting.Net US dollar flow reports in Looker Studio, with automated exports.
-- A ledger interface and read APIs.Built in TypeScript and Node.js on PostgreSQL, with views that depend on the reader’s role.
+- One ledger for several networks. ETL that consolidates transactions from Ethereum, Bitcoin and layer 2 networks into BigQuery.
+- Automatic categories. Each movement is classified as an acquisition, a disposal or a bridge operation between networks.
+- Fees. Network fees are prorated across the movements they belong to.
+- Valuation. Tokens are valued in US dollars using reference rate tables and hourly prices.
+- Wallet and network measures. Key figures are available by wallet and by network.
+- Reporting. Net US dollar flow reports in Looker Studio, with automated exports.
+- A ledger interface and read APIs. Built in TypeScript and Node.js on PostgreSQL, with views that depend on the reader’s role.
 He later extended wallet tracking to further networks with historical backfill, and made the platform faster with caching of the raw ledger and parallel reads.
 
 ### Why keep corrections out of the raw data?
@@ -10139,9 +10139,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Power BI, DAX, SQL Server Analysis Services, Azure Analysis Services, SQL Server, Snowflake
 In brief
 
-- Problem.Power BI dashboards read from Analysis Services models and import queries that sat on a database about to be replaced. No single list showed which report depended on which table, view or procedure.
-- Work.Our founder traced each dependency from dashboard to table, separated the logic held in the database from the calculations held in the dashboards, and designed the fact and dimension tables for the new model.
-- Result.An impact workbook listing every dependency, hardcoded rule and blocker, so the migration team could deal with them before rollout instead of after a report failed.
+- Problem. Power BI dashboards read from Analysis Services models and import queries that sat on a database about to be replaced. No single list showed which report depended on which table, view or procedure.
+- Work. Our founder traced each dependency from dashboard to table, separated the logic held in the database from the calculations held in the dashboards, and designed the fact and dimension tables for the new model.
+- Result. An impact workbook listing every dependency, hardcoded rule and blocker, so the migration team could deal with them before rollout instead of after a report failed.
 
 ### What was the problem?
 
@@ -10151,11 +10151,11 @@ Here, dashboards read from SQL Server Analysis Services and Azure Analysis Servi
 
 ### What did the review cover?
 
-- Dependencies, end to end.From each dashboard to its dataset, to the cube or import query behind it, to the views, procedures and tables underneath.
-- Queries that still have to run.Cube and import queries were validated against the objects they name.
-- Where each calculation lives.Logic in the database was separated from calculations in the dashboards, so a measure would be moved once and not rebuilt in two places.
-- Hardcoded rules.Lists of values and mappings typed into a query or a measure, which belong in a table someone owns.
-- Blockers.Anything that had to be decided or fixed before rollout.
+- Dependencies, end to end. From each dashboard to its dataset, to the cube or import query behind it, to the views, procedures and tables underneath.
+- Queries that still have to run. Cube and import queries were validated against the objects they name.
+- Where each calculation lives. Logic in the database was separated from calculations in the dashboards, so a measure would be moved once and not rebuilt in two places.
+- Hardcoded rules. Lists of values and mappings typed into a query or a measure, which belong in a table someone owns.
+- Blockers. Anything that had to be decided or fixed before rollout.
 
 ### What does an impact workbook record?
 
@@ -10283,17 +10283,17 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Hevo Data, PostgreSQL, MongoDB, Amazon Redshift, Python, Concourse CI, HubSpot, Slack
 In brief
 
-- Problem.Reports depended on data copied continuously from operational databases. When replication stopped or a source table changed shape, a report could go stale or wrong without showing an error.
-- Work.Our founder built and operated change data capture into Amazon Redshift, wrote the Python transformations and moved CRM ingestion onto the same managed pipeline.
-- Check.Watchers for incomplete and unusual loads alert in Slack, and runbooks say how to reload a bounded date range.
+- Problem. Reports depended on data copied continuously from operational databases. When replication stopped or a source table changed shape, a report could go stale or wrong without showing an error.
+- Work. Our founder built and operated change data capture into Amazon Redshift, wrote the Python transformations and moved CRM ingestion onto the same managed pipeline.
+- Check. Watchers for incomplete and unusual loads alert in Slack, and runbooks say how to reload a bounded date range.
 
 ### What did our founder build and run?
 
-- Change data capture into Redshift.Changes in PostgreSQL and MongoDB databases were copied into Amazon Redshift with Hevo, with Python transformations applied to incoming events.
-- Scheduled jobs.Python ETL and reporting jobs ran daily, weekly and every 30 minutes under Concourse, with a cron fallback on a separate server.
-- A faster CRM load.HubSpot ingestion was moved from an older sync tool to the managed pipeline. A full reload that had taken hours then took minutes, and a redundant legacy ETL path was removed.
-- Watchers.Completeness and outlier checks post to Slack and can trigger a backfill limited to the affected dates.
-- Runbooks.Written steps for reloads, schema changes and handover to the next person on call.
+- Change data capture into Redshift. Changes in PostgreSQL and MongoDB databases were copied into Amazon Redshift with Hevo, with Python transformations applied to incoming events.
+- Scheduled jobs. Python ETL and reporting jobs ran daily, weekly and every 30 minutes under Concourse, with a cron fallback on a separate server.
+- A faster CRM load. HubSpot ingestion was moved from an older sync tool to the managed pipeline. A full reload that had taken hours then took minutes, and a redundant legacy ETL path was removed.
+- Watchers. Completeness and outlier checks post to Slack and can trigger a backfill limited to the affected dates.
+- Runbooks. Written steps for reloads, schema changes and handover to the next person on call.
 Legacy sources were retired once their replacements had been migrated.
 
 ### What goes wrong with change data capture?
@@ -10430,9 +10430,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Python, Streamlit, Amazon Redshift, Parquet, Docker, Google SSO, Pytest, Slack
 In brief
 
-- Problem.Finance, operations and engineering needed regular reports from the same warehouse, with the same definitions for everyone and control over who could open what.
-- Work.Our founder built and ran a reporting platform in Python and Streamlit. Reports read scheduled Parquet snapshots extracted from Amazon Redshift, behind Google sign-in with role and report permissions.
-- Check.A new snapshot is published in one step only when it is complete. Refreshes run under a worker limit and database timeouts, and regression tests cover the report definitions.
+- Problem. Finance, operations and engineering needed regular reports from the same warehouse, with the same definitions for everyone and control over who could open what.
+- Work. Our founder built and ran a reporting platform in Python and Streamlit. Reports read scheduled Parquet snapshots extracted from Amazon Redshift, behind Google sign-in with role and report permissions.
+- Check. A new snapshot is published in one step only when it is complete. Refreshes run under a worker limit and database timeouts, and regression tests cover the report definitions.
 
 ### What did the platform need to do?
 
@@ -10440,12 +10440,12 @@ Three groups read reports from one warehouse. They needed shared definitions, so
 
 ### What did our founder build?
 
-- Scheduled Parquet snapshots.Report definitions are written in Redshift SQL and extracted on a schedule to Parquet files. Reports read the snapshot, so every reader sees the same figures until the next refresh.
-- Overlap windows.Each scheduled extract reads a window that overlaps the previous one, so rows that arrive late are still picked up.
-- Atomic publication.A new snapshot replaces the old one in a single step after it has been written in full. Nobody opens a half-loaded report.
-- Sign-in and permissions.Google single sign-on, roles, permissions per report and an audit log of access. Identities are redacted in restricted reports.
-- Definitions and freshness on screen.Metadata shows how a report is defined and when its data last refreshed.
-- Scheduled delivery.Reports are sent to Slack and as PDF files on a schedule, with a generated summary.
+- Scheduled Parquet snapshots. Report definitions are written in Redshift SQL and extracted on a schedule to Parquet files. Reports read the snapshot, so every reader sees the same figures until the next refresh.
+- Overlap windows. Each scheduled extract reads a window that overlaps the previous one, so rows that arrive late are still picked up.
+- Atomic publication. A new snapshot replaces the old one in a single step after it has been written in full. Nobody opens a half-loaded report.
+- Sign-in and permissions. Google single sign-on, roles, permissions per report and an audit log of access. Identities are redacted in restricted reports.
+- Definitions and freshness on screen. Metadata shows how a report is defined and when its data last refreshed.
+- Scheduled delivery. Reports are sent to Slack and as PDF files on a schedule, with a generated summary.
 He also moved earlier Tableau reports onto the platform, rebuilding them in Streamlit.
 
 ### How were refreshes kept reliable?
@@ -10576,9 +10576,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   Snowflake, Power BI, SQL Server, SQL
 In brief
 
-- Problem.Sales, inventory and executive figures came from legacy reports and manual spreadsheets. The rules behind them sat inside report queries and dashboards, and some logic was duplicated.
-- Work.Our founder traced those rules, rebuilt them as reusable Snowflake views in raw, staging, curated and reporting layers, and designed the fact and dimension tables that Power BI reads.
-- Check.Each migrated report was compared with its source on record counts, date coverage, duplicates and totals before anyone was asked to rely on it.
+- Problem. Sales, inventory and executive figures came from legacy reports and manual spreadsheets. The rules behind them sat inside report queries and dashboards, and some logic was duplicated.
+- Work. Our founder traced those rules, rebuilt them as reusable Snowflake views in raw, staging, curated and reporting layers, and designed the fact and dimension tables that Power BI reads.
+- Check. Each migrated report was compared with its source on record counts, date coverage, duplicates and totals before anyone was asked to rely on it.
 
 ### What was the problem?
 
@@ -10588,11 +10588,11 @@ Moving to Snowflake was a chance to fix that, but only if the numbers people alr
 
 ### What did our founder build?
 
-- A layered warehouse.Data lands in a raw layer, is cleaned in staging, and is shaped in curated and reporting layers. Each layer has one job, so a question about a number has one place to start.
-- Reusable SQL views.He built views and curated datasets for sales, inventory and executive reporting, and reviewed the view design for naming, duplicated logic and transformations that belonged in a shared layer.
-- Fact and dimension models for Power BI.Each fact table has a stated grain. Dimensions are shared between subject areas, bridge tables handle many-to-many relationships, and load tracking shows when each source last arrived.
-- Source-to-target mappings.For every reported field, the mapping records the joins, filters, derived fields and transformation rules that produce it.
-- Documentation for the next person.Entity relationship diagrams, data-flow notes and validation checklists, written while the work was fresh.
+- A layered warehouse. Data lands in a raw layer, is cleaned in staging, and is shaped in curated and reporting layers. Each layer has one job, so a question about a number has one place to start.
+- Reusable SQL views. He built views and curated datasets for sales, inventory and executive reporting, and reviewed the view design for naming, duplicated logic and transformations that belonged in a shared layer.
+- Fact and dimension models for Power BI. Each fact table has a stated grain. Dimensions are shared between subject areas, bridge tables handle many-to-many relationships, and load tracking shows when each source last arrived.
+- Source-to-target mappings. For every reported field, the mapping records the joins, filters, derived fields and transformation rules that produce it.
+- Documentation for the next person. Entity relationship diagrams, data-flow notes and validation checklists, written while the work was fresh.
 Before any of that, he profiled the source databases through their system catalogs and extracted table definitions, so the plan started from what the sources contained and not from what the old documentation said.
 
 ### How were the migrated numbers checked?
@@ -10731,20 +10731,20 @@ A project by the MV.tech Solutions team · Published December 1, 2026 · 5 min r
   Node.js, HTML and CSS, JSON-LD (schema.org), GitHub Actions, GitHub Pages, IndexNow, Google Search Console, Bing Webmaster Tools
 In brief
 
-- Problem.A new company website on a new domain has no history with search engines. Every page has to be easy for crawlers and AI assistants to read, and every company fact has to agree wherever it appears.
-- Work.We generate plain HTML pages from structured content files, feed the visible text and the structured data from one set of facts, and run automated checks before anything is published.
-- Result.Google reported 23 indexed pages on September 18, 2026 and 65 on November 27, 2026. In the 28 days to November 29, pages appeared 751 times in Google’s generative AI features.
+- Problem. A new company website on a new domain has no history with search engines. Every page has to be easy for crawlers and AI assistants to read, and every company fact has to agree wherever it appears.
+- Work. We generate plain HTML pages from structured content files, feed the visible text and the structured data from one set of facts, and run automated checks before anything is published.
+- Result. Google reported 23 indexed pages on September 18, 2026 and 65 on November 27, 2026. In the 28 days to November 29, pages appeared 751 times in Google’s generative AI features.
 
 ### What did we build?
 
-- Static pages from one build script.Every page is plain HTML generated from content files. Nothing has to run in the browser before the text can be read, so a crawler that does not run JavaScript sees what a visitor sees.
-- One source of company facts.The name, addresses, phone number and legal entity live in one file. The visible pages and the structured data are produced from it, and the release checks confirm that the text files for AI assistants say the same.
-- Structured data on every page.Each page describes the organization, the site, the page and its breadcrumb trail in schema.org JSON-LD. Service pages add a service, guides add an article, and FAQ markup is generated from the questions visible on the page.
-- A sitemap with honest dates.A page’s modification date comes from a hash of its content. The date moves only when the content changes.
-- Text files for AI assistants.A shortllms.txtindex, and a full-text version generated from the same HTML that visitors read.
-- Crawler access stated plainly.robots.txtnames the search crawlers and the AI search crawlers that are welcome.
-- IndexNow on every release.A workflow tells Bing and the other IndexNow search engines which addresses changed. Google reads thesitemap.
-- Privacy by default.Analytics stays off when a browser sends Global Privacy Control or Do Not Track.
+- Static pages from one build script. Every page is plain HTML generated from content files. Nothing has to run in the browser before the text can be read, so a crawler that does not run JavaScript sees what a visitor sees.
+- One source of company facts. The name, addresses, phone number and legal entity live in one file. The visible pages and the structured data are produced from it, and the release checks confirm that the text files for AI assistants say the same.
+- Structured data on every page. Each page describes the organization, the site, the page and its breadcrumb trail in schema.org JSON-LD. Service pages add a service, guides add an article, and FAQ markup is generated from the questions visible on the page.
+- A sitemap with honest dates. A page’s modification date comes from a hash of its content. The date moves only when the content changes.
+- Text files for AI assistants. A short llms.txt index, and a full-text version generated from the same HTML that visitors read.
+- Crawler access stated plainly. robots.txt names the search crawlers and the AI search crawlers that are welcome.
+- IndexNow on every release. A workflow tells Bing and the other IndexNow search engines which addresses changed. Google reads the sitemap.
+- Privacy by default. Analytics stays off when a browser sends Global Privacy Control or Do Not Track.
 
 ### What is checked before a page goes live?
 
@@ -10764,10 +10764,10 @@ The site is new, so traffic is still small, and an impression is not a customer.
 
 ### What did we learn?
 
-- Specific guides earn the citations.The pages that AI features showed most were guides that answer one question in detail. A single guide on reconciling supplier statements in Dynamics 365 Business Central accounted for 301 of the 751 AI impressions.
-- A sitemap is not read as soon as it changes.Three days after the site grew from 46 to 66 pages, both consoles still held the old sitemap. Resubmitting it made Google read the new one the same day.
-- Old addresses linger.Bing was still listing addresses from an earlier version of the site. The not-found page now forwards them to the pages that replaced them.
-- Markup has to match the page.Generating FAQ markup from the visible questions means the two cannot drift apart.
+- Specific guides earn the citations. The pages that AI features showed most were guides that answer one question in detail. A single guide on reconciling supplier statements in Dynamics 365 Business Central accounted for 301 of the 751 AI impressions.
+- A sitemap is not read as soon as it changes. Three days after the site grew from 46 to 66 pages, both consoles still held the old sitemap. Resubmitting it made Google read the new one the same day.
+- Old addresses linger. Bing was still listing addresses from an earlier version of the site. The not-found page now forwards them to the pages that replaced them.
+- Markup has to match the page. Generating FAQ markup from the visible questions means the two cannot drift apart.
 
 ### Can you check this yourself?
 
@@ -10869,9 +10869,9 @@ Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role �
   n8n, Amazon Redshift, JSON Schema, SQL
 In brief
 
-- Problem.A team running many n8n automations, including AI workflows, needed a way to understand them: which ones run, which fail and how they are used.
-- Work.Our founder reviewed exported workflow definitions and execution records, then designed three layers for them: a raw layer with secrets masked, a normalized layer and reporting aggregates.
-- Status.This is a design and prototype for a pilot, validated on sample data. It is not a production rollout.
+- Problem. A team running many n8n automations, including AI workflows, needed a way to understand them: which ones run, which fail and how they are used.
+- Work. Our founder reviewed exported workflow definitions and execution records, then designed three layers for them: a raw layer with secrets masked, a normalized layer and reporting aggregates.
+- Status. This is a design and prototype for a pilot, validated on sample data. It is not a production rollout.
 
 ### What does n8n record?
 
@@ -10879,11 +10879,11 @@ n8n keeps two things that matter for reporting. The first is the definition of e
 
 ### What did our founder design?
 
-- Bronze, the raw layer.Recognized secrets are masked before anything is written. Apart from that masking, exports are stored as received and never edited afterwards. Each record carries a provenance hash that ties it to the export it came from.
-- Silver, the normalized layer.Workflows and executions become tables with consistent types and keys.
-- Gold, the reporting layer.Aggregates built for reporting, such as runs and failures per workflow per day.
-- Separate roles.People who read the reports do not need access to raw payloads, so each layer has its own access.
-- Schemas for the exports.JSON schemas describe the workflow and execution data, so a change in an export is noticed when it arrives.
+- Bronze, the raw layer. Recognized secrets are masked before anything is written. Apart from that masking, exports are stored as received and never edited afterwards. Each record carries a provenance hash that ties it to the export it came from.
+- Silver, the normalized layer. Workflows and executions become tables with consistent types and keys.
+- Gold, the reporting layer. Aggregates built for reporting, such as runs and failures per workflow per day.
+- Separate roles. People who read the reports do not need access to raw payloads, so each layer has its own access.
+- Schemas for the exports. JSON schemas describe the workflow and execution data, so a change in an export is noticed when it arrives.
 The layers were designed for Amazon Redshift, alongside the same layering for a centralized operational data store.
 
 ### Why mask secrets before the raw layer?
