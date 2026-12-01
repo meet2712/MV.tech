@@ -75,17 +75,30 @@ This is a factual index of the company's public website. The linked pages contai
 
 ## Examples of work
 
-- [Work examples](https://mvtech.solutions/work/) covers tools the team runs, creative work it delivered and engineering work from the founder’s career.
+- [Work examples and case studies](https://mvtech.solutions/work/) lists eleven case studies and six shorter examples. Each says whose work it is: tools the team built and uses, creative work it delivered, or engineering work the founder carried out in earlier roles. Employers and clients from earlier roles are not named and project figures are left out.
+
+### Case studies
+
+- [Snowflake reporting migration](https://mvtech.solutions/work/snowflake-reporting-migration/): the founder moved legacy and manual sales and inventory reporting into layered Snowflake views and Power BI fact and dimension models, and checked record counts, date coverage, duplicates and totals against the sources.
+- [Power BI and Analysis Services impact review](https://mvtech.solutions/work/power-bi-analysis-services-impact-review/): before a warehouse migration, the founder traced dependencies between tables, views, cubes, datasets and dashboards and listed hardcoded rules and blockers.
+- [AI reporting assistant with MCP](https://mvtech.solutions/work/ai-reporting-assistant-mcp/): read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports with each person’s own permissions, exact totals, row limits, refresh times and identity redaction. A sample-data demo is on the home page. [Discuss a report assistant](https://mvtech.solutions/contact/#bi-platform-brief).
+- [Reporting platform on Redshift and Streamlit](https://mvtech.solutions/work/reporting-platform-streamlit-redshift/): a Python and Streamlit platform that reads scheduled Parquet snapshots from Amazon Redshift, with Google sign-in, report permissions, atomic publication and refresh limits.
+- [Business Central finance reconciliation](https://mvtech.solutions/work/business-central-finance-reconciliation/): a Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots reconciled to the ledger.
+- [Read-only Xero connector for an AI assistant](https://mvtech.solutions/work/accounting-connector-for-ai-assistant/): an MCP server over the Xero API for Gemini Enterprise with a token per user, tenant ownership checks and no credentials in code.
+- [Change data capture pipelines into Redshift](https://mvtech.solutions/work/redshift-cdc-pipeline-operations/): change data capture from PostgreSQL and MongoDB into Amazon Redshift, recovery from replication and schema-change failures, completeness alerts and reload runbooks.
+- [Multi-chain transaction ledger in BigQuery](https://mvtech.solutions/work/multi-chain-ledger-bigquery/): transactions from Ethereum, Bitcoin and layer 2 networks in one ledger, valued in US dollars, with corrections recorded as overrides that leave the raw data unchanged.
+- [Wallet labeling taxonomy for blockchain intelligence](https://mvtech.solutions/work/blockchain-wallet-labeling-taxonomy/): scam categories, wallet labels, provenance and source confidence from public reports and block explorers normalized into one BigQuery dataset.
+- [Telemetry for n8n workflow automation](https://mvtech.solutions/work/workflow-automation-telemetry/): a design and prototype, not a production rollout, for reporting on n8n workflows with raw, normalized and reporting layers and secrets masked before storage.
+- [Our website: search and AI visibility](https://mvtech.solutions/work/website-search-and-ai-visibility/): how the MV.tech Solutions website is generated, marked up and checked, with dated figures from Google Search Console and Bing Webmaster Tools.
+
+### Shorter examples
+
 - [Social Media Automation](https://mvtech.solutions/work/#social-media-automation) starts with a link to a video the publisher owns or is licensed to use. It prepares AI captions, subtitles and branding. Clips that pass automated quality checks publish to the selected channels. An editor can revise a clip or review an exception. Each channel has its own publishing receipt, and uncertain results are checked before a retry. [Discuss a publishing workflow](https://mvtech.solutions/contact/#publishing-brief).
 - [Campaign Content](https://mvtech.solutions/work/#campaign-content) shows a seasonal social carousel delivered as separate assets with a review preview.
-- [Business Intelligence Platform](https://mvtech.solutions/work/#ai-bi-platform) is a sample-data demonstration of an approach from the founder’s reporting work. It shows how the Model Context Protocol (MCP) can give an AI assistant read-only access to reports the signed-in person can open. Readers can ask for figures in plain language, check the last refresh and trace answers to the source report. MV.tech Solutions can scope a custom build with a team’s existing Tableau or Power BI report as a baseline. [Discuss a reporting workspace](https://mvtech.solutions/contact/#bi-platform-brief).
 - [AI Usage Reporting](https://mvtech.solutions/work/#ai-usage-reporting) shows how a deployed dashboard flags missing periods before a team draws conclusions about AI adoption.
 - [Email Automation](https://mvtech.solutions/work/#email-automation) describes a workspace that checks campaign rows and prepares reviewable drafts in the intended mailbox.
-- [Marketing Attribution](https://mvtech.solutions/work/#marketing-attribution) and [Finance Reconciliation](https://mvtech.solutions/work/#finance-reporting) describe lead-to-sale matching and comparisons between a ledger and month-end reporting.
-- [Data Warehouse Migration](https://mvtech.solutions/work/#warehouse-migration) describes how the founder traced legacy reporting rules and checked Snowflake and Power BI figures against their sources.
-- [Blockchain Analytics](https://mvtech.solutions/work/#blockchain-analytics) covers a multi-chain ledger with wallet flows, network fees and adjustments that preserve the original transactions.
+- [Marketing Attribution](https://mvtech.solutions/work/#marketing-attribution) describes how the founder compared two lead-to-sale attribution methods and traced where they disagreed.
 - [Language Model Evaluation](https://mvtech.solutions/work/#model-evaluation) describes the founder’s work preparing data tasks, comparing language model answers and correcting errors.
-- [Production Data Pipelines](https://mvtech.solutions/work/#production-pipelines) covers change data capture into Amazon Redshift, scheduled report recovery and checks for incomplete loads.
 
 ## Company, delivery and next steps
 

@@ -392,7 +392,73 @@
   {
     "route": "/work/",
     "slug": "work",
-    "title": "Business Intelligence Platform and Social Media Automation",
-    "kicker": "Software, data and marketing projects"
+    "title": "Case studies and work examples",
+    "kicker": "Software, data, AI and marketing projects"
+  },
+  {
+    "route": "/work/accounting-connector-for-ai-assistant/",
+    "slug": "work-accounting-connector-for-ai-assistant",
+    "title": "A read-only Xero connector for an AI assistant",
+    "kicker": "Case study · MCP and accounting data"
+  },
+  {
+    "route": "/work/ai-reporting-assistant-mcp/",
+    "slug": "work-ai-reporting-assistant-mcp",
+    "title": "An AI assistant that answers from your reports",
+    "kicker": "Case study · MCP and AI connectors"
+  },
+  {
+    "route": "/work/blockchain-wallet-labeling-taxonomy/",
+    "slug": "work-blockchain-wallet-labeling-taxonomy",
+    "title": "A labeling taxonomy for blockchain wallets",
+    "kicker": "Case study · Blockchain intelligence data"
+  },
+  {
+    "route": "/work/business-central-finance-reconciliation/",
+    "slug": "work-business-central-finance-reconciliation",
+    "title": "Business Central data that reconciles to the ledger",
+    "kicker": "Case study · Finance data integration"
+  },
+  {
+    "route": "/work/multi-chain-ledger-bigquery/",
+    "slug": "work-multi-chain-ledger-bigquery",
+    "title": "A multi-chain transaction ledger in BigQuery",
+    "kicker": "Case study · Blockchain data engineering"
+  },
+  {
+    "route": "/work/power-bi-analysis-services-impact-review/",
+    "slug": "work-power-bi-analysis-services-impact-review",
+    "title": "Finding what breaks before a Power BI migration",
+    "kicker": "Case study · Power BI and Analysis Services"
+  },
+  {
+    "route": "/work/redshift-cdc-pipeline-operations/",
+    "slug": "work-redshift-cdc-pipeline-operations",
+    "title": "Running change data capture pipelines into Redshift",
+    "kicker": "Case study · Data pipeline operations"
+  },
+  {
+    "route": "/work/reporting-platform-streamlit-redshift/",
+    "slug": "work-reporting-platform-streamlit-redshift",
+    "title": "A reporting platform on Redshift with scheduled snapshots",
+    "kicker": "Case study · Business intelligence platform"
+  },
+  {
+    "route": "/work/snowflake-reporting-migration/",
+    "slug": "work-snowflake-reporting-migration",
+    "title": "Moving sales and inventory reporting into Snowflake",
+    "kicker": "Case study · Data warehouse migration"
+  },
+  {
+    "route": "/work/website-search-and-ai-visibility/",
+    "slug": "work-website-search-and-ai-visibility",
+    "title": "A website built for search and AI answers",
+    "kicker": "Case study · Web development"
+  },
+  {
+    "route": "/work/workflow-automation-telemetry/",
+    "slug": "work-workflow-automation-telemetry",
+    "title": "Telemetry for n8n workflow automation",
+    "kicker": "Case study · Workflow automation"
   }
 ]

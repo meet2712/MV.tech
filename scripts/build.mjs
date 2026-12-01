@@ -4,6 +4,7 @@
 //   content/pages/*.html       hand-written pages: a <!--meta {json}--> header followed by <main>…</main>
 //   content/consulting.json    service and engagement pages (rendered by templates.servicePage)
 //   content/insights/*.html    articles: <!--meta {json}--> header followed by the article body
+//   content/work/*.html        case studies: <!--meta {json}--> header followed by the case study body
 //   content/page-dates.json    registry of content hashes -> published / modified dates (kept accurate automatically)
 //
 // Outputs: <route>/index.html for every page, sitemap.xml, llms-full.txt, 404.html and the OG-image manifest.
@@ -11,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { attr, escapeHtml as h, fileFor, htmlToText, parseFragment, slugFor, stripTags, textContent, walk } from './html.mjs';
-import { articlePage, callButton, contractingParty, fillFacts, icon, insightsIndex, legalLine, officeAddressLines, officeMapUrl, officesBlock, overlapTable, servicePage } from './templates.mjs';
+import { articlePage, callButton, caseCards, caseStudyPage, contractingParty, fillFacts, icon, insightsIndex, legalLine, officeAddressLines, officeMapUrl, officesBlock, overlapTable, servicePage } from './templates.mjs';
 
 const site = JSON.parse(await readFile('content/site.json', 'utf8'));
 const origin = site.origin;
@@ -40,10 +41,25 @@ function parseMetaFile(source, file) {
 
 const pages = [];
 
+// Case studies are read first because the Work page prints a card for each one.
+const caseTemplateRevision = '2026-12-01-case-studies';
+const studies = [];
+for (const name of (await readdir('content/work').catch(() => [])).filter((f) => f.endsWith('.html')).sort()) {
+  const file = `content/work/${name}`;
+  const { meta, body } = parseMetaFile(await readFile(file, 'utf8'), file);
+  const slug = name.replace(/\.html$/, '');
+  for (const field of ['name', 'title', 'pageTitle', 'description', 'kicker', 'workType', 'status', 'summary', 'tools', 'serviceKeys', 'relatedCases', 'order', 'published']) {
+    if (meta[field] === undefined) throw new Error(`${file}: case study meta is missing "${field}"`);
+  }
+  const words = stripTags(body).split(/\s+/).filter(Boolean).length;
+  studies.push({ ...meta, slug, route: `/work/${slug}/`, bodyHtml: body, words, readingTime: Math.max(2, Math.round(words / 220)), sourceFile: file, hashSource: hash(caseTemplateRevision + JSON.stringify(meta) + body) });
+}
+studies.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+
 for (const name of (await readdir('content/pages')).filter((f) => f.endsWith('.html')).sort()) {
   const file = `content/pages/${name}`;
   const { meta, body: sourceBody } = parseMetaFile(await readFile(file, 'utf8'), file);
-  const body = sourceBody.replace('<!--offices-->', () => officesBlock(site)).replace('<!--overlap-->', () => overlapTable(site));
+  const body = sourceBody.replace('<!--offices-->', () => officesBlock(site)).replace('<!--overlap-->', () => overlapTable(site)).replace('<!--case-studies-->', () => caseCards(studies, site, { anchors: true }));
   pages.push({ ...meta, body, kind: meta.kind ?? 'page', source: file, hashSource: hash(JSON.stringify(meta) + body) });
 }
 
@@ -52,7 +68,7 @@ for (const page of consulting) {
   pages.push({
     route: page.path, title: page.title, description: page.description, name: page.name, kind: 'service', key: page.key,
     ogTitle: page.ogTitle ?? page.name, ogKicker: page.ogKicker ?? (page.path.startsWith('/services/') ? 'Service · Remote-first senior specialists' : 'How we work'),
-    body: servicePage(page, site, consulting), service: page, source: 'content/consulting.json', hashSource: hash(page),
+    body: servicePage(page, site, consulting, studies), service: page, source: 'content/consulting.json', hashSource: hash(page),
   });
 }
 
@@ -87,6 +103,16 @@ for (const article of articles) {
   });
   article.body = article.bodyHtml;
   pages.push({ ...article, kind: 'article', body: articlePage(article, site), article });
+}
+// Case study pages, and the list of them on the Work page.
+for (const study of studies) Object.assign(study, dates(study));
+for (const study of studies) {
+  study.body = study.bodyHtml;
+  pages.push({ ...study, kind: 'case', body: caseStudyPage(study, site, consulting, articles, studies), study });
+}
+{
+  const workPage = pages.find((page) => page.route === '/work/');
+  if (workPage && studies.length) workPage.itemList = studies.map((study) => ({ name: study.title, url: origin + study.route }));
 }
 {
   const indexPage = {
@@ -196,8 +222,8 @@ function schemaGraph(page) {
   };
   const founder = { '@type': 'Person', '@id': `${origin}/#founder`, name: site.founder.name, jobTitle: site.founder.jobTitle, description: site.founder.description, url: `${origin}/about/`, worksFor: { '@id': `${origin}/#organization` }, sameAs: site.founder.sameAs, knowsAbout: site.knowsAbout, hasCredential: site.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: c.category, recognizedBy: { '@type': 'Organization', name: c.issuer } })) };
   const website = { '@type': 'WebSite', '@id': `${origin}/#website`, name: site.name, alternateName: site.alternateNames.slice(0, 3), url: `${origin}/`, description: site.shortSummary, publisher: { '@id': `${origin}/#organization` }, inLanguage: 'en-US' };
-  const crumbs = page.route === '/' ? null : [{ name: 'Home', url: origin + '/' }, ...(page.route.startsWith('/services/') && page.route !== '/services/' ? [{ name: 'Services', url: origin + '/services/' }] : []), ...(page.kind === 'article' ? [{ name: 'Insights', url: origin + '/insights/' }] : []), ...(page.service?.parent ? [{ name: page.service.parent.name, url: origin + page.service.parent.url }] : []), { name: page.name, url }];
-  const types = { '/': 'WebPage', '/about/': 'AboutPage', '/contact/': 'ContactPage', '/services/': 'CollectionPage', '/insights/': 'CollectionPage', '/faq/': 'FAQPage' };
+  const crumbs = page.route === '/' ? null : [{ name: 'Home', url: origin + '/' }, ...(page.route.startsWith('/services/') && page.route !== '/services/' ? [{ name: 'Services', url: origin + '/services/' }] : []), ...(page.kind === 'article' ? [{ name: 'Insights', url: origin + '/insights/' }] : []), ...(page.kind === 'case' ? [{ name: 'Work examples', url: origin + '/work/' }] : []), ...(page.service?.parent ? [{ name: page.service.parent.name, url: origin + page.service.parent.url }] : []), { name: page.name, url }];
+  const types = { '/': 'WebPage', '/about/': 'AboutPage', '/contact/': 'ContactPage', '/services/': 'CollectionPage', '/insights/': 'CollectionPage', '/work/': 'CollectionPage', '/faq/': 'FAQPage' };
   const faq = extractFaq(page.body);
   const webpage = {
     '@type': types[page.route] ?? 'WebPage', '@id': `${url}#webpage`, url, name: page.pageTitle ?? page.title, description: page.description, isPartOf: { '@id': `${origin}/#website` }, about: { '@id': `${origin}/#organization` },
@@ -217,6 +243,11 @@ function schemaGraph(page) {
   if (page.kind === 'article') {
     webpage.mainEntity = { '@id': `${url}#article` };
     graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true });
+  }
+  if (page.kind === 'case') {
+    // A case study is an article about delivered work; "about" names the services it demonstrates.
+    webpage.mainEntity = { '@id': `${url}#article` };
+    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, articleSection: 'Case study', about: page.study.serviceKeys.map((key) => { const service = consulting.find((p) => p.key === key); return { '@type': 'Service', '@id': `${origin}${service.path}#service`, name: service.name, url: origin + service.path }; }), wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true });
   }
   if (page.route === '/services/') {
     const catalog = {
@@ -244,7 +275,8 @@ function schemaGraph(page) {
 function layout(page, { noindex = false } = {}) {
   const url = origin + page.route;
   const ogImage = `${origin}/images/og/${page.ogSlug ?? slugFor(page.route)}.jpg`;
-  const bodyClass = ['site-body', page.kind === 'article' ? 'is-article' : '', page.route === '/' ? 'is-home' : ''].filter(Boolean).join(' ');
+  const isArticle = page.kind === 'article' || page.kind === 'case';
+  const bodyClass = ['site-body', isArticle ? 'is-article' : '', page.route === '/' ? 'is-home' : ''].filter(Boolean).join(' ');
   return `<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -256,7 +288,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="canonical" href="${url}">
 ${cleanAddress}
 ${page.route === '/' ? `<meta name="google-site-verification" content="${site.googleSiteVerification}">${site.bingSiteVerification ? `\n<meta name="msvalidate.01" content="${h(site.bingSiteVerification)}">` : ''}` : ''}
-<meta name="author" content="${h(page.kind === 'article' ? site.founder.name : site.name)}">
+<meta name="author" content="${h(isArticle ? site.founder.name : site.name)}">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/favicon.ico" sizes="any">
@@ -270,7 +302,7 @@ ${page.route === '/' ? `<meta name="google-site-verification" content="${site.go
 <link rel="alternate" type="text/plain" title="AI-readable site summary" href="${origin}/llms.txt">
 <link rel="alternate" type="text/plain" title="AI-readable full site context" href="${origin}/llms-full.txt">
 <link rel="sitemap" type="application/xml" title="XML sitemap" href="${origin}/sitemap.xml">
-<meta property="og:type" content="${page.kind === 'article' ? 'article' : 'website'}">
+<meta property="og:type" content="${isArticle ? 'article' : 'website'}">
 <meta property="og:site_name" content="${h(site.name)}">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="${url}">
@@ -281,14 +313,14 @@ ${page.route === '/' ? `<meta name="google-site-verification" content="${site.go
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${h(page.ogTitle ?? page.name)} – ${h(site.name)}">
-${page.kind === 'article' ? `<meta property="article:published_time" content="${page.published}">\n<meta property="article:modified_time" content="${page.modified}">\n<meta property="article:author" content="${h(site.founder.name)}">` : ''}
+${isArticle ? `<meta property="article:published_time" content="${page.published}">\n<meta property="article:modified_time" content="${page.modified}">\n<meta property="article:author" content="${h(site.founder.name)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${h(page.pageTitle ?? page.title)}">
 <meta name="twitter:description" content="${h(page.description)}">
 <meta name="twitter:image" content="${ogImage}">
 <meta name="twitter:image:alt" content="${h(page.ogTitle ?? page.name)} – ${h(site.name)}">
 <link rel="preload" href="/fonts/inter-latin-site.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${stylesheetUrl}">
+${page.route === '/' ? `<link rel="preload" href="/images/brand-monogram-light.svg" as="image" type="image/svg+xml">\n` : ''}<link rel="stylesheet" href="${stylesheetUrl}">
 <script src="${iconsUrl}" defer></script>
 <script src="${siteScriptUrl}" defer></script>
 <script type="application/ld+json">${jsonLd(schemaGraph(page))}</script>
@@ -369,7 +401,7 @@ const llmsBody = ordered.map((p) => `\n---\n\n# ${p.pageTitle ?? p.title}\n\nURL
 await writeFile('llms-full.txt', llmsHeader + llmsBody);
 
 // OG manifest for scripts/build-og.mjs and the registry for the next build.
-await writeFile('content/og-manifest.json', JSON.stringify(ordered.map((p) => ({ route: p.route, slug: slugFor(p.route), title: p.ogTitle ?? p.name, kicker: p.ogKicker ?? (p.kind === 'article' ? 'Insight' : site.shortSummary) })), null, 2) + '\n');
+await writeFile('content/og-manifest.json', JSON.stringify(ordered.map((p) => ({ route: p.route, slug: slugFor(p.route), title: p.ogTitle ?? p.name, kicker: p.ogKicker ?? (p.kind === 'article' ? 'Insight' : p.kind === 'case' ? 'Case study' : site.shortSummary) })), null, 2) + '\n');
 await writeFile(registryFile, JSON.stringify(Object.fromEntries(Object.entries(registry).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
 
-console.log(`Built ${pages.length} pages (${articles.length} articles), 404.html, sitemap.xml and llms-full.txt. Latest content change: ${latest}.`);
+console.log(`Built ${pages.length} pages (${articles.length} articles, ${studies.length} case studies), 404.html, sitemap.xml and llms-full.txt. Latest content change: ${latest}.`);

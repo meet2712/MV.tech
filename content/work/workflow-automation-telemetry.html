@@ -1,0 +1,68 @@
+<!--meta
+{
+  "name": "Telemetry for n8n workflow automation",
+  "title": "Telemetry for n8n automations: which workflows run, fail and matter",
+  "pageTitle": "n8n Workflow Telemetry Design: Case Study | MV.tech Solutions",
+  "description": "A design and prototype for reporting on n8n automations: raw, normalized and reporting layers built from workflow and execution data, with secrets masked.",
+  "kicker": "Workflow automation",
+  "workType": "Telemetry architecture and prototype",
+  "status": "Design and prototype",
+  "summary": "A design and prototype for reporting on n8n automations and AI workflows: raw, normalized and reporting layers in Amazon Redshift, with secrets masked before storage.",
+  "tools": ["n8n", "Amazon Redshift", "JSON Schema", "SQL"],
+  "serviceKeys": ["workflow-automation", "agentic-ai", "data-engineering"],
+  "relatedCases": ["reporting-platform-streamlit-redshift", "website-search-and-ai-visibility"],
+  "relatedArticleRoutes": [
+    "/insights/what-is-agentic-ai-and-when-does-a-business-need-an-ai-agent/"
+  ],
+  "order": 10,
+  "ogTitle": "Telemetry for n8n workflow automation",
+  "ogKicker": "Case study · Workflow automation",
+  "published": "2026-12-01",
+  "keywords": ["n8n telemetry", "n8n monitoring", "workflow automation reporting", "medallion architecture", "AI workflow observability"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> A team running many n8n automations, including AI workflows, needed a way to understand them: which ones run, which fail and how they are used.</li>
+    <li><strong>Work.</strong> Our founder reviewed exported workflow definitions and execution records, then designed three layers for them: a raw layer with secrets masked, a normalized layer and reporting aggregates.</li>
+    <li><strong>Status.</strong> This is a design and prototype for a pilot, validated on sample data. It is not a production rollout.</li>
+  </ul>
+</div>
+
+<h2>What does n8n record?</h2>
+<p>n8n keeps two things that matter for reporting. The first is the definition of each workflow, stored as JSON that lists its nodes and how they connect. The second is a record of each execution, with its status and timings. Together they can answer most questions about an automation program, but only after they have been made safe to store and easy to query.</p>
+
+<h2>What did our founder design?</h2>
+<ul>
+  <li><strong>Bronze, the raw layer.</strong> Recognized secrets are masked before anything is written. Apart from that masking, exports are stored as received and never edited afterwards. Each record carries a provenance hash that ties it to the export it came from.</li>
+  <li><strong>Silver, the normalized layer.</strong> Workflows and executions become tables with consistent types and keys.</li>
+  <li><strong>Gold, the reporting layer.</strong> Aggregates built for reporting, such as runs and failures per workflow per day.</li>
+  <li><strong>Separate roles.</strong> People who read the reports do not need access to raw payloads, so each layer has its own access.</li>
+  <li><strong>Schemas for the exports.</strong> JSON schemas describe the workflow and execution data, so a change in an export is noticed when it arrives.</li>
+</ul>
+<p>The layers were designed for Amazon Redshift, alongside the same layering for a centralized operational data store.</p>
+
+<h2>Why mask secrets before the raw layer?</h2>
+<p>Workflow definitions and execution data can contain credentials, tokens and personal data, because nodes pass real values to one another. A raw layer is meant to be immutable. Anything written to it stays there. Masking therefore has to happen before the write, not as a clean-up afterwards.</p>
+
+<h2>What can a team answer with it?</h2>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Examples of questions this kind of reporting layer can answer</caption><thead><tr><th scope="col">Question</th><th scope="col">Data it needs</th></tr></thead><tbody>
+<tr><th scope="row">Which workflows failed this week?</th><td>Execution status by workflow and day</td></tr>
+<tr><th scope="row">Which workflows have not run for months?</th><td>Last execution date per workflow</td></tr>
+<tr><th scope="row">Which workflows call an AI model?</th><td>Node types in each workflow definition</td></tr>
+<tr><th scope="row">How long does each run take?</th><td>Start and end times per execution</td></tr>
+</tbody></table></div>
+
+<h2>What would this look like for your team?</h2>
+<p>A pilot takes one export of workflows and executions. We mask it, load the three layers and answer five questions you choose in advance. If the answers are useful, the load is scheduled and the questions become a dashboard. <a href="/services/workflow-automation/">Workflow automation consulting</a> covers building the automations themselves, and <a href="/services/agentic-ai/">agentic AI development</a> covers the logging an AI agent needs.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>Does n8n have built-in reporting?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>n8n shows the execution history of each workflow, and recent versions add summary views. A warehouse layer is for questions across every workflow over a longer period, joined with your own data, such as which team owns a workflow or what a run costs.</p></div></details>
+  <details><summary><span>What is a medallion, or Bronze, Silver and Gold, design?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It is a way of layering data. Bronze holds raw data as it arrived. Silver holds cleaned and consistently typed tables. Gold holds the aggregates that reports read. A problem in a report can then be traced back one layer at a time.</p></div></details>
+  <details><summary><span>Will telemetry expose the data that passes through our workflows?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It should not. Mask secrets and personal data before storage, keep raw data behind a restricted role and build reports from aggregates. Those three controls were part of this design from the start.</p></div></details>
+</div>
+
+<h2>Bring one export</h2>
+<p>Tell us how many workflows you run and what you most want to know about them. <a href="/contact/#online-enquiry">Describe your automation setup</a>.</p>

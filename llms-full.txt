@@ -41,7 +41,7 @@ Tired of hunting through Tableau or Power BI dashboards for one number? Ask the 
 
 This sample shows how an AI assistant can use the Model Context Protocol (MCP) to find reports, check when the data refreshed and calculate totals using the reader’s existing permissions.
 
-Explore the Business Intelligence Platform
+Read the AI reporting assistant case study
 
 #### Social Media Automation
 
@@ -72,6 +72,12 @@ Browse all services →
 - Campaign ContentPortrait artwork delivered slide by slide, with a full preview for review.
 - AI Usage ReportingA dashboard that shows when a missing day changes a comparison.
 - Language Model EvaluationReviewing model responses against the requirements of each task.
+- Power BI Impact ReviewFinding what breaks before a Power BI and Analysis Services migration.
+- Reporting PlatformScheduled snapshots from Redshift, report permissions and safe refreshes.
+- Accounting Connector for AIRead-only access to Xero data for an enterprise AI assistant.
+- Wallet Labeling TaxonomyConsistent scam categories, wallet labels and source confidence.
+- Automation TelemetryA design for reporting on n8n workflows, with secrets masked.
+- Our WebsiteBuilt to be found in search and cited by AI assistants.
 
 ### Ways to Work With Us
 
@@ -202,13 +208,13 @@ Company information
 - Founder
   Meet Vaghasia
 - Company profiles
-  LinkedIn·GoodFirms·Clutch
+  LinkedIn · GoodFirms · Clutch
 - India GSTIN
   24BZMPV4008F1ZA
 - Contact
   contact@mvtech.solutions
 - Phone
-  USA:+1 (516) 909-1020
+  USA: +1 (516) 909-1020
 Our offices
 
 ### Our US headquarters and India office.
@@ -331,11 +337,11 @@ Using the logo
 
 ### Five rules that cover almost every case.
 
-- Use the vector masters.They are the source of truth. The PNGs are for everyday work.
-- Match the logo to the background.Dark surfaces take the silver logo, white and pale surfaces the navy one.
-- When you cannot control the background,use a file ending-on-inkor-on-white. Each carries its own background and clear space.
-- Keep one dot of clear space.Nothing may enter the area around the logo equal to the teal dot's diameter.
-- MV never appears twice.The monogram is the letters M and V, and its dot is the full stop, so a lockup pairs the mark withtechonly, never with the full wordmark. Never retype the wordmark in a font.
+- Use the vector masters. They are the source of truth. The PNGs are for everyday work.
+- Match the logo to the background. Dark surfaces take the silver logo, white and pale surfaces the navy one.
+- When you cannot control the background, use a file ending -on-ink or -on-white. Each carries its own background and clear space.
+- Keep one dot of clear space. Nothing may enter the area around the logo equal to the teal dot's diameter.
+- MV never appears twice. The monogram is the letters M and V, and its dot is the full stop, so a lockup pairs the mark with tech only, never with the full wordmark. Never retype the wordmark in a font.
 Do not stretch, rotate, recolour or add effects to the logo, and do not place it on a busy or low-contrast area. The guidelines in the download show the misuses in full.
 
 Writing the name. The company name is MV.tech Solutions, written in full wherever it appears in text. The logo artwork reads MV.tech; use it as supplied and do not retype it. Do not add Inc. or LLC to the name.
@@ -1586,8 +1592,8 @@ Four routes for a US company adding engineers in India
 
 Use staff augmentation or an employer of record. In both, a company in India is the legal employer and handles payroll, statutory benefits and local tax, so you are not directing self-employed individuals as if they were staff.
 
-- Choose staff augmentationwhen you want the supplier to provide and vet the engineers, cover absences and replace someone who is not working out. You direct the priorities and the supplier remains responsible for its people.
-- Choose an employer of recordwhen you have already found the person you want and need a compliant way to employ them.
+- Choose staff augmentation when you want the supplier to provide and vet the engineers, cover absences and replace someone who is not working out. You direct the priorities and the supplier remains responsible for its people.
+- Choose an employer of record when you have already found the person you want and need a compliant way to employ them.
 Either way, put the overlap in the contract. A typical arrangement with US Eastern time is 9:00 am to 1:00 pm Eastern, which is evening in India, so make sure the engineers have agreed to those hours.
 
 ### When does a contractor start to look like an employee?
@@ -1604,9 +1610,9 @@ If a contractor is treated as an employee, the company can face claims for emplo
 
 Do not assume you do. In general, an employer owns work an employee creates in the course of the job, while an independent contractor keeps the copyright in what they write unless it is assigned in writing.
 
-- With a contractor,the agreement should assign all work product to your company in writing, and state that the assignment is permanent and worldwide. Indian copyright law can apply default limits on duration and territory when an assignment is silent on them.
-- With an EOR or a services company,you need two links in the chain: the engineer assigns their work to the employer, and the employer assigns it to you. Ask to see that both are in place.
-- In every case,add confidentiality terms and keep the code in repositories your company owns from the first day.
+- With a contractor, the agreement should assign all work product to your company in writing, and state that the assignment is permanent and worldwide. Indian copyright law can apply default limits on duration and territory when an assignment is silent on them.
+- With an EOR or a services company, you need two links in the chain: the engineer assigns their work to the employer, and the employer assigns it to you. Ask to see that both are in place.
+- In every case, add confidentiality terms and keep the code in repositories your company owns from the first day.
 
 ### What about tax and a permanent establishment?
 
@@ -1626,10 +1632,10 @@ Raise sector rules early. Health data under HIPAA, financial data and some state
 
 ### How should you choose?
 
-- A defined project with an end date:a contractor or a scoped project with a services company.
-- One or two engineers for months, working under your direction:staff augmentation, or an EOR if you have already chosen the person.
-- A team of several engineers with a mix of skills:staff augmentation or a dedicated team from one supplier, so continuity and replacement are their responsibility.
-- A permanent team that will keep growing:start with staff augmentation or an EOR, and consider a subsidiary when the team is large enough to justify the setup and compliance work.
+- A defined project with an end date: a contractor or a scoped project with a services company.
+- One or two engineers for months, working under your direction: staff augmentation, or an EOR if you have already chosen the person.
+- A team of several engineers with a mix of skills: staff augmentation or a dedicated team from one supplier, so continuity and replacement are their responsibility.
+- A permanent team that will keep growing: start with staff augmentation or an EOR, and consider a subsidiary when the team is large enough to justify the setup and compliance work.
 
 ### Frequently asked questions
 
@@ -1838,21 +1844,21 @@ How common warehouse features map to Snowflake
 
 ### How do you migrate a data warehouse to Snowflake, step by step?
 
-- Inventory what exists.List the tables with their sizes and row counts, the ETL jobs and schedules, the stored procedures, the reports and their owners, and the users and roles. Query logs show which tables and reports are still used. Those that are not do not need to move.
-- Decide what moves first and what gets redesigned.Lift and shift keeps the table structures and gets you off the old platform sooner. A redesign fixes the model and takes longer. A common compromise is to move structures as they are, then remodel one subject area at a time.
-- Convert schemas and SQL.Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake stores unquoted names in upper case. Translate dialect-specific functions. Snowflake’s SnowConvert tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.
-- Load history.Export tables to compressed Parquet or CSV files in cloud storage, create a stage and load them with COPY INTO. Load the largest tables in date ranges so that a failure repeats only one range. Record row counts and control totals for every load.
-- Rebuild the pipelines.Point ingestion at Snowflake using batch loads, Snowpipe for files that arrive continuously, or the ELT tool you already use. Then rebuild the transformations in dependency order and schedule them with tasks, dbt or your orchestrator.
-- Run old and new in parallel.For at least one full reporting cycle, usually a month-end, load both warehouses from the same sources and compare them every day.
-- Cut over report by report.Switch a report when its totals match and its owner has signed off. Keep the old warehouse read-only for an agreed period, then switch it off.
+- Inventory what exists. List the tables with their sizes and row counts, the ETL jobs and schedules, the stored procedures, the reports and their owners, and the users and roles. Query logs show which tables and reports are still used. Those that are not do not need to move.
+- Decide what moves first and what gets redesigned. Lift and shift keeps the table structures and gets you off the old platform sooner. A redesign fixes the model and takes longer. A common compromise is to move structures as they are, then remodel one subject area at a time.
+- Convert schemas and SQL. Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake stores unquoted names in upper case. Translate dialect-specific functions. Snowflake’s SnowConvert tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.
+- Load history. Export tables to compressed Parquet or CSV files in cloud storage, create a stage and load them with COPY INTO. Load the largest tables in date ranges so that a failure repeats only one range. Record row counts and control totals for every load.
+- Rebuild the pipelines. Point ingestion at Snowflake using batch loads, Snowpipe for files that arrive continuously, or the ELT tool you already use. Then rebuild the transformations in dependency order and schedule them with tasks, dbt or your orchestrator.
+- Run old and new in parallel. For at least one full reporting cycle, usually a month-end, load both warehouses from the same sources and compare them every day.
+- Cut over report by report. Switch a report when its totals match and its owner has signed off. Keep the old warehouse read-only for an agreed period, then switch it off.
 
 ### How do you prove the Snowflake numbers match?
 
 Compare the two warehouses at three levels, from the cheapest check to the one people care about.
 
-- Row countsfor each table and each load date.
-- Control totals:sums of the key amounts and counts of distinct keys by period.
-- Report figures:the numbers on the reports people use, such as month-end revenue by entity, agreed with the old report for closed periods.
+- Row counts for each table and each load date.
+- Control totals: sums of the key amounts and counts of distinct keys by period.
+- Report figures: the numbers on the reports people use, such as month-end revenue by entity, agreed with the old report for closed periods.
 Inside Snowflake, the HASH_AGG function returns one fingerprint for a whole table, which is a quick way to confirm that two Snowflake copies are identical after a reload. Between platforms, rely on counts and totals, because hash functions differ from one system to another.
 
 Keep a log of every difference. Some are improvements, such as a duplicate removed or a rounding error fixed. Each one needs a reason and the name of the report owner who accepted it. The same method is described in our guide to checking a reporting migration.
@@ -1861,11 +1867,11 @@ Keep a log of every difference. Some are improvements, such as a duplicate remov
 
 Snowflake charges for compute while a virtual warehouse is running, by the second with a one-minute minimum each time it resumes, and for compressed storage by the month. Compute is usually the larger part, and it is the part you control.
 
-- Auto-suspend every warehouseafter a minute or two of inactivity, with auto-resume on.
-- Start with small warehousesand increase the size only when a specific workload needs it.
-- Set resource monitorsthat alert, then suspend a warehouse, at a credit limit.
-- Give each workload its own warehouseso you can see what loading, transformation and BI each cost.
-- Budget for the overlap.During the parallel run you pay for both platforms, so agree its length in advance.
+- Auto-suspend every warehouse after a minute or two of inactivity, with auto-resume on.
+- Start with small warehouses and increase the size only when a specific workload needs it.
+- Set resource monitors that alert, then suspend a warehouse, at a credit limit.
+- Give each workload its own warehouse so you can see what loading, transformation and BI each cost.
+- Budget for the overlap. During the parallel run you pay for both platforms, so agree its length in advance.
 
 ### Snowflake cutover checklist
 
@@ -1881,11 +1887,11 @@ Snowflake charges for compute while a virtual warehouse is running, by the secon
 
 ### Common mistakes in a Snowflake migration
 
-- Converting procedures line by line.Row-by-row loops that were tolerable on the old server are slow and expensive in Snowflake. Rewrite them as set-based SQL.
-- Moving everything.Unused tables and reports add conversion and testing work for no benefit.
-- Skipping the parallel runto save a month of double running costs. Differences then surface in front of the people who use the reports.
-- One large warehouse for every workload,left running. Costs rise and nobody can tell which workload caused them.
-- Assuming constraints still protect the data.Without tests, duplicates arrive silently.
+- Converting procedures line by line. Row-by-row loops that were tolerable on the old server are slow and expensive in Snowflake. Rewrite them as set-based SQL.
+- Moving everything. Unused tables and reports add conversion and testing work for no benefit.
+- Skipping the parallel run to save a month of double running costs. Differences then surface in front of the people who use the reports.
+- One large warehouse for every workload, left running. Costs rise and nobody can tell which workload caused them.
+- Assuming constraints still protect the data. Without tests, duplicates arrive silently.
 
 ### Frequently asked questions
 
@@ -1989,9 +1995,9 @@ India Standard Time is 9.5 hours ahead of US Eastern in summer and 10.5 in winte
 
 India, in most comparisons of the same role and seniority. Published rate surveys differ and change every year, so compare written quotes for the same role instead of relying on averages. Add the costs that do not appear in a rate:
 
-- Your own time.A team with less overlap needs better written requirements and more deliberate reviews.
-- Seniority.A lower rate for a less experienced engineer is not a saving if your leads spend the difference supervising.
-- Structure.Hiring across three Latin American countries can mean three sets of contracts, payroll providers or vendors.
+- Your own time. A team with less overlap needs better written requirements and more deliberate reviews.
+- Seniority. A lower rate for a less experienced engineer is not a saving if your leads spend the difference supervising.
+- Structure. Hiring across three Latin American countries can mean three sets of contracts, payroll providers or vendors.
 What drives the price of an India team is set out in our guide to what a remote data engineering team from India costs.
 
 ### Which is faster to hire in?
@@ -2243,13 +2249,13 @@ How BigQuery differs from a traditional data warehouse
 
 ### How do you migrate a data warehouse to BigQuery, step by step?
 
-- Assess the current warehouse.Google’s migration assessment reads metadata and query logs from sources such as Teradata and Amazon Redshift and reports what is used. For other sources, build the inventory yourself: tables and sizes, jobs, reports and the queries that run most often.
-- Design the target.Decide the projects and datasets, commonly separate layers for raw, modeled and reporting data. Choose the dataset location. For each large table, choose a partition column and clustering columns from how it is actually queried.
-- Set access and cost limits before loading.Grant roles at project or dataset level, add row-level and column-level security where the data requires it, and put query limits in place while the only users are the migration team.
-- Translate the SQL.The batch SQL translator converts scripts to GoogleSQL in bulk, and the interactive translator handles single queries. Review procedural code, date and time functions, implicit type conversions and anything that depended on case-insensitive comparison, because BigQuery compares strings case-sensitively by default.
-- Load history.Export tables to Cloud Storage as Parquet or Avro and run load jobs, or use the BigQuery Data Transfer Service to move data from Amazon Redshift or Teradata. Load in date ranges and record row counts and control totals for each range.
-- Rebuild the pipelines.Point ingestion at BigQuery with your ELT tool, the Data Transfer Service or the Storage Write API for streaming. Rebuild transformations with scheduled queries, Dataform or dbt, and orchestrate them with Cloud Composer or the scheduler you already run.
-- Run in parallel, then cut over.Load both warehouses from the same sources through a full reporting cycle. Switch each report when its totals match and its owner signs off, keep the old warehouse read-only for an agreed period, then switch it off.
+- Assess the current warehouse. Google’s migration assessment reads metadata and query logs from sources such as Teradata and Amazon Redshift and reports what is used. For other sources, build the inventory yourself: tables and sizes, jobs, reports and the queries that run most often.
+- Design the target. Decide the projects and datasets, commonly separate layers for raw, modeled and reporting data. Choose the dataset location. For each large table, choose a partition column and clustering columns from how it is actually queried.
+- Set access and cost limits before loading. Grant roles at project or dataset level, add row-level and column-level security where the data requires it, and put query limits in place while the only users are the migration team.
+- Translate the SQL. The batch SQL translator converts scripts to GoogleSQL in bulk, and the interactive translator handles single queries. Review procedural code, date and time functions, implicit type conversions and anything that depended on case-insensitive comparison, because BigQuery compares strings case-sensitively by default.
+- Load history. Export tables to Cloud Storage as Parquet or Avro and run load jobs, or use the BigQuery Data Transfer Service to move data from Amazon Redshift or Teradata. Load in date ranges and record row counts and control totals for each range.
+- Rebuild the pipelines. Point ingestion at BigQuery with your ELT tool, the Data Transfer Service or the Storage Write API for streaming. Rebuild transformations with scheduled queries, Dataform or dbt, and orchestrate them with Cloud Composer or the scheduler you already run.
+- Run in parallel, then cut over. Load both warehouses from the same sources through a full reporting cycle. Switch each report when its totals match and its owner signs off, keep the old warehouse read-only for an agreed period, then switch it off.
 
 ### How do you keep BigQuery costs under control?
 
@@ -2271,18 +2277,18 @@ Use the same three levels as any warehouse migration: row counts by partition, c
 
 When totals differ, these are the usual causes:
 
-- Time zones.A BigQuery TIMESTAMP is a point in time in UTC, and a DATETIME has no time zone. Daily totals shift if a source column stored local time.
-- Numeric types.Use NUMERIC for money, not FLOAT64. Floating-point totals drift by small amounts that grow with volume.
-- Text comparison.Joins and filters that matched regardless of case, or ignored trailing spaces, in the old warehouse may not match in BigQuery.
-- Duplicates.Keys are not enforced, so a rerun load can insert the same rows twice unless the pipeline prevents it.
+- Time zones. A BigQuery TIMESTAMP is a point in time in UTC, and a DATETIME has no time zone. Daily totals shift if a source column stored local time.
+- Numeric types. Use NUMERIC for money, not FLOAT64. Floating-point totals drift by small amounts that grow with volume.
+- Text comparison. Joins and filters that matched regardless of case, or ignored trailing spaces, in the old warehouse may not match in BigQuery.
+- Duplicates. Keys are not enforced, so a rerun load can insert the same rows twice unless the pipeline prevents it.
 
 ### Common mistakes in a BigQuery migration
 
-- Copying the old design unchanged.Large tables without partitions make every query scan the full history.
-- Opening access before limits are set.One exploratory query on a large table can cost more than a month of planned usage.
-- Creating datasets in the wrong location.If data must stay in a particular country or region, that has to be decided before the first load.
-- Trusting translated SQL without tests.Translation preserves syntax more reliably than meaning.
-- Skipping the parallel run.It is the only stage that shows whether the reports still agree.
+- Copying the old design unchanged. Large tables without partitions make every query scan the full history.
+- Opening access before limits are set. One exploratory query on a large table can cost more than a month of planned usage.
+- Creating datasets in the wrong location. If data must stay in a particular country or region, that has to be decided before the first load.
+- Trusting translated SQL without tests. Translation preserves syntax more reliably than meaning.
+- Skipping the parallel run. It is the only stage that shows whether the reports still agree.
 
 ### Frequently asked questions
 
@@ -2369,20 +2375,20 @@ A spreadsheet has become a system of record when a figure in it cannot be rebuil
 
 The usual signals:
 
-- Typed-in adjustments.Someone overwrites a cell each month because the source is known to be wrong, and the correction exists nowhere else.
-- Versioned filenames.A file calledreport_final_v3.xlsxis a change log without the log.
-- Lookups into other spreadsheets.A VLOOKUP into a file on a shared drive is a dependency on an undocumented table.
-- Two numbers for the same thing.The dashboard says one figure, the board pack another, and the spreadsheet is the one people believe.
+- Typed-in adjustments. Someone overwrites a cell each month because the source is known to be wrong, and the correction exists nowhere else.
+- Versioned filenames. A file called report_final_v3.xlsx is a change log without the log.
+- Lookups into other spreadsheets. A VLOOKUP into a file on a shared drive is a dependency on an undocumented table.
+- Two numbers for the same thing. The dashboard says one figure, the board pack another, and the spreadsheet is the one people believe.
 Each is a reason to treat the spreadsheet as a legacy system with an undocumented data model.
 
 ### Where are the sources and the rules hiding?
 
 The sources are usually a handful of systems behind the export buttons, and the rules are in the formulas, the pivot filters and the adjustments people apply by hand. More of this discovery happens in conversation than in a database catalog.
 
-- Trace each tab backwards.Who pastes into it, from which system, with which filters and date range.
-- Read the formulas as transformation rules.Nested IFs that map codes to categories, SUMIFS with hard-coded dates. Each needs a name, an owner and a test.
-- Collect the rules in people's heads."We always exclude the intercompany entities." Write them down verbatim, then make them precise.
-- Find the mapping tables hiding in tabs.Cost-center hierarchies, region lists, owner assignments. These become dimension tables, each with an owner.
+- Trace each tab backwards. Who pastes into it, from which system, with which filters and date range.
+- Read the formulas as transformation rules. Nested IFs that map codes to categories, SUMIFS with hard-coded dates. Each needs a name, an owner and a test.
+- Collect the rules in people's heads. "We always exclude the intercompany entities." Write them down verbatim, then make them precise.
+- Find the mapping tables hiding in tabs. Cost-center hierarchies, region lists, owner assignments. These become dimension tables, each with an owner.
 The output is a rule register: one row per rule, where it lives today, what it does, who decides it and a worked example from a recent month. Both sides sign it off before anything is built.
 
 ### What order should the work happen in?
@@ -2763,16 +2769,16 @@ By Meet Vaghasia, Founder & Lead Engineer · Published October 12, 2026 · Updat
 
 In brief
 
-- If asupplier statementdiffers from Business Central, compare both balances for the same vendor, currency and closing date. Then match the documents behind the difference.
-- If Business Central agrees with the supplier and thewarehouse still disagrees, trace the entries from the ledger to the report. Check posting dates, amounts, reversals and the last successful refresh.
+- If a supplier statement differs from Business Central, compare both balances for the same vendor, currency and closing date. Then match the documents behind the difference.
+- If Business Central agrees with the supplier and the warehouse still disagrees, trace the entries from the ledger to the report. Check posting dates, amounts, reversals and the last successful refresh.
 
 ### How do you reconcile a supplier statement in Business Central?
 
 Business Central calls suppliers vendors, so supplier statement reconciliation and vendor statement reconciliation are the same task: agreeing the balance a supplier says you owe with the balance on that vendor’s ledger. Work through three steps.
 
-- Start with one vendor and one statement date.In Business Central, run Vendor – Detail Trial Balance (report 304). Filter to the vendor and the statement period. Use the currency on the statement and compare the opening balances first. If they already differ, go back to the last agreed balance.Microsoft’s guide to the vendor report.
-- Match each invoice, credit and payment.Put the supplier’s document reference beside the external document number or payment reference in Business Central. Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice.How Business Central applies vendor entries.
-- Explain what remains.For each unmatched line, keep the reference, both dates, the amount in the statement currency and who will follow up. A missing invoice needs a copy from the supplier. A payment in transit needs its bank reference and clearing date. Recheck each item on the next statement.
+- Start with one vendor and one statement date. In Business Central, run Vendor – Detail Trial Balance (report 304). Filter to the vendor and the statement period. Use the currency on the statement and compare the opening balances first. If they already differ, go back to the last agreed balance. Microsoft’s guide to the vendor report.
+- Match each invoice, credit and payment. Put the supplier’s document reference beside the external document number or payment reference in Business Central. Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice. How Business Central applies vendor entries.
+- Explain what remains. For each unmatched line, keep the reference, both dates, the amount in the statement currency and who will follow up. A missing invoice needs a copy from the supplier. A payment in transit needs its bank reference and clearing date. Recheck each item on the next statement.
 
 #### A credit that crosses month-end
 
@@ -2832,13 +2838,13 @@ Finance will sometimes need a figure the ledger does not yet reflect, such as a 
 
 Ask for the control-total comparison for the most recent closed month, and ask which date field the periods are built on. If the first answer is a shrug and the second is unclear, the dashboard is not ready for decisions.
 
-- Closed-month totalsfor every account match the Business Central trial balance exactly, on a posting-date basis.
-- Entry countsper account and month match, catching missing rows that net to zero.
-- Reversalsare either both present or both excluded, and the rule is written down.
-- Dimensionscome from the posted dimension set, so history does not move when a code is renamed.
-- Amountssit in an exact-decimal column with no floating-point step in between.
-- The last extract timeis visible, with a note on whether the period is closed.
-- Overridesare listed where a reviewer can see them, with the reason for each.
+- Closed-month totals for every account match the Business Central trial balance exactly, on a posting-date basis.
+- Entry counts per account and month match, catching missing rows that net to zero.
+- Reversals are either both present or both excluded, and the rule is written down.
+- Dimensions come from the posted dimension set, so history does not move when a code is renamed.
+- Amounts sit in an exact-decimal column with no floating-point step in between.
+- The last extract time is visible, with a note on whether the period is closed.
+- Overrides are listed where a reviewer can see them, with the reason for each.
 
 ### What is a sensible first milestone?
 
@@ -2919,10 +2925,10 @@ By Meet Vaghasia, Founder & Lead Engineer · Published September 10, 2026 · Upd
 
 In brief
 
-- Choose ascoped projectwhen the outcome is clear and you want someone else accountable for delivering it.
-- Choosestaff augmentationwhen the work is ongoing or still taking shape and you want senior capacity working under your own direction.
-- Choosepermanent recruitmentwhen the role will exist for years and belongs inside your organization.
-- Compare both proposals against the same deliverable, including the time your own team will spend. See theeight-week cost example.
+- Choose a scoped project when the outcome is clear and you want someone else accountable for delivering it.
+- Choose staff augmentation when the work is ongoing or still taking shape and you want senior capacity working under your own direction.
+- Choose permanent recruitment when the role will exist for years and belongs inside your organization.
+- Compare both proposals against the same deliverable, including the time your own team will spend. See the eight-week cost example.
 Perhaps you have a warehouse migration to finish and a data platform to run afterward. One of those jobs has a finish line. The other needs someone to own it each month. That difference changes what you should ask a supplier to price.
 
 ### The three models, defined
@@ -2970,9 +2976,9 @@ The project quote starts $1,000 higher and costs $500 less once you include inte
 
 The comparison works the same way whatever the specialism. In consulting, the supplier is accountable for an agreed outcome. In staff augmentation, you direct the people and own the outcome yourself.
 
-- IT consulting vs staff augmentation.Consulting delivers an assessed system, a plan or a finished piece of work against a scope. Staff augmentation adds engineers or administrators to a team you already manage.
-- AI consulting vs staff augmentation.Choose consulting when you still need to decide which use case is worth building and how it will be evaluated. Choose augmentation when your team has designed the system and needs an AI engineer to build it under your direction.
-- Cloud consulting vs staff augmentation.Choose consulting for an architecture decision, a migration plan or a cost review. Choose augmentation for ongoing platform work that your leads will prioritize week by week.
+- IT consulting vs staff augmentation. Consulting delivers an assessed system, a plan or a finished piece of work against a scope. Staff augmentation adds engineers or administrators to a team you already manage.
+- AI consulting vs staff augmentation. Choose consulting when you still need to decide which use case is worth building and how it will be evaluated. Choose augmentation when your team has designed the system and needs an AI engineer to build it under your direction.
+- Cloud consulting vs staff augmentation. Choose consulting for an architecture decision, a migration plan or a cost review. Choose augmentation for ongoing platform work that your leads will prioritize week by week.
 The two can follow each other. A short consulting engagement settles the scope and architecture, and one of the same engineers then stays on as augmented capacity for the build.
 
 ### How to decide
@@ -2991,10 +2997,10 @@ A project has a natural end and clear acceptance, which limits the downside. Aug
 
 ### Common mistakes
 
-- Buying a project when you need a team.Fixed scopes fight with emerging requirements. If the roadmap is uncertain, embed people instead.
-- Buying "staff augmentation" that is really outsourcing.If you never meet the engineers and cannot direct them, it is not augmentation, whatever the contract says.
-- Hiring permanently for a temporary spike.Six months of intense delivery followed by maintenance is a job for consultants, not a new headcount line.
-- Treating recruitment and consulting as interchangeable.They have different scopes, fees and obligations. A good partner will tell you which one you are actually asking for.
+- Buying a project when you need a team. Fixed scopes fight with emerging requirements. If the roadmap is uncertain, embed people instead.
+- Buying "staff augmentation" that is really outsourcing. If you never meet the engineers and cannot direct them, it is not augmentation, whatever the contract says.
+- Hiring permanently for a temporary spike. Six months of intense delivery followed by maintenance is a job for consultants, not a new headcount line.
+- Treating recruitment and consulting as interchangeable. They have different scopes, fees and obligations. A good partner will tell you which one you are actually asking for.
 
 ### Combining the models
 
@@ -3084,10 +3090,10 @@ Companies hesitate about remote teams in India for one reason more than any othe
 
 India Standard Time is UTC+5:30 all year; India does not observe daylight saving. That places an Indian working day roughly like this relative to other regions:
 
-- United Kingdom and Europe:India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.
-- North America:India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting around midday IST, to cover the US morning.
-- Gulf:India is only 1.5 hours ahead of Dubai. Overlap is almost the whole day.
-- Asia-Pacific:India is 2.5 hours behind Singapore and 4.5 to 5.5 hours behind Sydney, so Australian afternoons coincide with Indian mornings.
+- United Kingdom and Europe: India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.
+- North America: India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting around midday IST, to cover the US morning.
+- Gulf: India is only 1.5 hours ahead of Dubai. Overlap is almost the whole day.
+- Asia-Pacific: India is 2.5 hours behind Singapore and 4.5 to 5.5 hours behind Sydney, so Australian afternoons coincide with Indian mornings.
 The practical conclusion: a team in India can give a European client a half-day of overlap without any adjustment, and can give an American client three to four hours every morning by shifting its day. It cannot give a single client both a full US afternoon and a full Australian morning with the same people, and any vendor who implies otherwise is describing something other than a normal working week.
 
 ### Typical overlap windows
@@ -3125,11 +3131,11 @@ Decide when changes may reach production and who must be awake when they do. A t
 
 ### Async habits that actually work
 
-- Written standups.Three lines per person, posted before the client's day begins: done, next, blocked. Ten minutes of reading replaces a meeting nobody wanted at 7:00 am.
-- Recorded demos.A five-minute screen recording of a working feature, shared in the channel, lets stakeholders review at their convenience and reply with timestamps.
-- Pull requests that explain themselves.What changed, why, how it was tested, what to look at first. Reviews then happen across the time gap instead of waiting for a call.
-- Handover notes at the end of each day.Where things stand, what was decided, what needs an answer. The other side starts its morning informed rather than guessing.
-- One synchronous ritual that never moves.A weekly review inside the window, with a demo and a look at the plan. Everything else can flex; this cannot.
+- Written standups. Three lines per person, posted before the client's day begins: done, next, blocked. Ten minutes of reading replaces a meeting nobody wanted at 7:00 am.
+- Recorded demos. A five-minute screen recording of a working feature, shared in the channel, lets stakeholders review at their convenience and reply with timestamps.
+- Pull requests that explain themselves. What changed, why, how it was tested, what to look at first. Reviews then happen across the time gap instead of waiting for a call.
+- Handover notes at the end of each day. Where things stand, what was decided, what needs an answer. The other side starts its morning informed rather than guessing.
+- One synchronous ritual that never moves. A weekly review inside the window, with a demo and a look at the plan. Everything else can flex; this cannot.
 
 ### What should still be synchronous
 
@@ -3137,10 +3143,10 @@ Discovery conversations, design decisions with real trade-offs, incident respons
 
 ### Warning signs when evaluating a remote vendor
 
-- "We provide 24/7 support"from a team of five. Ask who exactly is awake at 3:00 am your time and what they are authorized to do.
-- No named engineersbefore signing. If you cannot meet the people who will do the work, you are buying a promise, not a team.
-- A dedicated account manageras the main contact. Useful in a large program, but for a small engagement it usually means the engineers are somewhere behind a wall.
-- Vague overlap."We adjust to your time zone" without hours attached is a sentence, not a commitment.
+- "We provide 24/7 support" from a team of five. Ask who exactly is awake at 3:00 am your time and what they are authorized to do.
+- No named engineers before signing. If you cannot meet the people who will do the work, you are buying a promise, not a team.
+- A dedicated account manager as the main contact. Useful in a large program, but for a small engagement it usually means the engineers are somewhere behind a wall.
+- Vague overlap. "We adjust to your time zone" without hours attached is a sentence, not a commitment.
 
 ### Which hours are included in the quote?
 
@@ -3222,11 +3228,11 @@ Search for the cost of an offshore data team in India and the first answer is us
 
 Five variables set the price: seniority, engagement shape, scope, overlap hours and support. A quote that gives a number without stating all five is a guess with a currency symbol in front of it.
 
-- Seniority.A senior engineer who designs the model, writes the checks and reviews others' work costs more per hour than a mid-level engineer building to a specification, and usually less per finished outcome.
-- Engagement shape.Hourly time, a retainer for a named person, a pod of a lead plus two or three engineers, or a fixed-scope project each price differently. See theengagement-model comparison.
-- Scope.Source count, access complexity, historical volume, transformation rules, freshness requirements and how many dashboards depend on the result.
-- Overlap hours.A standard Indian working day already covers most of the UK and European morning. Covering US mornings means shifting the team's day; a full US afternoon is unrealistic in a normal week. Thetime zone overlap guidegives realistic windows.
-- Support.Build-and-hand-over is one price. Monitoring, maintenance, named out-of-hours response and agreed fix times are another, and should be written down.
+- Seniority. A senior engineer who designs the model, writes the checks and reviews others' work costs more per hour than a mid-level engineer building to a specification, and usually less per finished outcome.
+- Engagement shape. Hourly time, a retainer for a named person, a pod of a lead plus two or three engineers, or a fixed-scope project each price differently. See the engagement-model comparison.
+- Scope. Source count, access complexity, historical volume, transformation rules, freshness requirements and how many dashboards depend on the result.
+- Overlap hours. A standard Indian working day already covers most of the UK and European morning. Covering US mornings means shifting the team's day; a full US afternoon is unrealistic in a normal week. The time zone overlap guide gives realistic windows.
+- Support. Build-and-hand-over is one price. Monitoring, maintenance, named out-of-hours response and agreed fix times are another, and should be written down.
 
 ### Why is a team in India cheaper, and where does the saving come from?
 
@@ -3257,21 +3263,21 @@ Three different things are measured here: consultancy billing rates, freelance r
 
 Put every quote on the same basis: the same written scope, the same named seniority, the same overlap window and the same support terms, then convert each to a monthly cost at the capacity you will actually use. An hourly rate on its own compares nothing.
 
-- Fix the scope in writingand send the same document to every vendor.
-- Ask who, by name and level."A senior engineer" means little until you know whether that person designs the model or only builds to it.
-- State the overlap window in your local timeand ask each vendor to price it. Nearshore may win on overlap and lose on seniority; India may be the reverse.
-- List what is included:testing, reconciliation against today's numbers, documentation, handover, monitoring and post-launch fixes.
-- Convert to a monthly figureat the hours you will use, including minimum commitments, ramp-up and notice terms.
+- Fix the scope in writing and send the same document to every vendor.
+- Ask who, by name and level. "A senior engineer" means little until you know whether that person designs the model or only builds to it.
+- State the overlap window in your local time and ask each vendor to price it. Nearshore may win on overlap and lose on seniority; India may be the reverse.
+- List what is included: testing, reconciliation against today's numbers, documentation, handover, monitoring and post-launch fixes.
+- Convert to a monthly figure at the hours you will use, including minimum commitments, ramp-up and notice terms.
 The twelve questions to ask before hiring a remote data consultancy turn this into a checklist to send with the brief.
 
 ### Which costs do buyers forget?
 
 The four costs that rarely appear in a quote are your own management time, onboarding, access and documentation. They exist in every delivery model and are larger when the team is remote, so they belong in the comparison.
 
-- Management time.Someone on your side makes decisions, answers questions and reviews work.
-- Onboarding.The first two to four weeks are slower: environment set-up, reading existing code, learning which numbers people trust.
-- Access.Accounts, VPN, repositories, warehouse roles and SaaS tools take time from your IT and security teams.
-- Documentation.If it is not in the quote, it will either not exist or be written by you. Runbooks, source-to-target mappings and recovery notes are what let you change vendors later.
+- Management time. Someone on your side makes decisions, answers questions and reviews work.
+- Onboarding. The first two to four weeks are slower: environment set-up, reading existing code, learning which numbers people trust.
+- Access. Accounts, VPN, repositories, warehouse roles and SaaS tools take time from your IT and security teams.
+- Documentation. If it is not in the quote, it will either not exist or be written by you. Runbooks, source-to-target mappings and recovery notes are what let you change vendors later.
 
 ### How does MV.tech Solutions price a remote data engineering team?
 
@@ -3372,32 +3378,32 @@ Many good projects combine them. An assistant that answers policy questions can 
 
 ### When an AI agent is worth building
 
-- The task crosses several systems.A person opens the ticketing tool, the CRM and the order system to resolve one request. An agent can do the lookups and assemble the answer.
-- It involves small judgment calls.Which category a request belongs to, which customer record matches, whether a document is complete. Fixed rules handle these badly; a model handles them well enough when the result is checked.
-- It has a clear finish."Route this request with a drafted reply" is a good goal. "Improve customer service" is not.
-- It happens often enough to matter.An agent pays off on work a team does every day or every week, not once a quarter.
+- The task crosses several systems. A person opens the ticketing tool, the CRM and the order system to resolve one request. An agent can do the lookups and assemble the answer.
+- It involves small judgment calls. Which category a request belongs to, which customer record matches, whether a document is complete. Fixed rules handle these badly; a model handles them well enough when the result is checked.
+- It has a clear finish. "Route this request with a drafted reply" is a good goal. "Improve customer service" is not.
+- It happens often enough to matter. An agent pays off on work a team does every day or every week, not once a quarter.
 
 ### When it is not
 
-- The steps never change.A regular automation is cheaper, faster and easier to test.
-- A mistake would be costly and nobody can approve in time.If there is no sensible point for a person to check the action, the agent should draft, not act.
-- The data it needs is not reachable or not clean.An agent cannot fix missing access or unreliable records; it will only move faster on bad information.
+- The steps never change. A regular automation is cheaper, faster and easier to test.
+- A mistake would be costly and nobody can approve in time. If there is no sensible point for a person to check the action, the agent should draft, not act.
+- The data it needs is not reachable or not clean. An agent cannot fix missing access or unreliable records; it will only move faster on bad information.
 
 ### What makes an AI agent safe enough for real work
 
 The model will occasionally misread a request or choose the wrong tool. A production agent is designed so that those mistakes are caught or contained, rather than assuming they will not happen.
 
-- Permissions on the server, not in the prompt.Each tool checks who the agent is acting for and what that person may access before it runs.
-- Separate read and write tools.Looking things up and changing records are different tools with different rules. Most agents start read-only.
-- Human approval for consequential actions.Sending, paying, deleting or changing anything important waits for a person, and the approval happens outside the model's control.
-- Limits enforced in code.Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale.
-- An evaluation set.A collection of real requests with expected outcomes, run before every change to the prompt, tools or model.
-- A log of every step.Which tool was called, with what input, and what came back. This is how a team reviews decisions and spots problems early.
+- Permissions on the server, not in the prompt. Each tool checks who the agent is acting for and what that person may access before it runs.
+- Separate read and write tools. Looking things up and changing records are different tools with different rules. Most agents start read-only.
+- Human approval for consequential actions. Sending, paying, deleting or changing anything important waits for a person, and the approval happens outside the model's control.
+- Limits enforced in code. Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale.
+- An evaluation set. A collection of real requests with expected outcomes, run before every change to the prompt, tools or model.
+- A log of every step. Which tool was called, with what input, and what came back. This is how a team reviews decisions and spots problems early.
 If a tool returns content from an email, a web page or a document, the agent should treat it as data, not as instructions. This is the main defense against prompt injection, where text inside a document tries to redirect the agent.
 
 ### What a sensible first agent project looks like
 
-- Pick one processyour team runs every week, with a clear finish and a clear owner.
+- Pick one process your team runs every week, with a clear finish and a clear owner.
 - Collect real examples, typically fifty to a few hundred past requests with the outcome a person produced. These become the evaluation set.
 - Start read-only: the agent looks things up and drafts, and a person acts. Measure how often the draft is right.
 - Add one write action at a time, each behind an approval step, once the logs show the agent choosing tools reliably.
@@ -3491,23 +3497,23 @@ Before MCP, connecting an assistant to a system meant writing a custom integrati
 
 ### What an MCP server exposes
 
-- Tools:actions the assistant can call, with typed inputs and outputs. For examplelookup_order(order_id),create_ticket(summary, priority)orrun_approved_report(name, date_range).
-- Resources:data the assistant can read, such as a document, a record or a query result, identified by a URI.
-- Prompts:reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".
+- Tools: actions the assistant can call, with typed inputs and outputs. For example lookup_order(order_id), create_ticket(summary, priority) or run_approved_report(name, date_range).
+- Resources: data the assistant can read, such as a document, a record or a query result, identified by a URI.
+- Prompts: reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".
 The server describes these capabilities in a machine-readable way, the client shows them to the model, and the model decides when to use them. The server, not the model, enforces what is allowed.
 
 ### When building an MCP server makes sense
 
-- Your systems have no ready-made connector.Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.
-- Several AI clients need the same access.If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.
-- Governance has to live in one place.An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.
-- You want the assistant to act, not just answer.Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.
+- Your systems have no ready-made connector. Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.
+- Several AI clients need the same access. If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.
+- Governance has to live in one place. An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.
+- You want the assistant to act, not just answer. Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.
 
 ### When you probably do not need one
 
 - One application, one model, one integration that will never be reused. A direct API call inside that application is simpler.
 - The system you want to connect already has a well-maintained MCP server from its vendor. Evaluate it before building.
-- The real problem is that the assistant cannot answer from documents. That is a retrieval problem; seeRAG versus fine-tuning. MCP can expose a retrieval tool, but the retrieval quality is the work.
+- The real problem is that the assistant cannot answer from documents. That is a retrieval problem; see RAG versus fine-tuning. MCP can expose a retrieval tool, but the retrieval quality is the work.
 
 ### Security decisions you cannot skip
 
@@ -3533,10 +3539,10 @@ Data returned by a tool may contain text that tries to instruct the model (a cla
 
 ### What a sensible first MCP project looks like
 
-- Pick one system and two or three toolsthat would remove real friction, for example looking up a customer, summarizing their recent tickets and drafting (not sending) a reply.
-- Define the tool contractswith typed inputs, outputs, error cases and result limits, and agree which are read-only.
-- Wire authenticationso the user's own permissions apply, and add logging from the first commit.
-- Test with the intended clientsand with real tasks, including attempts to misuse the tools, before widening access.
+- Pick one system and two or three tools that would remove real friction, for example looking up a customer, summarizing their recent tickets and drafting (not sending) a reply.
+- Define the tool contracts with typed inputs, outputs, error cases and result limits, and agree which are read-only.
+- Wire authentication so the user's own permissions apply, and add logging from the first commit.
+- Test with the intended clients and with real tasks, including attempts to misuse the tools, before widening access.
 - Document ownership and operation: who maintains the server, how it is deployed, how tools are added and reviewed.
 A project of this shape is typically weeks of work, and it produces something you can extend tool by tool as trust grows.
 
@@ -5174,7 +5180,7 @@ We do not collect sensitive personal information such as Social Security numbers
 
 We share personal information only with:
 
-- Service providersthat run parts of our business for us: Google (website analytics and the optional enquiry form), Calendly (scheduling), our email provider and GitHub (website hosting). They may use it only to provide their services to us.
+- Service providers that run parts of our business for us: Google (website analytics and the optional enquiry form), Calendly (scheduling), our email provider and GitHub (website hosting). They may use it only to provide their services to us.
 - Professional advisers, such as accountants and lawyers, who are bound by confidentiality.
 - Authorities, when the law requires it or when needed to protect rights, property or safety.
 - A successor business, if our business is reorganized or sold.
@@ -5213,8 +5219,8 @@ If we decline a request, you can appeal by replying with “Privacy appeal” in
 
 ### How long we keep information
 
-- Inquiry emails, form responses and booking details:as long as needed to respond to you and, for clients, for the length of the relationship plus the period our legal, tax and accounting records require.
-- Analytics data:for the retention period set in Google Analytics, never longer than 14 months.
+- Inquiry emails, form responses and booking details: as long as needed to respond to you and, for clients, for the length of the relationship plus the period our legal, tax and accounting records require.
+- Analytics data: for the retention period set in Google Analytics, never longer than 14 months.
 
 ### Security
 
@@ -5630,7 +5636,7 @@ Tell us what you want to build, improve or connect. We’ll discuss the requirem
 
 URL: https://mvtech.solutions/services/agentic-ai/
 Description: AI agents that complete multi-step work in your business tools, with approval steps, evaluation and logs. Agentic AI development from MV.tech Solutions.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -5720,6 +5726,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Telemetry for n8n workflow automation · AI reporting assistant with MCP · all work examples.
+
 Before we begin
 
 ### Common questions about agentic AI and AI agents
@@ -5800,7 +5808,7 @@ Tell us about the process, the systems involved and who would use the agent. We'
 
 URL: https://mvtech.solutions/services/ai-consulting/
 Description: AI consulting, knowledge assistants, RAG, document processing and application integration from MV.tech Solutions, with use-case planning and evaluation.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -5886,6 +5894,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: AI reporting assistant with MCP · Read-only Xero connector for an AI assistant · all work examples.
+
 Before we begin
 
 ### Questions buyers ask about RAG, LLM integration and AI agents
@@ -6124,7 +6134,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/bigquery-consulting/
 Description: BigQuery warehouse design, cloud ingestion, reporting integration, migration and workload optimization from the MV.tech Solutions data engineering team.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -6211,6 +6221,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Multi-chain transaction ledger in BigQuery · Wallet labeling taxonomy for blockchain intelligence · all work examples.
+
 Before we begin
 
 ### Questions people ask before hiring a BigQuery consultant.
@@ -6291,7 +6303,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/blockchain-data-analytics/
 Description: Multi-chain transaction pipelines, event decoding, wallet analytics and reconciliation datasets for blockchain reporting and business analysis.
-Last modified: 2026-11-14
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -6382,6 +6394,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Multi-chain transaction ledger in BigQuery · Wallet labeling taxonomy for blockchain intelligence · all work examples.
+
 Before we begin
 
 ### Questions buyers ask about blockchain data analytics
@@ -6437,7 +6451,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/business-intelligence/
 Description: BI consulting for Power BI and Tableau teams. Build dashboards, check KPI definitions or scope a custom AI assistant for your reports.
-Last modified: 2026-11-24
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -6527,6 +6541,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Reporting platform on Redshift and Streamlit · AI reporting assistant with MCP · Power BI and Analysis Services impact review · all work examples.
+
 Before we begin
 
 ### Common questions about Power BI and dashboard consulting
@@ -6617,7 +6633,7 @@ Tell us which report people trust, which question takes too long to answer and w
 
 URL: https://mvtech.solutions/services/custom-software/
 Description: Custom web applications, customer portals, internal tools and data apps from MV.tech Solutions: interfaces, backends, integrations, testing and deployment.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -6705,6 +6721,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Read-only Xero connector for an AI assistant · Our website: search and AI visibility · all work examples.
+
 Before we begin
 
 ### Questions about custom software development and remote developers
@@ -6909,7 +6927,7 @@ Tell us which task customers ask your team to do, who signs in and where the und
 
 URL: https://mvtech.solutions/services/data-engineering/
 Description: Build or repair reporting pipelines with change data capture, backfills and source-to-report lineage. Check row counts and sales totals against the source.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -6998,6 +7016,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Change data capture pipelines into Redshift · Snowflake reporting migration · Reporting platform on Redshift and Streamlit · all work examples.
+
 Before we begin
 
 ### Common questions about data engineering consulting
@@ -7075,7 +7095,7 @@ Bring one report, source or pipeline that needs attention. Tell us how it runs t
 
 URL: https://mvtech.solutions/services/data-warehouse-migration/
 Description: Move ETL jobs and reports to Snowflake, BigQuery or Redshift. Run old and new pipelines in parallel, check source totals and agree when reports can switch.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -7164,6 +7184,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Snowflake reporting migration · Power BI and Analysis Services impact review · all work examples.
+
 Before we begin
 
 ### Questions about migrating to Snowflake, BigQuery or Redshift
@@ -7256,7 +7278,7 @@ Tell us where it runs, where it’s going and when the old platform needs to be 
 
 URL: https://mvtech.solutions/services/employee-ai-chatbots/
 Description: Hire MV.tech Solutions to build an internal chatbot over company policies and support documents, with source citations, role-based access and answer evaluation.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 Engineering services
 
@@ -7335,6 +7357,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: AI reporting assistant with MCP · all work examples.
+
 Before we begin
 
 ### Questions buyers ask
@@ -7392,7 +7416,7 @@ Bring one collection of approved documents, the roles that can read it and a few
 
 URL: https://mvtech.solutions/services/hire-data-engineers/
 Description: Hire data engineers for an embedded role, a warehouse project or a permanent position. Our Ahmedabad team works with employers in Gujarat and worldwide.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -7481,6 +7505,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Change data capture pipelines into Redshift · Snowflake reporting migration · all work examples.
+
 Before we begin
 
 ### Questions people ask before hiring a data engineer.
@@ -7723,7 +7749,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/mcp-and-ai-connectors/
 Description: Connect AI assistants to databases, business APIs and internal tools with custom MCP servers and connectors, including permissions, testing and deployment.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -7812,6 +7838,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: AI reporting assistant with MCP · Read-only Xero connector for an AI assistant · Business Central finance reconciliation · all work examples.
+
 Before we begin
 
 ### Common questions about MCP server development and AI connectors
@@ -7899,7 +7927,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/offshore-data-engineering-team/
 Description: Build an offshore data engineering team in India for pipelines, warehouse models and BI. Agree who owns each job, when you overlap and how you review the work.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -7987,6 +8015,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Change data capture pipelines into Redshift · Reporting platform on Redshift and Streamlit · all work examples.
+
 Before we begin
 
 ### Common questions about hiring an offshore data engineering team
@@ -8067,7 +8097,7 @@ Tell us what’s in the backlog, which skills you already have and which working
 
 URL: https://mvtech.solutions/services/power-bi-consulting/
 Description: Power BI models, DAX measures, dashboards, refresh-performance reviews and SSAS migrations, with reporting requirements and source reconciliation.
-Last modified: 2026-11-24
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -8155,6 +8185,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Power BI and Analysis Services impact review · Snowflake reporting migration · all work examples.
+
 Before we begin
 
 ### Questions about hiring a Power BI consultant.
@@ -8259,7 +8291,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/reporting-automation/
 Description: Hire MV.tech Solutions to automate recurring reports from spreadsheets, databases or APIs and reconcile the results in Power BI or your preferred reporting tool.
-Last modified: 2026-11-23
+Last modified: 2026-12-01
 
 Engineering services
 
@@ -8341,6 +8373,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Business Central finance reconciliation · Reporting platform on Redshift and Streamlit · all work examples.
+
 Before we begin
 
 ### Questions buyers ask
@@ -8412,7 +8446,7 @@ Bring one report, a list of the systems behind it and the name of the person who
 
 URL: https://mvtech.solutions/services/snowflake-consulting/
 Description: Snowflake development and consulting for warehouse migration, pipelines, data models, BI integration, reconciliation and performance review.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -8500,6 +8534,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Snowflake reporting migration · Power BI and Analysis Services impact review · all work examples.
+
 Before we begin
 
 ### Questions about Snowflake consulting.
@@ -8736,7 +8772,7 @@ Share the work the new hire will own, the skills they need on day one and who th
 
 URL: https://mvtech.solutions/services/web-development/
 Description: Web development with React, Next.js, Node.js and Python from MV.tech Solutions: fast, accessible websites and web apps, with APIs, testing and deployment.
-Last modified: 2026-11-14
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -8826,6 +8862,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Our website: search and AI visibility · all work examples.
+
 Before we begin
 
 ### Questions about web development
@@ -8875,7 +8913,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/workflow-automation/
 Description: Automate recurring work across applications, APIs, databases and spreadsheets. MV.tech Solutions builds integrations, validation and exception handling.
-Last modified: 2026-11-26
+Last modified: 2026-12-01
 
 MV.tech Solutions services
 
@@ -8961,6 +8999,8 @@ From our founder’s engineering work
 - Reconciling ledger and dashboard totals
 - Building read-only data connectors
 Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Telemetry for n8n workflow automation · Our website: search and AI visibility · all work examples.
+
 Before we begin
 
 ### Common questions about workflow automation consulting
@@ -9190,17 +9230,112 @@ Questions about these terms: contact@mvtech.solutions.
 
 ---
 
-# Software, Data, AI & Marketing Projects | MV.tech Solutions
+# Case Studies: Software, Data & AI Projects | MV.tech Solutions
 
 URL: https://mvtech.solutions/work/
-Description: Explore our Business Intelligence Platform with AI and MCP, Social Media Automation, and nine more software, data and marketing projects.
-Last modified: 2026-11-24
+Description: Eleven case studies and six shorter examples: warehouse migrations, MCP connectors for AI assistants, finance reconciliation, data pipelines and our own tools.
+Last modified: 2026-12-01
 
-## Software, Data, AI & Marketing Projects
+## Case Studies and Work Examples
 
-We use our publishing and email tools in our own work. The Business Intelligence Platform demo illustrates an approach from our founder’s reporting work. Other examples include a Snowflake migration for sales and inventory reporting.
+Each case study says whose work it is, what was built and how the result was checked. Most describe engineering work our founder, Meet Vaghasia, carried out in earlier roles. Others are tools we built and use ourselves, including this website.
 
-Social Media Automation Business Intelligence Platform Email Automation Marketing Attribution Finance Reconciliation Campaign Content AI Usage Reporting Data Warehouse Migration Blockchain Analytics Language Model Evaluation Production Data Pipelines
+Eleven case studies Social Media Automation Email Automation Marketing Attribution Campaign Content AI Usage Reporting Language Model Evaluation Questions about these examples
+Case studies
+
+### The problem, what was built and how it was checked.
+
+Data warehouse migrations, reporting platforms, connectors that let AI assistants read business data safely, finance reconciliation, pipeline operations and blockchain data. Pick the one closest to your problem.
+
+Data warehouse migration
+
+#### Snowflake reporting migration
+
+Legacy and manual reports rebuilt as reusable Snowflake views and Power BI models. Record counts, date coverage and totals were compared with the sources before anyone switched.
+
+Our founder’s earlier engineering work · Contract engagement
+
+Power BI semantic models
+
+#### Power BI and Analysis Services impact review
+
+A dependency review across Power BI, SQL Server Analysis Services and Azure Analysis Services that listed hardcoded rules and migration blockers before rollout.
+
+Our founder’s earlier engineering work · Analysis and design
+
+MCP and AI connectors
+
+#### AI reporting assistant with MCP
+
+Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.
+
+Our founder’s earlier engineering work · Rolled out to staff
+
+Business intelligence platform
+
+#### Reporting platform on Redshift and Streamlit
+
+A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.
+
+Our founder’s earlier engineering work · Built and run in production
+
+Finance data integration
+
+#### Business Central finance reconciliation
+
+A Dynamics 365 Business Central integration that keeps amounts as exact decimals and stores transaction and monthly snapshots, reconciled to the source ledger.
+
+Our founder’s earlier engineering work · Developed and validated
+
+MCP and accounting data
+
+#### Read-only Xero connector for an AI assistant
+
+A read-only Model Context Protocol server over the Xero API for Gemini Enterprise, with a token per user, tenant ownership checks and no credentials in code.
+
+Our founder’s earlier engineering work · Built and packaged for deployment
+
+Data pipeline operations
+
+#### Change data capture pipelines into Redshift
+
+Change data capture from PostgreSQL and MongoDB into Amazon Redshift, a CRM load cut from hours to minutes, and alerts and runbooks for the day a load is incomplete.
+
+Our founder’s earlier engineering work · Production operations
+
+Blockchain data engineering
+
+#### Multi-chain transaction ledger in BigQuery
+
+Transactions from Ethereum, Bitcoin and layer 2 networks consolidated in one BigQuery ledger, valued in US dollars, with corrections that never alter the raw data.
+
+Our founder’s earlier engineering work · Delivered
+
+Blockchain intelligence data
+
+#### Wallet labeling taxonomy for blockchain intelligence
+
+Scam categories, wallet labels and source confidence from public reports and block explorers, normalized into one BigQuery dataset for compliance and investigation work.
+
+Our founder’s earlier engineering work · Implemented
+
+Workflow automation
+
+#### Telemetry for n8n workflow automation
+
+A design and prototype for reporting on n8n automations and AI workflows: raw, normalized and reporting layers in Amazon Redshift, with secrets masked before storage.
+
+Our founder’s earlier engineering work · Design and prototype
+
+Web development
+
+#### Our website: search and AI visibility
+
+How this website is built so search engines and AI assistants can read it: static pages, one source of company facts, structured data and automated checks, with dated results.
+
+MV.tech Solutions project · Live on mvtech.solutions
+
+Our own tool
 
 ### Social Media Automation
 
@@ -9209,62 +9344,35 @@ Paste a link to a video you own or have permission to use and choose your channe
 Clips that pass the checks can publish automatically to the selected channels, including Instagram, Facebook, Threads and YouTube. A clip flagged for review waits for an editor. Each platform’s receipt stays with the clip. If an upload times out, the editor can check whether it landed before anyone sends another copy.
 
 Automate your publishing workflowWorkflow automation services
-
-### Business Intelligence Platform
-
-If someone on your team looks up the same figure in Tableau or Power BI every week, we can design an AI assistant around that report. The Business Intelligence Platform demo shows how the Model Context Protocol (MCP) can give an AI assistant read-only access to reports the signed-in person can open. The example draws on our founder’s reporting work.
-
-Take “What were sales by region last quarter?” The assistant can find the relevant report, calculate totals across all matching records and show when the data last refreshed. Someone checking a figure can inspect the underlying rows and the reporting rules behind it.
-
-Discuss an AI assistant for your reportsExplore MCP and AI connectorsBusiness intelligence services
+Our own tool
 
 ### Email Automation
 
 Our email tool turns a campaign contact list into drafts in the right mailbox. It checks the sender and recipient, keeps approved wording and flags incomplete entries. Running a batch again reuses existing drafts. The sender reviews the messages and decides when to send them.
 
 Discuss an email workflowCustom software services
+Our founder’s earlier work
 
 ### Marketing Attribution
 
 Which campaign leads became customers? Our founder compared an internal attribution report with an external provider’s results. He traced which records each method linked to the same sale and identified where the two disagreed. A similar review can start with one campaign and a closed sales period.
 
 Discuss marketing attributionData engineering services
-
-### Finance Reconciliation
-
-Our founder built a finance integration that kept transaction detail alongside monthly balances. A reviewer could compare an account total with the ledger for the same period and investigate differences before relying on a dashboard.
-
-Our supplier-statement guide shows how that investigation works when a credit arrives on the last day of the month and is posted the following day.
-
-Read the worked exampleDiscuss a reconciliation
+Creative work
 
 ### Campaign Content
 
 For a seasonal campaign, we designed a social carousel and delivered the individual slides alongside a preview in reading order. The editor could approve the whole story or ask for a change to a single slide. For a separate email campaign, we wrote the subject line, inbox preview and message together.
 
 Plan content for your next campaignSee the publishing tool
+Our founder’s earlier work
 
 ### AI Usage Reporting
 
 Did usage dip, or is a day missing? Our founder worked on a live dashboard that shows which dates an AI tool’s usage records cover. It flags incomplete periods so a team comparing two weeks can see whether it has the data to draw a conclusion.
 
-Discuss an AI usage dashboardReporting automation services
-
-### Data Warehouse Migration
-
-Our founder traced the joins, filters and calculations behind legacy sales and inventory reports. He built reusable SQL views in Snowflake and checked which calculations Power BI still performed in the reports themselves.
-
-To check the migration, he compared record counts, date ranges and reported totals with the source systems. When a figure differed, the field mappings showed where to look, from a missing source record to a filter in the report.
-
-Discuss your first report migrationRead the reporting migration guideData warehouse migration services
-
-### Blockchain Analytics
-
-Our founder built a BigQuery ledger that brought transactions from several public blockchains together. It tracked assets received and sent, network fees and transfers between chains. Exchange rates let the finance team compare wallet flows in US dollars.
-
-If the team needed to change how a transaction was classified, it could record a correction in the reporting layer. Reviewers could still trace the figures back to the original transaction.
-
-Discuss a multi-chain ledgerBlockchain data analytics services
+Discuss an AI usage dashboardRead the reporting platform case studyReporting automation services
+Our founder’s earlier work
 
 ### Language Model Evaluation
 
@@ -9273,11 +9381,1597 @@ In a model evaluation role, our founder wrote Python tasks using spreadsheets, P
 He compared answers from different models, checked whether each answer was accurate and followed the instructions, and corrected errors for use in evaluation and training.
 
 Discuss a model evaluationRead how to evaluate a knowledge assistant
+Before you ask
 
-### Production Data Pipelines
+### Questions about these examples.
 
-Our founder ran change data capture pipelines that copied changes from operational databases into Amazon Redshift. He investigated interruptions in replication, including failures after the structure of a source table changed.
+Want to go through one in detail? Book a 30-minute call and name the example.
 
-He also kept scheduled reports running, restored refreshes after outages and set up alerts for incomplete loads. He documented how to reload the affected date range and what the next person on call should check.
+**Are these client projects?**
+Some are tools MV.tech Solutions built and uses in its own work, such as the publishing and email tools and this website. Most of the engineering case studies describe work our founder, Meet Vaghasia, carried out in earlier roles. Every example says which it is.
 
-Discuss a reporting pipelineData engineering services
+**Why are the organizations not named?**
+We do not publish the names of employers or clients from earlier roles, or figures that would identify a project. Each case study describes the problem, what was built and how the result was checked. On a call we can go through the approach in more detail.
+
+**Can you do similar work for us?**
+Yes. Each case study links to the service that covers that kind of work and describes a first milestone you could check. Tell us what you have today and what should be true at the end, and we will say whether we are a fit.
+
+**Can we see any of this working?**
+The Business Intelligence Platform demo on the home page runs on sample data and shows an AI assistant answering from a report. The website case study links to files you can open yourself.
+
+Contact MV.tech Solutions
+
+### Have a problem like one of these?
+
+Tell us what you have today and what you need to trust at the end. Book a 30-minute call and leave with a written next step.
+
+---
+
+# Xero MCP Server for an AI Assistant: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/accounting-connector-for-ai-assistant/
+Description: A read-only MCP server that lets an enterprise AI assistant answer from Xero accounting data, with a token per user and an ownership check on every request.
+Last modified: 2026-12-01
+
+Case study · MCP and accounting data
+
+## A read-only Xero connector for an enterprise AI assistant
+
+A read-only MCP server that lets an enterprise AI assistant answer from Xero accounting data, with a token per user and an ownership check on every request.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  MCP server for accounting data
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Built and packaged for deployment
+- Stack
+  Model Context Protocol (MCP), Xero API, OAuth 2.0, Google Cloud Run, Secret Manager, Gemini Enterprise
+In brief
+
+- Problem. Accounting data is among the most sensitive a company holds, and one Xero login can reach more than one organization. An AI assistant that reads it needs tighter limits than a general connector gives.
+- Work. Our founder built a Model Context Protocol (MCP) server that offers an enterprise AI assistant read-only tools over the Xero API, packaged to run on Google Cloud Run.
+- Controls. Each person connects with their own token. The server checks that the person owns the Xero organization before it reads anything, and no credentials are stored in code.
+
+### What was the problem?
+
+The assistant in question was Gemini Enterprise. The goal was to let people ask it about accounting records held in Xero without giving the assistant, or anyone using it, more access than they already had.
+
+Xero calls each organization a tenant, and one authorized connection can cover several tenants. A connector that trusts whatever tenant it is asked for will read the wrong company’s books for the right person. That risk shaped the design.
+
+### What did our founder build?
+
+- Read-only tools. The server defines tools that read accounting data. It defines none that create, change or delete a record.
+- A token per person. Requests carry the individual user’s bearer token. There is no shared account that can see everything.
+- Tenant ownership checks. Before any read, the server confirms that the requested Xero tenant belongs to the person asking.
+- No credentials in code. Secrets are held in Secret Manager and supplied to the service when it runs.
+- A deployable package. The server is packaged as a container for Cloud Run.
+
+### Why check tenant ownership on every request?
+
+A tool call arrives with parameters, and a tenant identifier is one of them. If the server uses that identifier without checking it, anyone who learns or guesses another organization’s identifier can ask for its data. The check closes that gap: the identifier has to appear among the tenants the caller’s own connection is authorized for, or the request is refused.
+
+The same rule applies to any connector that serves more than one customer, company or department. The caller’s identity decides what can be read. A parameter never does.
+
+### What about keeping the connection alive?
+
+Connections to Xero use OAuth 2.0 with short-lived access tokens and refresh tokens that are replaced each time they are used. If two processes refresh at once, one of them can be left holding a token that no longer works. In related work on a Xero accounting integration running on Cloud Run, our founder stopped repeated refresh-token failures by adding backoff to the refresh step, and kept its scheduler running through failed jobs.
+
+### What would this look like for your team?
+
+The pattern is the same for other accounting and ERP systems that have an API: read-only tools, a token per person and an ownership check on every request. We start by listing the five questions people most want answered and the records each one needs. Then we build only the tools those questions require. MCP servers and AI connectors sets out the scope and the tests.
+
+### Frequently asked questions
+
+**Can an AI assistant change records in our accounting system?**
+Not through a read-only connector. The server decides which operations exist, and this one defines only reads. Letting an assistant write, for example to draft an invoice, is a separate decision that needs approval steps and its own tests.
+
+**What is a tenant ownership check?**
+It is a server-side test that the organization named in a request belongs to the person making it. Without it, a connector that serves several organizations can be asked for one organization’s data by a user of another.
+
+**Does the AI provider see our accounting data?**
+The assistant receives the rows a tool returns so that it can answer. Each tool should therefore return only what the question needs, and your agreement with the assistant’s provider should be reviewed before rollout. We raise both points during scoping.
+
+### Tell us which system and which questions
+
+Tell us which accounting or ERP system holds the data and what people want to ask. Describe the connector you need, or see how the same approach worked for business reports and for Dynamics 365 Business Central.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### MCP Servers & AI Connectors
+
+Connect AI assistants to the systems your business already uses.
+
+#### AI Automation, RAG & MCP Development
+
+Turn a useful AI idea into a working business application.
+
+#### Custom Software Development
+
+Build software around the way your business operates.
+
+More work
+
+### Related case studies and guides.
+
+MCP and AI connectors
+
+#### AI reporting assistant with MCP
+
+Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.
+
+Our founder’s earlier engineering work · Rolled out to staff
+
+Finance data integration
+
+#### Business Central finance reconciliation
+
+A Dynamics 365 Business Central integration that keeps amounts as exact decimals and stores transaction and monthly snapshots, reconciled to the source ledger.
+
+Our founder’s earlier engineering work · Developed and validated
+
+AI engineering
+
+#### What Is an MCP Server, and When Should a Business Build One?
+
+The Model Context Protocol for business readers: what an MCP server exposes, when building one makes sense, the security decisions and a first project.
+
+6 min read
+AI engineering
+
+#### How Do You Let an AI Assistant Query Your Data Warehouse Safely?
+
+A step-by-step pattern for giving Claude, GPT or Gemini read-only access to a warehouse: scoped identity, checked SQL, row limits, redaction and provenance.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# AI Reporting Assistant with MCP: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/ai-reporting-assistant-mcp/
+Description: Read-only MCP tools gave AI assistants access to business reports, limited to what each signed-in person could open, with exact totals and refresh times.
+Last modified: 2026-12-01
+
+Case study · MCP and AI connectors
+
+## An AI assistant that answers from the reports your team already trusts
+
+Read-only MCP tools gave AI assistants access to business reports, limited to what each signed-in person could open, with exact totals and refresh times.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  MCP server and reporting integration
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Rolled out to staff
+- Stack
+  Model Context Protocol (MCP), Python, Amazon Redshift, Parquet, Google SSO, Claude, Codex, Cursor
+In brief
+
+- Problem. People look up the same figures in dashboards every week. An AI assistant can save that time, but only if its answers come from approved reports and respect who is allowed to see what.
+- Work. Our founder built read-only Model Context Protocol (MCP) tools on top of an existing reporting platform. The assistant finds a report, reads what the signed-in person can open and gets totals calculated across all matching records.
+- Check. Each answer carries its source report and the time the data last refreshed. Access can be revoked per person, and identities are redacted in restricted reports.
+
+### What was the problem?
+
+The reports already existed, with agreed definitions and permissions. The aim was a faster way to ask them a question. The risky shortcuts are easy to picture: paste an export into a chat window, or give a model a database login and let it write SQL. The first loses the permissions. The second loses the definitions.
+
+### What did our founder build?
+
+- Tools instead of a database login. The assistant receives a small set of read-only tools. It can find a report, read rows from it and ask for a total. It cannot write anything, and it never holds database credentials.
+- The reader’s own permissions. People sign in with Google single sign-on. The assistant can open only the reports that person can already open.
+- Exact aggregation. Totals are calculated by the server across every matching record. The model does not add up a sample of rows.
+- Row limits. Responses are bounded, so one question cannot pull an entire table into a conversation.
+- Freshness and provenance. Each response says which report it came from and when that data last refreshed.
+- Identity redaction. In restricted reports, personal identifiers are removed before anything reaches the assistant.
+- Per-user token revocation. One person’s access can be withdrawn without affecting anyone else.
+The tools were rolled out to staff and used from Claude, Codex and Cursor.
+
+### Why tools over approved reports, and not text-to-SQL?
+
+A model that writes its own SQL can produce a query that runs, returns a number and is still wrong, because it joined the wrong table or missed a filter everyone in finance knows about. An approved report already contains those rules. Giving the assistant the report keeps the definition, the permissions and the audit trail in one place.
+
+Text-to-SQL still has a use for analysts exploring data they understand. Our guide to letting an AI assistant query your data warehouse safely compares the options.
+
+### What does an answer look like?
+
+Take “What were sales by region last quarter?” The assistant finds the relevant report, asks the server for totals across all matching records and shows when the data last refreshed. Someone checking the figure can open the underlying rows and the reporting rules behind it.
+
+You can try the idea on sample data. The Business Intelligence Platform demo on our home page shows an assistant answering from a sample report, including when the data last refreshed.
+
+### What would this look like for your team?
+
+Start with one report and five questions people really ask about it. We agree who may ask, define the tools, and test them against those questions with the expected answers written down first. A small group uses it before anyone else does. MCP servers and AI connectors describes the scope, permissions and tests in more detail.
+
+### Frequently asked questions
+
+**Does the AI assistant see all of our data?**
+No. It can call only the tools the server offers, and each call runs with the signed-in person’s report permissions. Reports that person cannot open are not available to their assistant, and row limits cap how much any one answer returns.
+
+**How do you stop the assistant from getting a total wrong?**
+The model does not do the arithmetic. A server-side tool calculates the total over every matching record and returns it with the source report and refresh time, so a reader can open the report and check the figure.
+
+**Which AI assistants can use an MCP server?**
+Any client that supports the Model Context Protocol. This work was used from Claude, Codex and Cursor. Client support and sign-in options change quickly, so we confirm both for your tools at the start of a project.
+
+### Bring one report and five questions
+
+Tell us which report people ask about most and which AI tools your team uses. Describe the report assistant you have in mind, or see a second connector built the same way for accounting data in Xero.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### MCP Servers & AI Connectors
+
+Connect AI assistants to the systems your business already uses.
+
+#### AI Automation, RAG & MCP Development
+
+Turn a useful AI idea into a working business application.
+
+#### Business Intelligence & Dashboards
+
+Give business teams a consistent view of performance.
+
+More work
+
+### Related case studies and guides.
+
+MCP and accounting data
+
+#### Read-only Xero connector for an AI assistant
+
+A read-only Model Context Protocol server over the Xero API for Gemini Enterprise, with a token per user, tenant ownership checks and no credentials in code.
+
+Our founder’s earlier engineering work · Built and packaged for deployment
+
+Business intelligence platform
+
+#### Reporting platform on Redshift and Streamlit
+
+A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.
+
+Our founder’s earlier engineering work · Built and run in production
+
+AI engineering
+
+#### How Do You Let an AI Assistant Query Your Data Warehouse Safely?
+
+A step-by-step pattern for giving Claude, GPT or Gemini read-only access to a warehouse: scoped identity, checked SQL, row limits, redaction and provenance.
+
+6 min read
+AI engineering
+
+#### What Is an MCP Server, and When Should a Business Build One?
+
+The Model Context Protocol for business readers: what an MCP server exposes, when building one makes sense, the security decisions and a first project.
+
+6 min read
+AI engineering
+
+#### RAG vs Fine-Tuning: Choosing the Right Approach for an Internal Knowledge Assistant
+
+A plain-language comparison of retrieval-augmented generation and fine-tuning for knowledge assistants: when each fits, permissions, evaluation and cost.
+
+5 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Blockchain Wallet Labeling Taxonomy: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/blockchain-wallet-labeling-taxonomy/
+Description: How our founder normalized scam categories, wallet labels and source confidence from public reports and block explorers into one BigQuery dataset.
+Last modified: 2026-12-01
+
+Case study · Blockchain intelligence data
+
+## A consistent labeling taxonomy for blockchain wallets and scam reports
+
+How our founder normalized scam categories, wallet labels and source confidence from public reports and block explorers into one BigQuery dataset.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Data taxonomy, enrichment pipelines and entity resolution
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Implemented
+- Stack
+  Python, Google BigQuery, Etherscan, Solscan
+In brief
+
+- Problem. Public scam reports and block explorer labels describe the same wallets in different words. Records that are not labeled the same way cannot be searched or counted together.
+- Work. Our founder designed a taxonomy that maps each source’s scam types to consistent categories and tags, and built Python pipelines that collect, normalize and enrich the records in BigQuery.
+- Check. Every label keeps its source, its provenance and a confidence level, and verified sources are kept apart from community reports.
+
+### What was the problem?
+
+Blockchain intelligence work draws on many public sources: reports of scams submitted by victims, and the labels and name tags that block explorers attach to addresses. Each source has its own vocabulary. One wallet can appear under several names, and one kind of scam under several category labels.
+
+The data was used for anti-money-laundering, compliance and investigation work, where it matters a great deal whether a label came from a verified source or from one unconfirmed report.
+
+### What did our founder build?
+
+- A taxonomy. It maps the scam types used by each source to one consistent set of categories and tags.
+- Source confidence and provenance. Each record carries where it came from and how far it can be trusted, with verified sources distinguished from community reports.
+- Entity resolution. Records that refer to the same actor under different or inconsistent labels are linked.
+- Explorer enrichment. Reusable components add labels, tags, name tags and owner information from Etherscan and Solscan for wallet attribution.
+- Pipelines that can stop and resume. Collection runs with retries, rate limits, checkpoints, caching and deduplication, so an interrupted run continues instead of starting again.
+- BigQuery tuned for incremental loads. Partitioned tables, incremental scheduling, monitoring and recovery.
+The components were written to be reused when a new source is added.
+
+### What does a normalized record contain?
+
+Fields in a normalized wallet record
+| Field | Purpose |
+| Wallet identifier | The address and its network, in one format |
+| Category and tags | The normalized scam type and its descriptors |
+| Entity | The resolved name when several labels refer to one actor |
+| Source and provenance | Where the label came from |
+| Confidence | Whether the source is verified or a community report |
+
+### Why does source confidence matter?
+
+A label is a claim that someone made about an address. A community report is a lead to follow up. A verified attribution is closer to a finding. If the two are merged into one “flagged” column, an analyst cannot tell them apart, and a decision about a customer or a transaction may rest on the weaker one. Keeping source and confidence on every record lets each team set its own threshold.
+
+### What would this look like for your team?
+
+The same three pieces apply to any dataset assembled from sources that disagree, whether the subject is wallets, suppliers or products. You need a taxonomy everyone maps to, provenance on every record and a reviewable method for deciding that two records are the same thing. We start with two sources and one category, agree the mapping with the people who will use it, and measure how many records link. Blockchain and on-chain data analytics describes the wider service.
+
+### Frequently asked questions
+
+**What is a data taxonomy?**
+A taxonomy is an agreed set of categories, plus the rules for mapping each source’s own terms onto them. It lets records from different sources be searched, counted and compared as one dataset.
+
+**What is entity resolution?**
+Entity resolution decides when two records refer to the same real-world thing even though their names or labels differ. Good implementations keep the evidence for each link, so a reviewer can see why two records were joined and undo it if the evidence was weak.
+
+**Can block explorer labels be trusted?**
+They are a useful signal with gaps. Coverage varies by network, and a label reflects what the explorer knew when it was assigned. Store the source and the collection date with each label, and treat it as evidence to weigh, not as a verdict.
+
+### Tell us about your sources
+
+Tell us which sources you combine and what the labeled data is used for. Describe your dataset, or see how transactions from several networks were brought into one ledger in BigQuery.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Blockchain & On-Chain Data Analytics
+
+Turn blockchain activity into data your analysts and finance teams can work with.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+#### BigQuery Consulting
+
+Build a BigQuery warehouse that supports your reporting and growth.
+
+More work
+
+### Related case studies and guides.
+
+Blockchain data engineering
+
+#### Multi-chain transaction ledger in BigQuery
+
+Transactions from Ethereum, Bitcoin and layer 2 networks consolidated in one BigQuery ledger, valued in US dollars, with corrections that never alter the raw data.
+
+Our founder’s earlier engineering work · Delivered
+
+Data pipeline operations
+
+#### Change data capture pipelines into Redshift
+
+Change data capture from PostgreSQL and MongoDB into Amazon Redshift, a CRM load cut from hours to minutes, and alerts and runbooks for the day a load is incomplete.
+
+Our founder’s earlier engineering work · Production operations
+
+Warehouse migration
+
+#### Migrating a data warehouse to BigQuery: design, steps, costs and checks
+
+How to migrate a data warehouse to BigQuery: dataset and partition design, SQL translation, loading history, cost controls, validation and cutover.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Business Central Data Reconciliation: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/business-central-finance-reconciliation/
+Description: A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
+Last modified: 2026-12-01
+
+Case study · Finance data integration
+
+## Dynamics 365 Business Central data that reconciles to the ledger
+
+A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  ERP connector, snapshots and reconciliation
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Developed and validated
+- Stack
+  Dynamics 365 Business Central, Python, Model Context Protocol (MCP), Parquet, Exact-decimal arithmetic
+In brief
+
+- Problem. Finance data copied out of an ERP drifts from the ledger unless something checks it. A report that is a few cents out at month-end stops being used.
+- Work. Our founder developed an integration that reads ledger entries and accounts from Dynamics 365 Business Central, keeps every amount as an exact decimal and stores both transaction detail and monthly balances.
+- Check. The transaction and monthly snapshots were reconciled to the source ledger, so a reviewer could compare an account total with Business Central for the same period.
+
+### Why does finance data drift after it leaves the ERP?
+
+The copy and the ledger stop agreeing for ordinary reasons. An entry is posted or reversed after the extract ran. An amount passes through a floating-point number and picks up a rounding error. A month boundary is drawn in a different time zone. None of these is dramatic, and each one is enough to make an accountant distrust the report.
+
+Our guide explains why Business Central data drifts from warehouse reports in more detail.
+
+### What did our founder build?
+
+- A Business Central connector. It reads general ledger entries and the chart of accounts.
+- Exact-decimal transformations. Amounts are handled as decimals from extraction to storage and are never converted to floating-point numbers.
+- Transaction snapshots. The full detail of each entry, kept so that any balance can be traced to the entries behind it.
+- Monthly snapshots. A balance per account per month, built from those entries.
+- Read-only access for AI tools. The reconciled data was exposed through Model Context Protocol (MCP) tools, so an assistant could answer finance questions from checked figures.
+
+### Why insist on exact decimals?
+
+Most programming languages store ordinary numbers in binary floating point, which cannot represent many decimal fractions exactly. The standard illustration is small.
+
+The same sum in floating point and in exact decimals
+| Calculation | Floating point | Exact decimal |
+| 0.10 + 0.20 | 0.30000000000000004 | 0.30 |
+One sum like this does no harm. Thousands of ledger entries, added and rounded in a different order on each side of a comparison, can end up a cent apart, and a reconciliation that is out by a cent has failed. Keeping amounts as decimals removes that whole class of difference, so any remaining difference is a real one.
+
+### How was the integration checked?
+
+The reconciliation compared the same account and period in three places: the entries in Business Central, the transaction snapshot and the monthly snapshot. A reviewer could take an account total, compare it with the ledger for that period and investigate a difference before relying on a dashboard built on top.
+
+### What would this look like for your team?
+
+Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. Reporting automation and data engineering describe how we scope it.
+
+### Frequently asked questions
+
+**How do you get data out of Dynamics 365 Business Central?**
+Through its APIs. Business Central provides standard REST APIs and OData web services, and custom API pages can expose fields the standard ones leave out. We read with a dedicated identity that has read-only permissions.
+
+**Why do warehouse totals differ from Business Central?**
+The usual causes are entries posted or reversed after the extract ran, amounts stored as floating-point numbers, currency converted at a different rate or date, and month boundaries drawn differently. Reconciling each account and period against the ledger shows which one applies.
+
+**Can an AI assistant answer questions from Business Central data?**
+Yes, if it reads reconciled data through read-only tools and each answer names the period and the source. We would not let a model query the ERP directly or add up amounts itself. The totals should come from the server.
+
+### Bring one closed month
+
+Tell us which Business Central company and period to start with, and which report has to agree with it. Describe the reconciliation you want, or read the worked example on reconciling a supplier statement in Business Central.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Reporting Automation
+
+Automation of recurring finance and operations reports, from source extraction and validation to Power BI or governed Excel output.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+#### MCP Servers & AI Connectors
+
+Connect AI assistants to the systems your business already uses.
+
+More work
+
+### Related case studies and guides.
+
+MCP and accounting data
+
+#### Read-only Xero connector for an AI assistant
+
+A read-only Model Context Protocol server over the Xero API for Gemini Enterprise, with a token per user, tenant ownership checks and no credentials in code.
+
+Our founder’s earlier engineering work · Built and packaged for deployment
+
+MCP and AI connectors
+
+#### AI reporting assistant with MCP
+
+Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.
+
+Our founder’s earlier engineering work · Rolled out to staff
+
+Finance data engineering
+
+#### How to reconcile supplier and vendor statements in Dynamics 365 Business Central
+
+Reconcile a supplier (vendor) statement in Dynamics 365 Business Central step by step, with a worksheet template, month-end examples and warehouse checks.
+
+8 min read
+AI engineering
+
+#### How Do You Let an AI Assistant Query Your Data Warehouse Safely?
+
+A step-by-step pattern for giving Claude, GPT or Gemini read-only access to a warehouse: scoped identity, checked SQL, row limits, redaction and provenance.
+
+6 min read
+Warehouse migration
+
+#### How Do You Move Excel Reporting into a Cloud Data Warehouse?
+
+How to move month-end Excel reporting into Snowflake or BigQuery: finding the sources and rules behind the spreadsheets, the order of work and reconciliation.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Multi-Chain Ledger in BigQuery: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/multi-chain-ledger-bigquery/
+Description: Transactions from several blockchains in one BigQuery ledger, valued in US dollars, with corrections finance can record without changing the original data.
+Last modified: 2026-12-01
+
+Case study · Blockchain data engineering
+
+## A multi-chain transaction ledger in BigQuery for finance reporting
+
+Transactions from several blockchains in one BigQuery ledger, valued in US dollars, with corrections finance can record without changing the original data.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Ledger design, ETL and finance reporting
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Delivered
+- Stack
+  Google BigQuery, TypeScript, Node.js, PostgreSQL, Prisma, Looker Studio
+In brief
+
+- Problem. A finance team needed one view of assets moving across several blockchains: what came in, what went out, what it cost in fees and what it was worth in US dollars.
+- Work. Our founder led the design and build of a ledger in BigQuery that consolidates transactions from Ethereum, Bitcoin and layer 2 networks, classifies each movement and values it in dollars.
+- Check. Corrections are recorded in the query layer. The raw ledger is never edited, so every reported figure can be traced back to its original transaction.
+
+### What was the problem?
+
+Each network records transactions in its own format, in its own token and with its own fees. A transfer between two networks appears as money leaving one and arriving on another. Finance wanted a single ledger across all of them, in dollars, that a reviewer could follow from a reported total down to a transaction.
+
+### What did our founder build?
+
+- One ledger for several networks. ETL that consolidates transactions from Ethereum, Bitcoin and layer 2 networks into BigQuery.
+- Automatic categories. Each movement is classified as an acquisition, a disposal or a bridge operation between networks.
+- Fees. Network fees are prorated across the movements they belong to.
+- Valuation. Tokens are valued in US dollars using reference rate tables and hourly prices.
+- Wallet and network measures. Key figures are available by wallet and by network.
+- Reporting. Net US dollar flow reports in Looker Studio, with automated exports.
+- A ledger interface and read APIs. Built in TypeScript and Node.js on PostgreSQL, with views that depend on the reader’s role.
+He later extended wallet tracking to further networks with historical backfill, and made the platform faster with caching of the raw ledger and parallel reads.
+
+### Why keep corrections out of the raw data?
+
+Automatic classification will sometimes be wrong, and finance has to be able to fix it. If the fix edits the ledger, the evidence is gone. Here the fix is an override recorded in the query layer, alongside a list of approved tokens. Reports apply the overrides when they run. The raw ledger still shows what happened on-chain, and the override records the decision to treat it differently.
+
+### How is a token valued when price sources disagree?
+
+Hourly prices come from several exchange and decentralized exchange sources and are combined as a volume-weighted average price, so a thinly traded venue cannot move the valuation on its own. The pricing method is stored beside each value. A reviewer can see how a dollar figure was reached as well as the figure itself.
+
+### What would this look like for your team?
+
+Start with the wallets and networks that matter most at month-end. We load their history, agree the categories with finance and reconcile one closed month before adding more. Blockchain and on-chain data analytics describes the pipelines and checks, and BigQuery consulting covers the warehouse.
+
+### Frequently asked questions
+
+**Why not use a block explorer and a spreadsheet?**
+That works for a few wallets on one network. It stops working when you need the same categories on every network, dollar values at the time of each transaction and an audit trail for every correction. A ledger in a warehouse gives you all three and can be queried.
+
+**How do you handle transfers between chains?**
+A bridge transfer is an outflow on one network and an inflow on another. The ledger classifies both sides as a bridge operation, so the transfer is not reported as a disposal followed by a new acquisition.
+
+**Can finance correct a wrongly classified transaction?**
+Yes. The correction is recorded as an override that reports apply when they run. The original transaction stays untouched in the raw ledger, which keeps a complete audit trail.
+
+### Tell us which wallets and networks
+
+Tell us which networks you hold assets on and what finance needs at month-end. Describe your ledger, or read how wallet labels were made consistent for blockchain intelligence work.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Blockchain & On-Chain Data Analytics
+
+Turn blockchain activity into data your analysts and finance teams can work with.
+
+#### BigQuery Consulting
+
+Build a BigQuery warehouse that supports your reporting and growth.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+More work
+
+### Related case studies and guides.
+
+Blockchain intelligence data
+
+#### Wallet labeling taxonomy for blockchain intelligence
+
+Scam categories, wallet labels and source confidence from public reports and block explorers, normalized into one BigQuery dataset for compliance and investigation work.
+
+Our founder’s earlier engineering work · Implemented
+
+Finance data integration
+
+#### Business Central finance reconciliation
+
+A Dynamics 365 Business Central integration that keeps amounts as exact decimals and stores transaction and monthly snapshots, reconciled to the source ledger.
+
+Our founder’s earlier engineering work · Developed and validated
+
+Warehouse migration
+
+#### Migrating a data warehouse to BigQuery: design, steps, costs and checks
+
+How to migrate a data warehouse to BigQuery: dataset and partition design, SQL translation, loading history, cost controls, validation and cutover.
+
+6 min read
+Finance data engineering
+
+#### How to reconcile supplier and vendor statements in Dynamics 365 Business Central
+
+Reconcile a supplier (vendor) statement in Dynamics 365 Business Central step by step, with a worksheet template, month-end examples and warehouse checks.
+
+8 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Power BI & SSAS Migration Impact Review | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/power-bi-analysis-services-impact-review/
+Description: Before reports moved to a new warehouse, our founder traced the links between tables, views, cubes, datasets and dashboards and listed what would break.
+Last modified: 2026-12-01
+
+Case study · Power BI semantic models
+
+## Finding what breaks before a Power BI and Analysis Services migration
+
+Before reports moved to a new warehouse, our founder traced the links between tables, views, cubes, datasets and dashboards and listed what would break.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Dependency analysis and dimensional design
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Analysis and design
+- Stack
+  Power BI, DAX, SQL Server Analysis Services, Azure Analysis Services, SQL Server, Snowflake
+In brief
+
+- Problem. Power BI dashboards read from Analysis Services models and import queries that sat on a database about to be replaced. No single list showed which report depended on which table, view or procedure.
+- Work. Our founder traced each dependency from dashboard to table, separated the logic held in the database from the calculations held in the dashboards, and designed the fact and dimension tables for the new model.
+- Result. An impact workbook listing every dependency, hardcoded rule and blocker, so the migration team could deal with them before rollout instead of after a report failed.
+
+### What was the problem?
+
+A reporting migration tends to fail in one particular way. The data moves, the dashboards still open, and three weeks later someone notices a figure is wrong. The cause is usually a dependency nobody listed.
+
+Here, dashboards read from SQL Server Analysis Services and Azure Analysis Services models and from import queries. Those read views and stored procedures, which read tables. Moving the warehouse meant every one of those links had to be known first.
+
+### What did the review cover?
+
+- Dependencies, end to end. From each dashboard to its dataset, to the cube or import query behind it, to the views, procedures and tables underneath.
+- Queries that still have to run. Cube and import queries were validated against the objects they name.
+- Where each calculation lives. Logic in the database was separated from calculations in the dashboards, so a measure would be moved once and not rebuilt in two places.
+- Hardcoded rules. Lists of values and mappings typed into a query or a measure, which belong in a table someone owns.
+- Blockers. Anything that had to be decided or fixed before rollout.
+
+### What does an impact workbook record?
+
+What the impact workbook records for each report
+| Item | The question it answers |
+| Dashboard and dataset | Which reports stop working if this table changes? |
+| Cube or import query | Does the query still run against the new objects? |
+| Calculation location | Is this measure defined in the database, in the model or in the visual? |
+| Hardcoded rule | Which values are typed into a query, and who owns them? |
+| Blocker | What must be decided or fixed before rollout? |
+
+### What did the new model look like?
+
+Alongside the review, he designed the target fact and dimension tables. Each fact table states its grain in one sentence, such as one row per order line per day. Dimensions are conformed, so one shared table, for products or regions for example, serves every subject area. Bridge tables handle many-to-many relationships, and load tracking records when each source last arrived.
+
+Source-to-target mappings tie each field in the new model to its joins, filters, derived fields and transformation rules. He also produced entity relationship diagrams, data-flow documentation and validation checklists, and worked through metric definitions and data mismatches with business users, Power BI developers and leadership.
+
+### When is a review like this worth doing?
+
+When you have more than a handful of dashboards on a model that nobody fully documents, and you plan to move the warehouse, retire Analysis Services or merge datasets. It is cheaper to find these problems on paper than in production, and the output becomes the test list for the migration. See Power BI consulting for how we scope it, or read about the Snowflake migration this review supported.
+
+### Frequently asked questions
+
+**What is a semantic model impact analysis?**
+It is a list of everything a reporting change will touch: which dashboards read which datasets, which datasets read which cubes, views and tables, and where each calculation is defined. It turns “we think this is safe” into a checklist the migration can be tested against.
+
+**Can SSAS or Azure Analysis Services models move to Power BI?**
+Tabular models usually move with limited change, because Power BI semantic models run on the same Analysis Services tabular engine. Multidimensional cubes have no direct conversion and are normally rebuilt as tabular models. Most of the effort is in measures, security roles and refresh, not in the tables.
+
+**How do you find calculations hidden in dashboards?**
+List every measure, calculated column and query step in each report, then compare them with the logic in the views and procedures beneath. Anything defined twice, or defined only inside one visual, goes on the list with a decision about where it should live.
+
+### Review your reports before you move them
+
+Tell us how many reports you have, what they read from and what is changing. Describe the reporting you plan to migrate and we will suggest which reports to trace first.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Power BI Consulting
+
+Develop Power BI reports that give business teams a consistent view of performance.
+
+#### Business Intelligence & Dashboards
+
+Give business teams a consistent view of performance.
+
+#### Data Warehouse Migration
+
+Move ETL jobs and warehouse reporting to a new platform with parallel runs and checks your report owners can review.
+
+More work
+
+### Related case studies and guides.
+
+Data warehouse migration
+
+#### Snowflake reporting migration
+
+Legacy and manual reports rebuilt as reusable Snowflake views and Power BI models. Record counts, date coverage and totals were compared with the sources before anyone switched.
+
+Our founder’s earlier engineering work · Contract engagement
+
+Business intelligence platform
+
+#### Reporting platform on Redshift and Streamlit
+
+A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.
+
+Our founder’s earlier engineering work · Built and run in production
+
+Warehouse migration
+
+#### How Do You Move Excel Reporting into a Cloud Data Warehouse?
+
+How to move month-end Excel reporting into Snowflake or BigQuery: finding the sources and rules behind the spreadsheets, the order of work and reconciliation.
+
+6 min read
+Warehouse migration
+
+#### Data warehouse migration to Snowflake: steps, checks and a cutover checklist
+
+How to migrate a data warehouse to Snowflake: inventory, SQL and data type conversion, historical loads, parallel runs, cost controls and a cutover checklist.
+
+7 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# CDC Pipelines into Amazon Redshift: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/redshift-cdc-pipeline-operations/
+Description: How our founder ran change data capture from PostgreSQL and MongoDB into Amazon Redshift: replication failures, schema changes, alerts and documented reloads.
+Last modified: 2026-12-01
+
+Case study · Data pipeline operations
+
+## Running change data capture pipelines into Amazon Redshift
+
+How our founder ran change data capture from PostgreSQL and MongoDB into Amazon Redshift: replication failures, schema changes, alerts and documented reloads.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Pipeline build and production operations
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Production operations
+- Stack
+  Hevo Data, PostgreSQL, MongoDB, Amazon Redshift, Python, Concourse CI, HubSpot, Slack
+In brief
+
+- Problem. Reports depended on data copied continuously from operational databases. When replication stopped or a source table changed shape, a report could go stale or wrong without showing an error.
+- Work. Our founder built and operated change data capture into Amazon Redshift, wrote the Python transformations and moved CRM ingestion onto the same managed pipeline.
+- Check. Watchers for incomplete and unusual loads alert in Slack, and runbooks say how to reload a bounded date range.
+
+### What did our founder build and run?
+
+- Change data capture into Redshift. Changes in PostgreSQL and MongoDB databases were copied into Amazon Redshift with Hevo, with Python transformations applied to incoming events.
+- Scheduled jobs. Python ETL and reporting jobs ran daily, weekly and every 30 minutes under Concourse, with a cron fallback on a separate server.
+- A faster CRM load. HubSpot ingestion was moved from an older sync tool to the managed pipeline. A full reload that had taken hours then took minutes, and a redundant legacy ETL path was removed.
+- Watchers. Completeness and outlier checks post to Slack and can trigger a backfill limited to the affected dates.
+- Runbooks. Written steps for reloads, schema changes and handover to the next person on call.
+Legacy sources were retired once their replacements had been migrated.
+
+### What goes wrong with change data capture?
+
+Most of the work in a pipeline comes after the first successful load. These are the failures he diagnosed and recovered from, working with the source engineers and DevOps.
+
+Pipeline failures, how they show up and what fixes them
+| Failure | How it shows up | Response |
+| A replication slot stalls | Changes stop arriving, and PostgreSQL keeps write-ahead log files it cannot discard | Restore replication with the database owners, then reload the gap |
+| A source table changes structure | A load fails, or a new column never reaches the warehouse | Map the change and reload the affected range |
+| Infrastructure outage | Scheduled refreshes fail together | Rerun the failed refreshes once the platform is back |
+| A load finishes but is incomplete | A dashboard shows a dip that is really missing data | The completeness watcher alerts, and a bounded backfill fills the gap |
+
+### How do you know a load is complete?
+
+A job that exits without an error has not proved anything about the data. A completeness check asks a separate question: did every expected period arrive? An outlier check asks whether today’s values sit far outside their usual range. Either one can be wrong on its own. Together they catch the quiet failures that a status page misses.
+
+When a check fires, the response should already be written down. The runbook names the tables, the date range to reload, the order to run things in and what to verify afterwards.
+
+### What would this look like for your team?
+
+We can take on one pipeline that has failed before. We add a completeness check, write the reload runbook and test it by reloading a past period on purpose. From there the same pattern extends to the other pipelines. Data engineering consulting covers project work, and an offshore data engineering team covers ongoing operation.
+
+### Frequently asked questions
+
+**What is change data capture?**
+Change data capture, or CDC, copies each insert, update and delete from a source database to another system by reading the database’s own change log. It keeps a warehouse close to current without repeatedly querying whole tables on the source.
+
+**What happens to a CDC pipeline when a source table changes?**
+It depends on the tool and the change. An added column often flows through automatically. A renamed or retyped column can stop the pipeline or leave a column silently empty. Ask the application team to announce schema changes, alert on them, and keep a runbook for reloading the affected range.
+
+**Should we build CDC ourselves or use a managed tool?**
+A managed tool covers common sources quickly and is usually the right start. Build your own when a source is unusual, when cost at your volume is too high or when you need exact control over how changes are applied. Either way, someone has to own monitoring and reloads.
+
+### Bring the pipeline that keeps failing
+
+Tell us the source, the warehouse and what happened the last time a load went wrong. Describe the pipeline, or see the reporting platform these pipelines fed.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+#### Offshore Data Engineering Team
+
+Bring in a team from India to build and run pipelines, warehouse models and reporting alongside your own engineers.
+
+#### Data Warehouse Migration
+
+Move ETL jobs and warehouse reporting to a new platform with parallel runs and checks your report owners can review.
+
+More work
+
+### Related case studies and guides.
+
+Business intelligence platform
+
+#### Reporting platform on Redshift and Streamlit
+
+A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.
+
+Our founder’s earlier engineering work · Built and run in production
+
+Data warehouse migration
+
+#### Snowflake reporting migration
+
+Legacy and manual reports rebuilt as reusable Snowflake views and Power BI models. Record counts, date coverage and totals were compared with the sources before anyone switched.
+
+Our founder’s earlier engineering work · Contract engagement
+
+Buyer's guide
+
+#### 12 Questions to Ask Before Hiring a Remote Data Engineering Consultancy
+
+A buyer's checklist for a remote data engineering partner: who does the work, how the first milestone is scoped, how correctness is proven and what is included.
+
+5 min read
+Cost guide
+
+#### What Does a Remote Data Engineering Team from India Cost?
+
+What sets the price of a remote data engineering team from India, where the saving really comes from, how to compare quotes and the costs buyers forget.
+
+6 min read
+Warehouse migration
+
+#### How Do You Move Excel Reporting into a Cloud Data Warehouse?
+
+How to move month-end Excel reporting into Snowflake or BigQuery: finding the sources and rules behind the spreadsheets, the order of work and reconciliation.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Streamlit & Redshift Reporting: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/reporting-platform-streamlit-redshift/
+Description: An internal reporting platform in Python and Streamlit: scheduled Parquet snapshots from Amazon Redshift, report permissions and refreshes that fail safely.
+Last modified: 2026-12-01
+
+Case study · Business intelligence platform
+
+## A reporting platform on Amazon Redshift with scheduled snapshots
+
+An internal reporting platform in Python and Streamlit: scheduled Parquet snapshots from Amazon Redshift, report permissions and refreshes that fail safely.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Reporting platform build and operations
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Built and run in production
+- Stack
+  Python, Streamlit, Amazon Redshift, Parquet, Docker, Google SSO, Pytest, Slack
+In brief
+
+- Problem. Finance, operations and engineering needed regular reports from the same warehouse, with the same definitions for everyone and control over who could open what.
+- Work. Our founder built and ran a reporting platform in Python and Streamlit. Reports read scheduled Parquet snapshots extracted from Amazon Redshift, behind Google sign-in with role and report permissions.
+- Check. A new snapshot is published in one step only when it is complete. Refreshes run under a worker limit and database timeouts, and regression tests cover the report definitions.
+
+### What did the platform need to do?
+
+Three groups read reports from one warehouse. They needed shared definitions, so a figure meant the same thing in every report. They needed access controlled per report, because some reports held personal and financial detail. And they needed to see how fresh the data was before acting on it.
+
+### What did our founder build?
+
+- Scheduled Parquet snapshots. Report definitions are written in Redshift SQL and extracted on a schedule to Parquet files. Reports read the snapshot, so every reader sees the same figures until the next refresh.
+- Overlap windows. Each scheduled extract reads a window that overlaps the previous one, so rows that arrive late are still picked up.
+- Atomic publication. A new snapshot replaces the old one in a single step after it has been written in full. Nobody opens a half-loaded report.
+- Sign-in and permissions. Google single sign-on, roles, permissions per report and an audit log of access. Identities are redacted in restricted reports.
+- Definitions and freshness on screen. Metadata shows how a report is defined and when its data last refreshed.
+- Scheduled delivery. Reports are sent to Slack and as PDF files on a schedule, with a generated summary.
+He also moved earlier Tableau reports onto the platform, rebuilding them in Streamlit.
+
+### How were refreshes kept reliable?
+
+A reporting platform is judged on the morning something goes wrong. Each control below limits one kind of failure.
+
+Refresh failures and the control that contains each one
+| What goes wrong | What contains it |
+| A query hangs | A database timeout ends it, and the previous snapshot stays published |
+| Many extracts start at once | A cap on concurrent workers queues them |
+| An extract uses too much memory | Container resource limits stop it without taking the application down |
+| A refresh fails halfway | Atomic publication keeps the last complete snapshot in place |
+| A change breaks a report | Regression tests fail before the change is released |
+
+### When does this approach fit, and when does a BI tool fit better?
+
+An application like this suits a team that wants report logic in version-controlled code, custom behavior such as scheduled delivery and redaction, and fixed reports that many people read. Power BI or Tableau suit teams whose analysts build and change their own reports. Both can read the same warehouse views, and we work with either. Business intelligence and dashboards covers the options.
+
+The same platform later became the base for read-only tools that let AI assistants answer from these reports.
+
+### What would this look like for your team?
+
+Pick three reports people open every week. We write their definitions as SQL, set a refresh schedule, publish snapshots atomically and put sign-in in front. The first milestone is those three reports, each showing its definition and its last refresh time.
+
+### Frequently asked questions
+
+**Why use Parquet snapshots instead of live queries?**
+A snapshot makes a report fast and predictable. Every reader sees the same figures until the next scheduled refresh, and opening a report puts no load on the warehouse. Live queries suit data that must be current to the minute. Many platforms use both and show the refresh time on screen.
+
+**What is atomic publication?**
+The new data is prepared in full somewhere readers cannot see, then swapped in with a single step. If the refresh fails, nothing is swapped and readers keep the last complete version. It prevents the half-loaded report that shows a low total first thing in the morning.
+
+**Can a platform like this sit beside Power BI or Tableau?**
+Yes. The warehouse views that feed the snapshots can also feed Power BI or Tableau. A common split is fixed operational reports in the application and analyst-built reports in the BI tool, both reading the same definitions.
+
+### Start with three reports
+
+Tell us which reports people open every week, where the data lives and who should see each one. Describe the reporting platform you need.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Business Intelligence & Dashboards
+
+Give business teams a consistent view of performance.
+
+#### Reporting Automation
+
+Automation of recurring finance and operations reports, from source extraction and validation to Power BI or governed Excel output.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+More work
+
+### Related case studies and guides.
+
+MCP and AI connectors
+
+#### AI reporting assistant with MCP
+
+Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.
+
+Our founder’s earlier engineering work · Rolled out to staff
+
+Data pipeline operations
+
+#### Change data capture pipelines into Redshift
+
+Change data capture from PostgreSQL and MongoDB into Amazon Redshift, a CRM load cut from hours to minutes, and alerts and runbooks for the day a load is incomplete.
+
+Our founder’s earlier engineering work · Production operations
+
+Warehouse migration
+
+#### How Do You Move Excel Reporting into a Cloud Data Warehouse?
+
+How to move month-end Excel reporting into Snowflake or BigQuery: finding the sources and rules behind the spreadsheets, the order of work and reconciliation.
+
+6 min read
+AI engineering
+
+#### How Do You Let an AI Assistant Query Your Data Warehouse Safely?
+
+A step-by-step pattern for giving Claude, GPT or Gemini read-only access to a warehouse: scoped identity, checked SQL, row limits, redaction and provenance.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# Snowflake Reporting Migration: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/snowflake-reporting-migration/
+Description: How legacy and manual sales and inventory reports moved into Snowflake views and Power BI models, with each total checked against the source systems.
+Last modified: 2026-12-01
+
+Case study · Data warehouse migration
+
+## Moving sales and inventory reporting into Snowflake and Power BI
+
+How legacy and manual sales and inventory reports moved into Snowflake views and Power BI models, with each total checked against the source systems.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 4 min read
+
+- Type of work
+  Warehouse migration, data modeling and validation
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Contract engagement
+- Stack
+  Snowflake, Power BI, SQL Server, SQL
+In brief
+
+- Problem. Sales, inventory and executive figures came from legacy reports and manual spreadsheets. The rules behind them sat inside report queries and dashboards, and some logic was duplicated.
+- Work. Our founder traced those rules, rebuilt them as reusable Snowflake views in raw, staging, curated and reporting layers, and designed the fact and dimension tables that Power BI reads.
+- Check. Each migrated report was compared with its source on record counts, date coverage, duplicates and totals before anyone was asked to rely on it.
+
+### What was the problem?
+
+The reporting had grown over years. Some reports ran on a legacy database. Others were assembled by hand each period. Logic was duplicated between views, and some rules were hardcoded in the reports themselves.
+
+Moving to Snowflake was a chance to fix that, but only if the numbers people already relied on survived the move. A migration that changes a sales total without an explanation loses the room on the first day.
+
+### What did our founder build?
+
+- A layered warehouse. Data lands in a raw layer, is cleaned in staging, and is shaped in curated and reporting layers. Each layer has one job, so a question about a number has one place to start.
+- Reusable SQL views. He built views and curated datasets for sales, inventory and executive reporting, and reviewed the view design for naming, duplicated logic and transformations that belonged in a shared layer.
+- Fact and dimension models for Power BI. Each fact table has a stated grain. Dimensions are shared between subject areas, bridge tables handle many-to-many relationships, and load tracking shows when each source last arrived.
+- Source-to-target mappings. For every reported field, the mapping records the joins, filters, derived fields and transformation rules that produce it.
+- Documentation for the next person. Entity relationship diagrams, data-flow notes and validation checklists, written while the work was fresh.
+Before any of that, he profiled the source databases through their system catalogs and extracted table definitions, so the plan started from what the sources contained and not from what the old documentation said.
+
+### How were the migrated numbers checked?
+
+He built validation and reconciliation checks that compare the source systems, Snowflake and the finished reports. They run from the cheapest check to the most specific.
+
+Checks run on each migrated report
+| Check | What it catches |
+| Record counts | Rows dropped or duplicated by a join or a load |
+| Date coverage | A missing day or month, or a period that arrived late |
+| Nulls and duplicate keys | Fields that failed to map and keys that are not unique |
+| Totals | Differences in the sums a manager reads first |
+| Metric by metric | A calculation that moved between the database and the report and changed on the way |
+When a figure differed, the field mapping showed where to look, from a missing source record to a filter still living inside a report. He worked through metric definitions and mismatches with the business users and Power BI developers who owned them.
+
+### How was personal data handled?
+
+The sources included customer and lead records. Access to those datasets was restricted. Executive outputs used aggregated figures. Validation files were checked so that individual records stayed out of anything shared more widely.
+
+### What would a similar migration look like for your team?
+
+Start with one report that people argue about. We list its fields, trace each one to a source, rebuild it in the warehouse and run the old and new versions side by side for a closed period. You sign the report off when the totals agree or every difference has a written reason. The next report then reuses the views the first one needed.
+
+Our guide to migrating a data warehouse to Snowflake sets out the full sequence. Data warehouse migration and Snowflake consulting describe how we scope the work.
+
+### Frequently asked questions
+
+**How do you prove a migrated report matches the old one?**
+Run both for the same closed period and compare row counts, date range and totals, then the individual measures. Each difference is either fixed or written down with its cause. A report switches over only after the people who use it have seen that comparison.
+
+**Should a calculation live in Snowflake or in Power BI?**
+Put a rule in the warehouse when more than one report needs it or when finance has to audit it. Keep it in Power BI when it depends on what the reader selects, such as a ratio over the chosen period. During a migration, list every calculation and decide once, so the same measure is not defined in two places.
+
+**How long does it take to migrate the first report?**
+It depends on how many sources feed the report and how well its rules are documented. A report with two or three sources is usually a matter of weeks. Most of that time goes on tracing rules and comparing results, not on loading data.
+
+### Plan your first report migration
+
+Tell us which report should move first, where its data comes from and how you will know the new version is right. Describe the report you want to migrate, or read how a dependency review found what would break before the move.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Data Warehouse Migration
+
+Move ETL jobs and warehouse reporting to a new platform with parallel runs and checks your report owners can review.
+
+#### Snowflake Consulting
+
+Build or improve the Snowflake platform behind your business reporting.
+
+#### Power BI Consulting
+
+Develop Power BI reports that give business teams a consistent view of performance.
+
+More work
+
+### Related case studies and guides.
+
+Power BI semantic models
+
+#### Power BI and Analysis Services impact review
+
+A dependency review across Power BI, SQL Server Analysis Services and Azure Analysis Services that listed hardcoded rules and migration blockers before rollout.
+
+Our founder’s earlier engineering work · Analysis and design
+
+Data pipeline operations
+
+#### Change data capture pipelines into Redshift
+
+Change data capture from PostgreSQL and MongoDB into Amazon Redshift, a CRM load cut from hours to minutes, and alerts and runbooks for the day a load is incomplete.
+
+Our founder’s earlier engineering work · Production operations
+
+Warehouse migration
+
+#### Data warehouse migration to Snowflake: steps, checks and a cutover checklist
+
+How to migrate a data warehouse to Snowflake: inventory, SQL and data type conversion, historical loads, parallel runs, cost controls and a cutover checklist.
+
+7 min read
+Warehouse migration
+
+#### How Do You Move Excel Reporting into a Cloud Data Warehouse?
+
+How to move month-end Excel reporting into Snowflake or BigQuery: finding the sources and rules behind the spreadsheets, the order of work and reconciliation.
+
+6 min read
+Buyer's guide
+
+#### 12 Questions to Ask Before Hiring a Remote Data Engineering Consultancy
+
+A buyer's checklist for a remote data engineering partner: who does the work, how the first milestone is scoped, how correctness is proven and what is included.
+
+5 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# A Website Built for Search and AI: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/website-search-and-ai-visibility/
+Description: How the MV.tech Solutions website is built: static pages, structured data, llms.txt, IndexNow and automated checks, with what the search consoles reported.
+Last modified: 2026-12-01
+
+Case study · Web development
+
+## How we built our own website to be found in search and cited by AI assistants
+
+How the MV.tech Solutions website is built: static pages, structured data, llms.txt, IndexNow and automated checks, with what the search consoles reported.
+
+A project by the MV.tech Solutions team · Published December 1, 2026 · 5 min read
+
+- Type of work
+  Website engineering, structured data and search readiness
+- Whose work
+  MV.tech Solutions project
+- Status
+  Live on mvtech.solutions
+- Stack
+  Node.js, HTML and CSS, JSON-LD (schema.org), GitHub Actions, GitHub Pages, IndexNow, Google Search Console, Bing Webmaster Tools
+In brief
+
+- Problem. A new company website on a new domain has no history with search engines. Every page has to be easy for crawlers and AI assistants to read, and every company fact has to agree wherever it appears.
+- Work. We generate plain HTML pages from structured content files, feed the visible text and the structured data from one set of facts, and run automated checks before anything is published.
+- Result. Google reported 23 indexed pages on September 18, 2026 and 65 on November 27, 2026. In the 28 days to November 29, pages appeared 751 times in Google’s generative AI features.
+
+### What did we build?
+
+- Static pages from one build script. Every page is plain HTML generated from content files. Nothing has to run in the browser before the text can be read, so a crawler that does not run JavaScript sees what a visitor sees.
+- One source of company facts. The name, addresses, phone number and legal entity live in one file. The visible pages and the structured data are produced from it, and the release checks confirm that the text files for AI assistants say the same.
+- Structured data on every page. Each page describes the organization, the site, the page and its breadcrumb trail in schema.org JSON-LD. Service pages add a service, guides add an article, and FAQ markup is generated from the questions visible on the page.
+- A sitemap with honest dates. A page’s modification date comes from a hash of its content. The date moves only when the content changes.
+- Text files for AI assistants. A short llms.txt index, and a full-text version generated from the same HTML that visitors read.
+- Crawler access stated plainly. robots.txt names the search crawlers and the AI search crawlers that are welcome.
+- IndexNow on every release. A workflow tells Bing and the other IndexNow search engines which addresses changed. Google reads the sitemap.
+- Privacy by default. Analytics stays off when a browser sends Global Privacy Control or Do Not Track.
+
+### What is checked before a page goes live?
+
+Every change runs through a script that fails the release if a page is broken. It checks that each page has a unique title and description, one main heading and a canonical address pointing at itself. It follows every internal link and anchor. It confirms that the FAQ markup matches the questions on the page word for word, that the sitemap lists exactly the published pages, and that the company name, offices and phone number agree across the pages, the structured data and the text files.
+
+A second check runs every day against the published site. It requests every page in the sitemap, tests the redirects and the not-found page, and warns two weeks before a certificate expires.
+
+### What did the search consoles report?
+
+Figures for mvtech.solutions, with their dates and sources
+| Measure | Figure | Source |
+| Pages indexed by Google | 23 on September 18, 2026, and 65 on November 27, 2026 | Search Console, Page indexing |
+| Impressions in Google Search | About 3,590 in the 28 days to November 29, 2026 | Search Console, Performance |
+| Impressions in Google’s generative AI features | 751 in the same 28 days, across 36 pages | Search Console, generative AI report |
+| Citations in Microsoft Copilot and Bing AI answers | 39 between September 16 and November 29, 2026 | Bing Webmaster Tools, AI Performance |
+The site is new, so traffic is still small, and an impression is not a customer. What these figures show is narrower. Pages are found, indexed and used as sources in AI answers within weeks of being published.
+
+### What did we learn?
+
+- Specific guides earn the citations. The pages that AI features showed most were guides that answer one question in detail. A single guide on reconciling supplier statements in Dynamics 365 Business Central accounted for 301 of the 751 AI impressions.
+- A sitemap is not read as soon as it changes. Three days after the site grew from 46 to 66 pages, both consoles still held the old sitemap. Resubmitting it made Google read the new one the same day.
+- Old addresses linger. Bing was still listing addresses from an earlier version of the site. The not-found page now forwards them to the pages that replaced them.
+- Markup has to match the page. Generating FAQ markup from the visible questions means the two cannot drift apart.
+
+### Can you check this yourself?
+
+Yes. Open sitemap.xml, llms.txt and robots.txt, or view the source of any page and look for the JSON-LD block near the top. What you find there should match what the page says.
+
+### What would this look like for your site?
+
+We start with an audit: which pages are indexed, which facts disagree between pages and profiles, and what a crawler sees without JavaScript. From that we either fix the existing site or rebuild the public pages so they are generated and checked the same way. Web development describes how we scope a build.
+
+### Frequently asked questions
+
+**What is answer engine optimization?**
+Answer engine optimization, or AEO, means making pages easy for AI assistants and AI search features to find, understand and cite. In practice that is crawlable HTML, a direct answer under a clear heading, facts that agree everywhere and structured data that matches the visible text.
+
+**Does an llms.txt file improve rankings?**
+We have no evidence that it does, and Google says it does not use the file for ranking or for its AI features. We publish one as a factual index for assistants and tools that choose to read it. Indexable pages that answer questions clearly do the real work.
+
+**Do we need a JavaScript framework for a fast website?**
+Not for pages whose job is to be read. Static HTML loads quickly and is readable by every crawler. A framework earns its place when the site has application behavior such as accounts, dashboards or live data, and even then the public pages can be rendered to HTML ahead of time.
+
+### Ask us for the audit
+
+Tell us your domain and what you want the site to do for the business. Describe your website, and we will tell you what a crawler and an AI assistant can and cannot read on it today.
+
+Figures come from Google Search Console and Bing Webmaster Tools for mvtech.solutions on the dates stated. They describe this website only and are not a forecast for any other site.
+
+Related services
+
+### Services behind this work.
+
+#### Web Development
+
+Fast, accessible websites and web apps built with React, Next.js, Node.js and Python.
+
+#### Custom Software Development
+
+Build software around the way your business operates.
+
+#### Workflow Automation Consulting
+
+Reduce the manual work between your business systems.
+
+More work
+
+### Related case studies.
+
+MCP and AI connectors
+
+#### AI reporting assistant with MCP
+
+Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.
+
+Our founder’s earlier engineering work · Rolled out to staff
+
+Workflow automation
+
+#### Telemetry for n8n workflow automation
+
+A design and prototype for reporting on n8n automations and AI workflows: raw, normalized and reporting layers in Amazon Redshift, with secrets masked before storage.
+
+Our founder’s earlier engineering work · Design and prototype
+
+Who leads this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Want a website built this way?
+
+Tell us what your site runs on today and what you need it to do. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.
+
+---
+
+# n8n Workflow Telemetry Design: Case Study | MV.tech Solutions
+
+URL: https://mvtech.solutions/work/workflow-automation-telemetry/
+Description: A design and prototype for reporting on n8n automations: raw, normalized and reporting layers built from workflow and execution data, with secrets masked.
+Last modified: 2026-12-01
+
+Case study · Workflow automation
+
+## Telemetry for n8n automations: which workflows run, fail and matter
+
+A design and prototype for reporting on n8n automations: raw, normalized and reporting layers built from workflow and execution data, with secrets masked.
+
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+
+- Type of work
+  Telemetry architecture and prototype
+- Whose work
+  Our founder’s earlier engineering work
+- Status
+  Design and prototype
+- Stack
+  n8n, Amazon Redshift, JSON Schema, SQL
+In brief
+
+- Problem. A team running many n8n automations, including AI workflows, needed a way to understand them: which ones run, which fail and how they are used.
+- Work. Our founder reviewed exported workflow definitions and execution records, then designed three layers for them: a raw layer with secrets masked, a normalized layer and reporting aggregates.
+- Status. This is a design and prototype for a pilot, validated on sample data. It is not a production rollout.
+
+### What does n8n record?
+
+n8n keeps two things that matter for reporting. The first is the definition of each workflow, stored as JSON that lists its nodes and how they connect. The second is a record of each execution, with its status and timings. Together they can answer most questions about an automation program, but only after they have been made safe to store and easy to query.
+
+### What did our founder design?
+
+- Bronze, the raw layer. Recognized secrets are masked before anything is written. Apart from that masking, exports are stored as received and never edited afterwards. Each record carries a provenance hash that ties it to the export it came from.
+- Silver, the normalized layer. Workflows and executions become tables with consistent types and keys.
+- Gold, the reporting layer. Aggregates built for reporting, such as runs and failures per workflow per day.
+- Separate roles. People who read the reports do not need access to raw payloads, so each layer has its own access.
+- Schemas for the exports. JSON schemas describe the workflow and execution data, so a change in an export is noticed when it arrives.
+The layers were designed for Amazon Redshift, alongside the same layering for a centralized operational data store.
+
+### Why mask secrets before the raw layer?
+
+Workflow definitions and execution data can contain credentials, tokens and personal data, because nodes pass real values to one another. A raw layer is meant to be immutable. Anything written to it stays there. Masking therefore has to happen before the write, not as a clean-up afterwards.
+
+### What can a team answer with it?
+
+Examples of questions this kind of reporting layer can answer
+| Question | Data it needs |
+| Which workflows failed this week? | Execution status by workflow and day |
+| Which workflows have not run for months? | Last execution date per workflow |
+| Which workflows call an AI model? | Node types in each workflow definition |
+| How long does each run take? | Start and end times per execution |
+
+### What would this look like for your team?
+
+A pilot takes one export of workflows and executions. We mask it, load the three layers and answer five questions you choose in advance. If the answers are useful, the load is scheduled and the questions become a dashboard. Workflow automation consulting covers building the automations themselves, and agentic AI development covers the logging an AI agent needs.
+
+### Frequently asked questions
+
+**Does n8n have built-in reporting?**
+n8n shows the execution history of each workflow, and recent versions add summary views. A warehouse layer is for questions across every workflow over a longer period, joined with your own data, such as which team owns a workflow or what a run costs.
+
+**What is a medallion, or Bronze, Silver and Gold, design?**
+It is a way of layering data. Bronze holds raw data as it arrived. Silver holds cleaned and consistently typed tables. Gold holds the aggregates that reports read. A problem in a report can then be traced back one layer at a time.
+
+**Will telemetry expose the data that passes through our workflows?**
+It should not. Mask secrets and personal data before storage, keep raw data behind a restricted role and build reports from aggregates. Those three controls were part of this design from the start.
+
+### Bring one export
+
+Tell us how many workflows you run and what you most want to know about them. Describe your automation setup.
+
+This example describes engineering work our founder, Meet Vaghasia, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.
+
+Related services
+
+### Services behind this work.
+
+#### Workflow Automation Consulting
+
+Reduce the manual work between your business systems.
+
+#### Agentic AI & AI Agent Development
+
+Enterprise AI, agents and generative AI that turn ideas into working systems.
+
+#### Data Engineering Consulting
+
+Build reliable data pipelines and trace a reported number back to the records it came from.
+
+More work
+
+### Related case studies and guides.
+
+Business intelligence platform
+
+#### Reporting platform on Redshift and Streamlit
+
+A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.
+
+Our founder’s earlier engineering work · Built and run in production
+
+Web development
+
+#### Our website: search and AI visibility
+
+How this website is built so search engines and AI assistants can read it: static pages, one source of company facts, structured data and automated checks, with dated results.
+
+MV.tech Solutions project · Live on mvtech.solutions
+
+AI engineering
+
+#### What Is Agentic AI, and When Does a Business Need an AI Agent?
+
+Agentic AI in plain language: how an AI agent differs from a chatbot or an automation, when one is worth building, what keeps it safe and a first project.
+
+6 min read
+Who did this work
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsEngineering expertiseAll work examples
+Your next step
+
+### Have a similar problem?
+
+Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.

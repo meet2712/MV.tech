@@ -10,6 +10,7 @@ Static site for [mvtech.solutions](https://mvtech.solutions/), published from `m
 | Home, About, Services overview, Solutions, Expertise, Process, FAQ, Privacy, Contact | `content/pages/*.html` — a `<!--meta {…}-->` JSON header (route, title, description, social-image text) followed by `<main>…</main>` |
 | Service and engagement pages (`/services/*`, `/remote-consulting/`) | `content/consulting.json` |
 | Insights articles | `content/insights/<slug>.html` — meta header (title, description, published date, keywords) followed by the article body. The filename becomes the URL. |
+| Case studies (`/work/<slug>/`) and their cards on `/work/` | `content/work/<slug>.html` — meta header (name, title, kicker, work type, status, stack, related services, guides and case studies) followed by the body. The filename becomes the URL. Earlier-role work is credited to the founder; `"credit": "company"` marks the company's own projects. Service pages link to case studies through `caseStudies` in `content/consulting.json`. |
 | Styles | `css/input.css` (design tokens at the top; `.band-light` switches a section to the light palette) |
 | Behaviour (menu, sticky CTA, Calendly embed, email brief, analytics events) | `js/site.js` |
 | Icons | `js/icons-entry.js` — import a Lucide icon before using a new `data-lucide` name |

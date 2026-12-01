@@ -1,0 +1,65 @@
+<!--meta
+{
+  "name": "Read-only Xero connector for an AI assistant",
+  "title": "A read-only Xero connector for an enterprise AI assistant",
+  "pageTitle": "Xero MCP Server for an AI Assistant: Case Study | MV.tech Solutions",
+  "description": "A read-only MCP server that lets an enterprise AI assistant answer from Xero accounting data, with a token per user and an ownership check on every request.",
+  "kicker": "MCP and accounting data",
+  "workType": "MCP server for accounting data",
+  "status": "Built and packaged for deployment",
+  "summary": "A read-only Model Context Protocol server over the Xero API for Gemini Enterprise, with a token per user, tenant ownership checks and no credentials in code.",
+  "tools": ["Model Context Protocol (MCP)", "Xero API", "OAuth 2.0", "Google Cloud Run", "Secret Manager", "Gemini Enterprise"],
+  "serviceKeys": ["mcp-and-ai-connectors", "ai-consulting", "custom-software"],
+  "relatedCases": ["ai-reporting-assistant-mcp", "business-central-finance-reconciliation"],
+  "relatedArticleRoutes": [
+    "/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/",
+    "/insights/letting-ai-assistants-query-your-data-warehouse-safely/"
+  ],
+  "order": 6,
+  "ogTitle": "A read-only Xero connector for an AI assistant",
+  "ogKicker": "Case study · MCP and accounting data",
+  "published": "2026-12-01",
+  "keywords": ["Xero MCP server", "AI assistant accounting data", "Model Context Protocol", "Gemini Enterprise connector", "read-only accounting connector"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Accounting data is among the most sensitive a company holds, and one Xero login can reach more than one organization. An AI assistant that reads it needs tighter limits than a general connector gives.</li>
+    <li><strong>Work.</strong> Our founder built a Model Context Protocol (MCP) server that offers an enterprise AI assistant read-only tools over the Xero API, packaged to run on Google Cloud Run.</li>
+    <li><strong>Controls.</strong> Each person connects with their own token. The server checks that the person owns the Xero organization before it reads anything, and no credentials are stored in code.</li>
+  </ul>
+</div>
+
+<h2>What was the problem?</h2>
+<p>The assistant in question was Gemini Enterprise. The goal was to let people ask it about accounting records held in Xero without giving the assistant, or anyone using it, more access than they already had.</p>
+<p>Xero calls each organization a tenant, and one authorized connection can cover several tenants. A connector that trusts whatever tenant it is asked for will read the wrong company’s books for the right person. That risk shaped the design.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>Read-only tools.</strong> The server defines tools that read accounting data. It defines none that create, change or delete a record.</li>
+  <li><strong>A token per person.</strong> Requests carry the individual user’s bearer token. There is no shared account that can see everything.</li>
+  <li><strong>Tenant ownership checks.</strong> Before any read, the server confirms that the requested Xero tenant belongs to the person asking.</li>
+  <li><strong>No credentials in code.</strong> Secrets are held in Secret Manager and supplied to the service when it runs.</li>
+  <li><strong>A deployable package.</strong> The server is packaged as a container for Cloud Run.</li>
+</ul>
+
+<h2>Why check tenant ownership on every request?</h2>
+<p>A tool call arrives with parameters, and a tenant identifier is one of them. If the server uses that identifier without checking it, anyone who learns or guesses another organization’s identifier can ask for its data. The check closes that gap: the identifier has to appear among the tenants the caller’s own connection is authorized for, or the request is refused.</p>
+<p>The same rule applies to any connector that serves more than one customer, company or department. The caller’s identity decides what can be read. A parameter never does.</p>
+
+<h2>What about keeping the connection alive?</h2>
+<p>Connections to Xero use OAuth 2.0 with short-lived access tokens and refresh tokens that are replaced each time they are used. If two processes refresh at once, one of them can be left holding a token that no longer works. In related work on a Xero accounting integration running on Cloud Run, our founder stopped repeated refresh-token failures by adding backoff to the refresh step, and kept its scheduler running through failed jobs.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>The pattern is the same for other accounting and ERP systems that have an API: read-only tools, a token per person and an ownership check on every request. We start by listing the five questions people most want answered and the records each one needs. Then we build only the tools those questions require. <a href="/services/mcp-and-ai-connectors/">MCP servers and AI connectors</a> sets out the scope and the tests.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>Can an AI assistant change records in our accounting system?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Not through a read-only connector. The server decides which operations exist, and this one defines only reads. Letting an assistant write, for example to draft an invoice, is a separate decision that needs approval steps and its own tests.</p></div></details>
+  <details><summary><span>What is a tenant ownership check?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It is a server-side test that the organization named in a request belongs to the person making it. Without it, a connector that serves several organizations can be asked for one organization’s data by a user of another.</p></div></details>
+  <details><summary><span>Does the AI provider see our accounting data?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The assistant receives the rows a tool returns so that it can answer. Each tool should therefore return only what the question needs, and your agreement with the assistant’s provider should be reviewed before rollout. We raise both points during scoping.</p></div></details>
+</div>
+
+<h2>Tell us which system and which questions</h2>
+<p>Tell us which accounting or ERP system holds the data and what people want to ask. <a href="/contact/#bi-platform-brief">Describe the connector you need</a>, or see how the same approach worked for <a href="/work/ai-reporting-assistant-mcp/">business reports</a> and for <a href="/work/business-central-finance-reconciliation/">Dynamics 365 Business Central</a>.</p>

@@ -1,0 +1,73 @@
+<!--meta
+{
+  "name": "Reporting platform on Redshift and Streamlit",
+  "title": "A reporting platform on Amazon Redshift with scheduled snapshots",
+  "pageTitle": "Streamlit & Redshift Reporting: Case Study | MV.tech Solutions",
+  "description": "An internal reporting platform in Python and Streamlit: scheduled Parquet snapshots from Amazon Redshift, report permissions and refreshes that fail safely.",
+  "kicker": "Business intelligence platform",
+  "workType": "Reporting platform build and operations",
+  "status": "Built and run in production",
+  "summary": "A Python and Streamlit reporting platform that reads scheduled Parquet snapshots from Amazon Redshift, with sign-in, report permissions and refreshes that fail safely.",
+  "tools": ["Python", "Streamlit", "Amazon Redshift", "Parquet", "Docker", "Google SSO", "Pytest", "Slack"],
+  "serviceKeys": ["business-intelligence", "reporting-automation", "data-engineering"],
+  "relatedCases": ["ai-reporting-assistant-mcp", "redshift-cdc-pipeline-operations"],
+  "relatedArticleRoutes": [
+    "/insights/moving-excel-reporting-into-a-cloud-data-warehouse/",
+    "/insights/letting-ai-assistants-query-your-data-warehouse-safely/"
+  ],
+  "order": 4,
+  "ogTitle": "A reporting platform on Redshift with scheduled snapshots",
+  "ogKicker": "Case study · Business intelligence platform",
+  "published": "2026-12-01",
+  "keywords": ["Streamlit reporting platform", "Amazon Redshift reporting", "Parquet snapshots", "internal BI platform", "Tableau to Streamlit"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Finance, operations and engineering needed regular reports from the same warehouse, with the same definitions for everyone and control over who could open what.</li>
+    <li><strong>Work.</strong> Our founder built and ran a reporting platform in Python and Streamlit. Reports read scheduled Parquet snapshots extracted from Amazon Redshift, behind Google sign-in with role and report permissions.</li>
+    <li><strong>Check.</strong> A new snapshot is published in one step only when it is complete. Refreshes run under a worker limit and database timeouts, and regression tests cover the report definitions.</li>
+  </ul>
+</div>
+
+<h2>What did the platform need to do?</h2>
+<p>Three groups read reports from one warehouse. They needed shared definitions, so a figure meant the same thing in every report. They needed access controlled per report, because some reports held personal and financial detail. And they needed to see how fresh the data was before acting on it.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>Scheduled Parquet snapshots.</strong> Report definitions are written in Redshift SQL and extracted on a schedule to Parquet files. Reports read the snapshot, so every reader sees the same figures until the next refresh.</li>
+  <li><strong>Overlap windows.</strong> Each scheduled extract reads a window that overlaps the previous one, so rows that arrive late are still picked up.</li>
+  <li><strong>Atomic publication.</strong> A new snapshot replaces the old one in a single step after it has been written in full. Nobody opens a half-loaded report.</li>
+  <li><strong>Sign-in and permissions.</strong> Google single sign-on, roles, permissions per report and an audit log of access. Identities are redacted in restricted reports.</li>
+  <li><strong>Definitions and freshness on screen.</strong> Metadata shows how a report is defined and when its data last refreshed.</li>
+  <li><strong>Scheduled delivery.</strong> Reports are sent to Slack and as PDF files on a schedule, with a generated summary.</li>
+</ul>
+<p>He also moved earlier Tableau reports onto the platform, rebuilding them in Streamlit.</p>
+
+<h2>How were refreshes kept reliable?</h2>
+<p>A reporting platform is judged on the morning something goes wrong. Each control below limits one kind of failure.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Refresh failures and the control that contains each one</caption><thead><tr><th scope="col">What goes wrong</th><th scope="col">What contains it</th></tr></thead><tbody>
+<tr><th scope="row">A query hangs</th><td>A database timeout ends it, and the previous snapshot stays published</td></tr>
+<tr><th scope="row">Many extracts start at once</th><td>A cap on concurrent workers queues them</td></tr>
+<tr><th scope="row">An extract uses too much memory</th><td>Container resource limits stop it without taking the application down</td></tr>
+<tr><th scope="row">A refresh fails halfway</th><td>Atomic publication keeps the last complete snapshot in place</td></tr>
+<tr><th scope="row">A change breaks a report</th><td>Regression tests fail before the change is released</td></tr>
+</tbody></table></div>
+
+<h2>When does this approach fit, and when does a BI tool fit better?</h2>
+<p>An application like this suits a team that wants report logic in version-controlled code, custom behavior such as scheduled delivery and redaction, and fixed reports that many people read. Power BI or Tableau suit teams whose analysts build and change their own reports. Both can read the same warehouse views, and we work with either. <a href="/services/business-intelligence/">Business intelligence and dashboards</a> covers the options.</p>
+<p>The same platform later became the base for <a href="/work/ai-reporting-assistant-mcp/">read-only tools that let AI assistants answer from these reports</a>.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>Pick three reports people open every week. We write their definitions as SQL, set a refresh schedule, publish snapshots atomically and put sign-in in front. The first milestone is those three reports, each showing its definition and its last refresh time.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>Why use Parquet snapshots instead of live queries?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>A snapshot makes a report fast and predictable. Every reader sees the same figures until the next scheduled refresh, and opening a report puts no load on the warehouse. Live queries suit data that must be current to the minute. Many platforms use both and show the refresh time on screen.</p></div></details>
+  <details><summary><span>What is atomic publication?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The new data is prepared in full somewhere readers cannot see, then swapped in with a single step. If the refresh fails, nothing is swapped and readers keep the last complete version. It prevents the half-loaded report that shows a low total first thing in the morning.</p></div></details>
+  <details><summary><span>Can a platform like this sit beside Power BI or Tableau?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes. The warehouse views that feed the snapshots can also feed Power BI or Tableau. A common split is fixed operational reports in the application and analyst-built reports in the BI tool, both reading the same definitions.</p></div></details>
+</div>
+
+<h2>Start with three reports</h2>
+<p>Tell us which reports people open every week, where the data lives and who should see each one. <a href="/contact/#bi-platform-brief">Describe the reporting platform you need</a>.</p>

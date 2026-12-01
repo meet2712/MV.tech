@@ -1,0 +1,67 @@
+<!--meta
+{
+  "name": "Multi-chain transaction ledger in BigQuery",
+  "title": "A multi-chain transaction ledger in BigQuery for finance reporting",
+  "pageTitle": "Multi-Chain Ledger in BigQuery: Case Study | MV.tech Solutions",
+  "description": "Transactions from several blockchains in one BigQuery ledger, valued in US dollars, with corrections finance can record without changing the original data.",
+  "kicker": "Blockchain data engineering",
+  "workType": "Ledger design, ETL and finance reporting",
+  "status": "Delivered",
+  "summary": "Transactions from Ethereum, Bitcoin and layer 2 networks consolidated in one BigQuery ledger, valued in US dollars, with corrections that never alter the raw data.",
+  "tools": ["Google BigQuery", "TypeScript", "Node.js", "PostgreSQL", "Prisma", "Looker Studio"],
+  "serviceKeys": ["blockchain-data-analytics", "bigquery-consulting", "data-engineering"],
+  "relatedCases": ["blockchain-wallet-labeling-taxonomy", "business-central-finance-reconciliation"],
+  "relatedArticleRoutes": [
+    "/insights/migrating-a-data-warehouse-to-bigquery-steps-costs-and-checks/",
+    "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/"
+  ],
+  "order": 8,
+  "legacyAnchor": "blockchain-analytics",
+  "ogTitle": "A multi-chain transaction ledger in BigQuery",
+  "ogKicker": "Case study · Blockchain data engineering",
+  "published": "2026-12-01",
+  "keywords": ["blockchain ledger BigQuery", "multi-chain accounting", "crypto treasury reporting", "on-chain data engineering", "cross-chain transaction ledger"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> A finance team needed one view of assets moving across several blockchains: what came in, what went out, what it cost in fees and what it was worth in US dollars.</li>
+    <li><strong>Work.</strong> Our founder led the design and build of a ledger in BigQuery that consolidates transactions from Ethereum, Bitcoin and layer 2 networks, classifies each movement and values it in dollars.</li>
+    <li><strong>Check.</strong> Corrections are recorded in the query layer. The raw ledger is never edited, so every reported figure can be traced back to its original transaction.</li>
+  </ul>
+</div>
+
+<h2>What was the problem?</h2>
+<p>Each network records transactions in its own format, in its own token and with its own fees. A transfer between two networks appears as money leaving one and arriving on another. Finance wanted a single ledger across all of them, in dollars, that a reviewer could follow from a reported total down to a transaction.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>One ledger for several networks.</strong> ETL that consolidates transactions from Ethereum, Bitcoin and layer 2 networks into BigQuery.</li>
+  <li><strong>Automatic categories.</strong> Each movement is classified as an acquisition, a disposal or a bridge operation between networks.</li>
+  <li><strong>Fees.</strong> Network fees are prorated across the movements they belong to.</li>
+  <li><strong>Valuation.</strong> Tokens are valued in US dollars using reference rate tables and hourly prices.</li>
+  <li><strong>Wallet and network measures.</strong> Key figures are available by wallet and by network.</li>
+  <li><strong>Reporting.</strong> Net US dollar flow reports in Looker Studio, with automated exports.</li>
+  <li><strong>A ledger interface and read APIs.</strong> Built in TypeScript and Node.js on PostgreSQL, with views that depend on the reader’s role.</li>
+</ul>
+<p>He later extended wallet tracking to further networks with historical backfill, and made the platform faster with caching of the raw ledger and parallel reads.</p>
+
+<h2>Why keep corrections out of the raw data?</h2>
+<p>Automatic classification will sometimes be wrong, and finance has to be able to fix it. If the fix edits the ledger, the evidence is gone. Here the fix is an override recorded in the query layer, alongside a list of approved tokens. Reports apply the overrides when they run. The raw ledger still shows what happened on-chain, and the override records the decision to treat it differently.</p>
+
+<h2>How is a token valued when price sources disagree?</h2>
+<p>Hourly prices come from several exchange and decentralized exchange sources and are combined as a volume-weighted average price, so a thinly traded venue cannot move the valuation on its own. The pricing method is stored beside each value. A reviewer can see how a dollar figure was reached as well as the figure itself.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>Start with the wallets and networks that matter most at month-end. We load their history, agree the categories with finance and reconcile one closed month before adding more. <a href="/services/blockchain-data-analytics/">Blockchain and on-chain data analytics</a> describes the pipelines and checks, and <a href="/services/bigquery-consulting/">BigQuery consulting</a> covers the warehouse.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>Why not use a block explorer and a spreadsheet?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>That works for a few wallets on one network. It stops working when you need the same categories on every network, dollar values at the time of each transaction and an audit trail for every correction. A ledger in a warehouse gives you all three and can be queried.</p></div></details>
+  <details><summary><span>How do you handle transfers between chains?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>A bridge transfer is an outflow on one network and an inflow on another. The ledger classifies both sides as a bridge operation, so the transfer is not reported as a disposal followed by a new acquisition.</p></div></details>
+  <details><summary><span>Can finance correct a wrongly classified transaction?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes. The correction is recorded as an override that reports apply when they run. The original transaction stays untouched in the raw ledger, which keeps a complete audit trail.</p></div></details>
+</div>
+
+<h2>Tell us which wallets and networks</h2>
+<p>Tell us which networks you hold assets on and what finance needs at month-end. <a href="/contact/#online-enquiry">Describe your ledger</a>, or read how <a href="/work/blockchain-wallet-labeling-taxonomy/">wallet labels were made consistent</a> for blockchain intelligence work.</p>
