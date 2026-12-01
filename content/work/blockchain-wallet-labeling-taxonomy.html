@@ -1,0 +1,71 @@
+<!--meta
+{
+  "name": "Wallet labeling taxonomy for blockchain intelligence",
+  "title": "A consistent labeling taxonomy for blockchain wallets and scam reports",
+  "pageTitle": "Blockchain Wallet Labeling Taxonomy: Case Study | MV.tech Solutions",
+  "description": "How our founder normalized scam categories, wallet labels and source confidence from public reports and block explorers into one BigQuery dataset.",
+  "kicker": "Blockchain intelligence data",
+  "workType": "Data taxonomy, enrichment pipelines and entity resolution",
+  "status": "Implemented",
+  "summary": "Scam categories, wallet labels and source confidence from public reports and block explorers, normalized into one BigQuery dataset for compliance and investigation work.",
+  "tools": ["Python", "Google BigQuery", "Etherscan", "Solscan"],
+  "serviceKeys": ["blockchain-data-analytics", "data-engineering", "bigquery-consulting"],
+  "relatedCases": ["multi-chain-ledger-bigquery", "redshift-cdc-pipeline-operations"],
+  "relatedArticleRoutes": [
+    "/insights/migrating-a-data-warehouse-to-bigquery-steps-costs-and-checks/"
+  ],
+  "order": 9,
+  "ogTitle": "A labeling taxonomy for blockchain wallets",
+  "ogKicker": "Case study · Blockchain intelligence data",
+  "published": "2026-12-01",
+  "keywords": ["blockchain intelligence data", "wallet labeling", "scam taxonomy", "entity resolution", "wallet attribution", "AML data engineering"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Public scam reports and block explorer labels describe the same wallets in different words. Records that are not labeled the same way cannot be searched or counted together.</li>
+    <li><strong>Work.</strong> Our founder designed a taxonomy that maps each source’s scam types to consistent categories and tags, and built Python pipelines that collect, normalize and enrich the records in BigQuery.</li>
+    <li><strong>Check.</strong> Every label keeps its source, its provenance and a confidence level, and verified sources are kept apart from community reports.</li>
+  </ul>
+</div>
+
+<h2>What was the problem?</h2>
+<p>Blockchain intelligence work draws on many public sources: reports of scams submitted by victims, and the labels and name tags that block explorers attach to addresses. Each source has its own vocabulary. One wallet can appear under several names, and one kind of scam under several category labels.</p>
+<p>The data was used for anti-money-laundering, compliance and investigation work, where it matters a great deal whether a label came from a verified source or from one unconfirmed report.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>A taxonomy.</strong> It maps the scam types used by each source to one consistent set of categories and tags.</li>
+  <li><strong>Source confidence and provenance.</strong> Each record carries where it came from and how far it can be trusted, with verified sources distinguished from community reports.</li>
+  <li><strong>Entity resolution.</strong> Records that refer to the same actor under different or inconsistent labels are linked.</li>
+  <li><strong>Explorer enrichment.</strong> Reusable components add labels, tags, name tags and owner information from Etherscan and Solscan for wallet attribution.</li>
+  <li><strong>Pipelines that can stop and resume.</strong> Collection runs with retries, rate limits, checkpoints, caching and deduplication, so an interrupted run continues instead of starting again.</li>
+  <li><strong>BigQuery tuned for incremental loads.</strong> Partitioned tables, incremental scheduling, monitoring and recovery.</li>
+</ul>
+<p>The components were written to be reused when a new source is added.</p>
+
+<h2>What does a normalized record contain?</h2>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Fields in a normalized wallet record</caption><thead><tr><th scope="col">Field</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">Wallet identifier</th><td>The address and its network, in one format</td></tr>
+<tr><th scope="row">Category and tags</th><td>The normalized scam type and its descriptors</td></tr>
+<tr><th scope="row">Entity</th><td>The resolved name when several labels refer to one actor</td></tr>
+<tr><th scope="row">Source and provenance</th><td>Where the label came from</td></tr>
+<tr><th scope="row">Confidence</th><td>Whether the source is verified or a community report</td></tr>
+</tbody></table></div>
+
+<h2>Why does source confidence matter?</h2>
+<p>A label is a claim that someone made about an address. A community report is a lead to follow up. A verified attribution is closer to a finding. If the two are merged into one “flagged” column, an analyst cannot tell them apart, and a decision about a customer or a transaction may rest on the weaker one. Keeping source and confidence on every record lets each team set its own threshold.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>The same three pieces apply to any dataset assembled from sources that disagree, whether the subject is wallets, suppliers or products. You need a taxonomy everyone maps to, provenance on every record and a reviewable method for deciding that two records are the same thing. We start with two sources and one category, agree the mapping with the people who will use it, and measure how many records link. <a href="/services/blockchain-data-analytics/">Blockchain and on-chain data analytics</a> describes the wider service.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>What is a data taxonomy?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>A taxonomy is an agreed set of categories, plus the rules for mapping each source’s own terms onto them. It lets records from different sources be searched, counted and compared as one dataset.</p></div></details>
+  <details><summary><span>What is entity resolution?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Entity resolution decides when two records refer to the same real-world thing even though their names or labels differ. Good implementations keep the evidence for each link, so a reviewer can see why two records were joined and undo it if the evidence was weak.</p></div></details>
+  <details><summary><span>Can block explorer labels be trusted?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>They are a useful signal with gaps. Coverage varies by network, and a label reflects what the explorer knew when it was assigned. Store the source and the collection date with each label, and treat it as evidence to weigh, not as a verdict.</p></div></details>
+</div>
+
+<h2>Tell us about your sources</h2>
+<p>Tell us which sources you combine and what the labeled data is used for. <a href="/contact/#online-enquiry">Describe your dataset</a>, or see how transactions from several networks were brought into <a href="/work/multi-chain-ledger-bigquery/">one ledger in BigQuery</a>.</p>

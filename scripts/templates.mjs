@@ -160,8 +160,13 @@ export function regionSection(page, site, allPages) {
 }
 
 /** Service and engagement pages generated from content/consulting.json. */
-export function servicePage(page, site, allPages) {
+export function servicePage(page, site, allPages, studies = []) {
   const servicePage = page.path.startsWith('/services/');
+  const caseStudies = (page.caseStudies ?? []).map((slug) => {
+    const study = studies.find((item) => item.slug === slug);
+    if (!study) throw new Error(`Invalid case study ${slug} on ${page.path}`);
+    return study;
+  });
   const crumbs = [{ name: 'Home', url: '/' }, ...(servicePage ? [{ name: 'Services', url: '/services/' }] : []), ...(page.parent ? [page.parent] : []), { name: page.name, url: page.path }];
   const fields = page.enquiryFields ?? ['Project goal', 'Current systems', 'Target date', 'Time zone and preferred overlap', 'Budget range (optional)'];
   const subject = `${page.name} inquiry`;
@@ -225,7 +230,8 @@ ${page.region ? regionSection(page, site, allPages) : ''}${remote ? `  <section 
     <div class="container">
       <div class="section-heading"><div><p class="eyebrow">Working together</p><h2>${h(page.approachHeading ?? 'A practical path from scope to delivery.')}</h2></div></div>
       <ol class="steps">${page.approach.map((step, i) => `<li><span class="item-number">0${i + 1}</span><h3>${h(step.title)}</h3><p>${h(step.text)}</p></li>`).join('')}</ol>
-      <div class="proof-row">${founderWork(site)}<div class="proof-links"><a href="/expertise/">Explore our expertise</a>${servicePage ? '<a href="/remote-consulting/">Time zones, team and engagement costs</a><a href="/outsourcing/">Outsourcing by region</a>' : '<a href="/services/">All services</a>'}</div></div>
+      <div class="proof-row">${founderWork(site)}<div class="proof-links"><a href="/expertise/">Explore our expertise</a>${servicePage ? '<a href="/remote-consulting/">Time zones, team and engagement costs</a><a href="/outsourcing/">Outsourcing by region</a>' : '<a href="/services/">All services</a>'}</div></div>${caseStudies.length ? `
+      <p class="body-copy service-cases">Related case studies: ${caseStudies.map((study) => `<a href="${study.route}">${h(study.name)}</a>`).join(' · ')} · <a href="/work/">all work examples</a>.</p>` : ''}
     </div>
   </section>
   <section class="band band-light">
@@ -273,6 +279,87 @@ export function articlePage(article, site) {
     </div>
   </article>
   ${ctaBand(site, { heading: 'Want help applying this?', copy: 'Book a 30-minute call with the engineers who would do the work. We can talk through your situation and suggest a practical next step, whether or not that involves MV.tech Solutions.' })}
+</main>`;
+}
+
+const longDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+/** One line saying whose work a case study describes. Earlier-role work is always credited to the founder. */
+export const caseSource = (study, site) => (study.credit === 'company' ? `${site.name} project` : 'Our founder’s earlier engineering work');
+
+/** Cards for the Work hub and the "more case studies" band. Each card keeps the anchor older links pointed at. */
+export function caseCards(studies, site, { anchors = false, heading = 'h3' } = {}) {
+  return `<div class="card-grid card-grid-2 case-grid">${studies.map((study) => `<a class="card card-link case-card" href="${study.route}"${anchors && study.legacyAnchor ? ` id="${h(study.legacyAnchor)}"` : ''}><p class="eyebrow">${h(study.kicker)}</p><${heading}>${h(study.name)}</${heading}><p>${h(study.summary)}</p><p class="case-card-meta">${h(caseSource(study, site))} · ${h(study.status)}</p><span class="card-more">Read the case study ${icon('arrow-right')}</span></a>`).join('')}</div>`;
+}
+
+/**
+ * Case study pages generated from content/work/*.html: a <!--meta {json}--> header and a hand-written body.
+ * The page states whose work it is, lists the stack, and links to the services, guides and other examples
+ * a reader would look at next. Employer and client names and project figures stay out of earlier-role work.
+ */
+export function caseStudyPage(study, site, consulting, articles, studies) {
+  const crumbs = [{ name: 'Home', url: '/' }, { name: 'Work examples', url: '/work/' }, { name: study.name, url: study.route }];
+  const founderWork = study.credit !== 'company';
+  const services = study.serviceKeys.map((key) => {
+    const page = consulting.find((p) => p.key === key && p.path.startsWith('/services/'));
+    if (!page) throw new Error(`Invalid service key ${key} on ${study.route}`);
+    return page;
+  });
+  const guides = (study.relatedArticleRoutes ?? []).map((route) => {
+    const article = articles.find((item) => item.route === route);
+    if (!article) throw new Error(`Invalid related article ${route} on ${study.route}`);
+    return article;
+  });
+  const more = (study.relatedCases ?? []).map((slug) => {
+    const other = studies.find((item) => item.slug === slug && item.slug !== study.slug);
+    if (!other) throw new Error(`Invalid related case study ${slug} on ${study.route}`);
+    return other;
+  });
+  const attribution = founderWork
+    ? `Engineering work by <a href="/about/">${h(site.founder.name)}</a>, ${h(site.founder.jobTitle)}, in an earlier role`
+    : `A project by the ${h(site.name)} team`;
+  const note = founderWork
+    ? `This example describes engineering work our founder, ${h(site.founder.name)}, carried out in an earlier role. The organization is not named and project figures are left out. On a call we can walk through the approach in more detail.`
+    : (study.note ?? '');
+  return `<main id="main-content">
+  <article class="article case-study">
+    <header class="page-hero article-hero">
+      <div class="container narrow">
+        ${breadcrumbs(crumbs)}
+        <p class="eyebrow">Case study · ${h(study.kicker)}</p>
+        <h1>${h(study.title)}</h1>
+        <p class="lead">${h(study.description)}</p>
+        <p class="article-meta">${attribution} · Published <time datetime="${study.published}">${longDate(study.published)}</time>${study.modified !== study.published ? ` · Updated <time datetime="${study.modified}">${longDate(study.modified)}</time>` : ''} · ${study.readingTime} min read</p>
+      </div>
+    </header>
+    <div class="band band-light article-body">
+      <div class="container narrow">
+        <dl class="case-facts"><div><dt>Type of work</dt><dd>${h(study.workType)}</dd></div><div><dt>Whose work</dt><dd>${h(caseSource(study, site))}</dd></div><div><dt>Status</dt><dd>${h(study.status)}</dd></div><div><dt>Stack</dt><dd>${study.tools.map(h).join(', ')}</dd></div></dl>
+        ${study.body}
+        ${note ? `<p class="case-note">${note}</p>` : ''}
+      </div>
+    </div>
+    <div class="band">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Related services</p><h2>Services behind this work.</h2></div><a class="text-link" href="/services/">All services ${icon('arrow-right')}</a></div>
+        <div class="card-grid card-grid-3">${services.map((p) => `<a class="card card-link" href="${p.path}"><h3>${h(p.name)}</h3><p>${h(p.summary ?? p.intro)}</p><span class="card-more">Explore ${icon('arrow-right')}</span></a>`).join('')}</div>
+      </div>
+    </div>
+    <div class="band band-light">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">More work</p><h2>Related case studies${guides.length ? ' and guides' : ''}.</h2></div><a class="text-link" href="/work/">All work examples ${icon('arrow-right')}</a></div>
+        ${caseCards(more, site)}${guides.length ? `
+        <div class="card-grid card-grid-3 article-grid case-guides">${guides.map((item) => `<a class="card card-link article-card" href="${item.route}"><p class="eyebrow">${h(item.kicker ?? 'Guide')}</p><h3>${h(item.title)}</h3><p>${h(item.description)}</p><span class="article-card-meta">${item.readingTime} min read</span></a>`).join('')}</div>` : ''}
+      </div>
+    </div>
+    <div class="band">
+      <div class="container narrow author-box">
+        <div class="author-mark" aria-hidden="true">MV</div>
+        <div><p class="eyebrow">${founderWork ? 'Who did this work' : 'Who leads this work'}</p><h2>${h(site.founder.name)}</h2><p>${h(site.founder.description)}</p><div class="proof-links"><a href="/about/">About ${h(site.name)}</a><a href="/expertise/">Engineering expertise</a><a href="/work/">All work examples</a></div></div>
+      </div>
+    </div>
+  </article>
+  ${ctaBand(site, { heading: study.ctaHeading ?? 'Have a similar problem?', copy: study.ctaCopy ?? 'Tell us what you have today and what you need to trust at the end. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.', subject: `${study.name}: similar project`, fields: ['What we have today', 'What should be true at the end', 'Systems involved', 'Target date', 'Time zone and preferred overlap'] })}
 </main>`;
 }
 

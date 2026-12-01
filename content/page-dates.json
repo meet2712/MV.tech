@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "4c2b1f9f44f86b8e",
+    "hash": "89fce6fc448769f2",
     "published": "2026-01-02",
     "modified": "2026-12-01"
   },
@@ -210,14 +210,14 @@
     "modified": "2026-11-26"
   },
   "/services/agentic-ai/": {
-    "hash": "429642016c8358fb",
+    "hash": "3fc0bd5d5dfb241d",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/ai-consulting/": {
-    "hash": "ccc782cee05fa94a",
+    "hash": "f5b1dd4290a7bff8",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/application-development/": {
     "hash": "ee8b744f81071b10",
@@ -225,24 +225,24 @@
     "modified": "2026-11-23"
   },
   "/services/bigquery-consulting/": {
-    "hash": "5c8bfd67a49f5ee6",
+    "hash": "09316d14bcd74c75",
     "published": "2026-10-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/blockchain-data-analytics/": {
-    "hash": "d4254799d297857e",
+    "hash": "9fa9c023cdfd776b",
     "published": "2026-09-12",
-    "modified": "2026-11-14"
+    "modified": "2026-12-01"
   },
   "/services/business-intelligence/": {
-    "hash": "845b418b7828f3be",
+    "hash": "d0f2439416087aed",
     "published": "2026-09-12",
-    "modified": "2026-11-24"
+    "modified": "2026-12-01"
   },
   "/services/custom-software/": {
-    "hash": "5915919096c671cb",
+    "hash": "6ed15207749f2231",
     "published": "2026-09-10",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/customer-portal-development/": {
     "hash": "1175b242d5640218",
@@ -250,24 +250,24 @@
     "modified": "2026-11-23"
   },
   "/services/data-engineering/": {
-    "hash": "8637a2b3b1831a61",
+    "hash": "a52fc028eba697ae",
     "published": "2026-09-10",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/data-warehouse-migration/": {
-    "hash": "5bdf2fdfb111fb72",
+    "hash": "8d41977b05f3de62",
     "published": "2026-09-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/employee-ai-chatbots/": {
-    "hash": "778ef6711587cfe4",
+    "hash": "3c7512e4919123c5",
     "published": "2026-11-23",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/hire-data-engineers/": {
-    "hash": "bb84d25635dfb5ea",
+    "hash": "803b52c6085b901b",
     "published": "2026-10-12",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/it-staff-augmentation/": {
     "hash": "e01214ec45665f6e",
@@ -275,29 +275,29 @@
     "modified": "2026-11-23"
   },
   "/services/mcp-and-ai-connectors/": {
-    "hash": "c5fa8f63ded94fef",
+    "hash": "0840ebbd22cd4f61",
     "published": "2026-09-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/offshore-data-engineering-team/": {
-    "hash": "f14ec4d9e4f75a8b",
+    "hash": "0d751da32c9ddab5",
     "published": "2026-09-18",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/power-bi-consulting/": {
-    "hash": "988fe189ed17195f",
+    "hash": "beb83c0266b09cf3",
     "published": "2026-10-12",
-    "modified": "2026-11-24"
+    "modified": "2026-12-01"
   },
   "/services/reporting-automation/": {
-    "hash": "a424b99b685b0a07",
+    "hash": "46722d8fb7ae5667",
     "published": "2026-11-23",
-    "modified": "2026-11-23"
+    "modified": "2026-12-01"
   },
   "/services/snowflake-consulting/": {
-    "hash": "4aae28a6ce573212",
+    "hash": "72a86d55b908302d",
     "published": "2026-10-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/services/technology-recruitment/": {
     "hash": "f1925d01f3ad76ac",
@@ -305,14 +305,14 @@
     "modified": "2026-11-23"
   },
   "/services/web-development/": {
-    "hash": "ead9187ccc57cfe2",
+    "hash": "32573b55407bb7f8",
     "published": "2026-11-14",
-    "modified": "2026-11-14"
+    "modified": "2026-12-01"
   },
   "/services/workflow-automation/": {
-    "hash": "66d7d96d66146171",
+    "hash": "530736ce1e373207",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-01"
   },
   "/solutions/": {
     "hash": "ad8468605e1cca31",
@@ -325,8 +325,63 @@
     "modified": "2026-11-14"
   },
   "/work/": {
-    "hash": "08853e69f80d94b5",
+    "hash": "570580ac0994b089",
     "published": "2026-11-23",
-    "modified": "2026-11-24"
+    "modified": "2026-12-01"
+  },
+  "/work/accounting-connector-for-ai-assistant/": {
+    "hash": "663ad9c575d689bb",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/ai-reporting-assistant-mcp/": {
+    "hash": "b7c26f005efe9406",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/blockchain-wallet-labeling-taxonomy/": {
+    "hash": "f813a31d91384d8e",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/business-central-finance-reconciliation/": {
+    "hash": "1e2414b2169a3100",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/multi-chain-ledger-bigquery/": {
+    "hash": "d50600b33672b391",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/power-bi-analysis-services-impact-review/": {
+    "hash": "3ce570aacb9c71c3",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/redshift-cdc-pipeline-operations/": {
+    "hash": "221fb3a2adfd847d",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/reporting-platform-streamlit-redshift/": {
+    "hash": "2994fb479f3e0dbe",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/snowflake-reporting-migration/": {
+    "hash": "41eabb911d13e844",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/website-search-and-ai-visibility/": {
+    "hash": "849e7e0bf11d73b3",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
+  },
+  "/work/workflow-automation-telemetry/": {
+    "hash": "c9b33de6aeb88767",
+    "published": "2026-12-01",
+    "modified": "2026-12-01"
   }
 }

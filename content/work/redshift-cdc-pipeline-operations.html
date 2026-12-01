@@ -1,0 +1,70 @@
+<!--meta
+{
+  "name": "Change data capture pipelines into Redshift",
+  "title": "Running change data capture pipelines into Amazon Redshift",
+  "pageTitle": "CDC Pipelines into Amazon Redshift: Case Study | MV.tech Solutions",
+  "description": "How our founder ran change data capture from PostgreSQL and MongoDB into Amazon Redshift: replication failures, schema changes, alerts and documented reloads.",
+  "kicker": "Data pipeline operations",
+  "workType": "Pipeline build and production operations",
+  "status": "Production operations",
+  "summary": "Change data capture from PostgreSQL and MongoDB into Amazon Redshift, a CRM load cut from hours to minutes, and alerts and runbooks for the day a load is incomplete.",
+  "tools": ["Hevo Data", "PostgreSQL", "MongoDB", "Amazon Redshift", "Python", "Concourse CI", "HubSpot", "Slack"],
+  "serviceKeys": ["data-engineering", "offshore-data-engineering-team", "data-warehouse-migration"],
+  "relatedCases": ["reporting-platform-streamlit-redshift", "snowflake-reporting-migration"],
+  "relatedArticleRoutes": [
+    "/insights/questions-to-ask-before-hiring-a-remote-data-engineering-consultancy/",
+    "/insights/what-a-remote-data-engineering-team-from-india-costs/",
+    "/insights/moving-excel-reporting-into-a-cloud-data-warehouse/"
+  ],
+  "order": 7,
+  "legacyAnchor": "production-pipelines",
+  "ogTitle": "Running change data capture pipelines into Redshift",
+  "ogKicker": "Case study · Data pipeline operations",
+  "published": "2026-12-01",
+  "keywords": ["change data capture", "CDC to Redshift", "PostgreSQL replication slot", "data pipeline monitoring", "HubSpot to Redshift", "ETL operations"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Reports depended on data copied continuously from operational databases. When replication stopped or a source table changed shape, a report could go stale or wrong without showing an error.</li>
+    <li><strong>Work.</strong> Our founder built and operated change data capture into Amazon Redshift, wrote the Python transformations and moved CRM ingestion onto the same managed pipeline.</li>
+    <li><strong>Check.</strong> Watchers for incomplete and unusual loads alert in Slack, and runbooks say how to reload a bounded date range.</li>
+  </ul>
+</div>
+
+<h2>What did our founder build and run?</h2>
+<ul>
+  <li><strong>Change data capture into Redshift.</strong> Changes in PostgreSQL and MongoDB databases were copied into Amazon Redshift with Hevo, with Python transformations applied to incoming events.</li>
+  <li><strong>Scheduled jobs.</strong> Python ETL and reporting jobs ran daily, weekly and every 30 minutes under Concourse, with a cron fallback on a separate server.</li>
+  <li><strong>A faster CRM load.</strong> HubSpot ingestion was moved from an older sync tool to the managed pipeline. A full reload that had taken hours then took minutes, and a redundant legacy ETL path was removed.</li>
+  <li><strong>Watchers.</strong> Completeness and outlier checks post to Slack and can trigger a backfill limited to the affected dates.</li>
+  <li><strong>Runbooks.</strong> Written steps for reloads, schema changes and handover to the next person on call.</li>
+</ul>
+<p>Legacy sources were retired once their replacements had been migrated.</p>
+
+<h2>What goes wrong with change data capture?</h2>
+<p>Most of the work in a pipeline comes after the first successful load. These are the failures he diagnosed and recovered from, working with the source engineers and DevOps.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Pipeline failures, how they show up and what fixes them</caption><thead><tr><th scope="col">Failure</th><th scope="col">How it shows up</th><th scope="col">Response</th></tr></thead><tbody>
+<tr><th scope="row">A replication slot stalls</th><td>Changes stop arriving, and PostgreSQL keeps write-ahead log files it cannot discard</td><td>Restore replication with the database owners, then reload the gap</td></tr>
+<tr><th scope="row">A source table changes structure</th><td>A load fails, or a new column never reaches the warehouse</td><td>Map the change and reload the affected range</td></tr>
+<tr><th scope="row">Infrastructure outage</th><td>Scheduled refreshes fail together</td><td>Rerun the failed refreshes once the platform is back</td></tr>
+<tr><th scope="row">A load finishes but is incomplete</th><td>A dashboard shows a dip that is really missing data</td><td>The completeness watcher alerts, and a bounded backfill fills the gap</td></tr>
+</tbody></table></div>
+
+<h2>How do you know a load is complete?</h2>
+<p>A job that exits without an error has not proved anything about the data. A completeness check asks a separate question: did every expected period arrive? An outlier check asks whether today’s values sit far outside their usual range. Either one can be wrong on its own. Together they catch the quiet failures that a status page misses.</p>
+<p>When a check fires, the response should already be written down. The runbook names the tables, the date range to reload, the order to run things in and what to verify afterwards.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>We can take on one pipeline that has failed before. We add a completeness check, write the reload runbook and test it by reloading a past period on purpose. From there the same pattern extends to the other pipelines. <a href="/services/data-engineering/">Data engineering consulting</a> covers project work, and an <a href="/services/offshore-data-engineering-team/">offshore data engineering team</a> covers ongoing operation.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>What is change data capture?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Change data capture, or CDC, copies each insert, update and delete from a source database to another system by reading the database’s own change log. It keeps a warehouse close to current without repeatedly querying whole tables on the source.</p></div></details>
+  <details><summary><span>What happens to a CDC pipeline when a source table changes?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It depends on the tool and the change. An added column often flows through automatically. A renamed or retyped column can stop the pipeline or leave a column silently empty. Ask the application team to announce schema changes, alert on them, and keep a runbook for reloading the affected range.</p></div></details>
+  <details><summary><span>Should we build CDC ourselves or use a managed tool?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>A managed tool covers common sources quickly and is usually the right start. Build your own when a source is unusual, when cost at your volume is too high or when you need exact control over how changes are applied. Either way, someone has to own monitoring and reloads.</p></div></details>
+</div>
+
+<h2>Bring the pipeline that keeps failing</h2>
+<p>Tell us the source, the warehouse and what happened the last time a load went wrong. <a href="/contact/#online-enquiry">Describe the pipeline</a>, or see the <a href="/work/reporting-platform-streamlit-redshift/">reporting platform</a> these pipelines fed.</p>

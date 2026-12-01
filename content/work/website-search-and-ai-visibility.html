@@ -1,0 +1,82 @@
+<!--meta
+{
+  "name": "Our website: search and AI visibility",
+  "title": "How we built our own website to be found in search and cited by AI assistants",
+  "pageTitle": "A Website Built for Search and AI: Case Study | MV.tech Solutions",
+  "description": "How the MV.tech Solutions website is built: static pages, structured data, llms.txt, IndexNow and automated checks, with what the search consoles reported.",
+  "kicker": "Web development",
+  "credit": "company",
+  "workType": "Website engineering, structured data and search readiness",
+  "status": "Live on mvtech.solutions",
+  "summary": "How this website is built so search engines and AI assistants can read it: static pages, one source of company facts, structured data and automated checks, with dated results.",
+  "tools": ["Node.js", "HTML and CSS", "JSON-LD (schema.org)", "GitHub Actions", "GitHub Pages", "IndexNow", "Google Search Console", "Bing Webmaster Tools"],
+  "serviceKeys": ["web-development", "custom-software", "workflow-automation"],
+  "relatedCases": ["ai-reporting-assistant-mcp", "workflow-automation-telemetry"],
+  "relatedArticleRoutes": [],
+  "order": 11,
+  "note": "Figures come from Google Search Console and Bing Webmaster Tools for mvtech.solutions on the dates stated. They describe this website only and are not a forecast for any other site.",
+  "ctaHeading": "Want a website built this way?",
+  "ctaCopy": "Tell us what your site runs on today and what you need it to do. On a 30-minute call we work out a first milestone you can check, and you leave with a written next step.",
+  "ogTitle": "A website built for search and AI answers",
+  "ogKicker": "Case study · Web development",
+  "published": "2026-12-01",
+  "keywords": ["answer engine optimization", "AEO case study", "structured data", "llms.txt", "IndexNow", "static website SEO", "AI search visibility"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> A new company website on a new domain has no history with search engines. Every page has to be easy for crawlers and AI assistants to read, and every company fact has to agree wherever it appears.</li>
+    <li><strong>Work.</strong> We generate plain HTML pages from structured content files, feed the visible text and the structured data from one set of facts, and run automated checks before anything is published.</li>
+    <li><strong>Result.</strong> Google reported 23 indexed pages on September 18, 2026 and 65 on November 27, 2026. In the 28 days to November 29, pages appeared 751 times in Google’s generative AI features.</li>
+  </ul>
+</div>
+
+<h2>What did we build?</h2>
+<ul>
+  <li><strong>Static pages from one build script.</strong> Every page is plain HTML generated from content files. Nothing has to run in the browser before the text can be read, so a crawler that does not run JavaScript sees what a visitor sees.</li>
+  <li><strong>One source of company facts.</strong> The name, addresses, phone number and legal entity live in one file. The visible pages and the structured data are produced from it, and the release checks confirm that the text files for AI assistants say the same.</li>
+  <li><strong>Structured data on every page.</strong> Each page describes the organization, the site, the page and its breadcrumb trail in schema.org JSON-LD. Service pages add a service, guides add an article, and FAQ markup is generated from the questions visible on the page.</li>
+  <li><strong>A sitemap with honest dates.</strong> A page’s modification date comes from a hash of its content. The date moves only when the content changes.</li>
+  <li><strong>Text files for AI assistants.</strong> A short <a href="/llms.txt">llms.txt</a> index, and a full-text version generated from the same HTML that visitors read.</li>
+  <li><strong>Crawler access stated plainly.</strong> <a href="/robots.txt">robots.txt</a> names the search crawlers and the AI search crawlers that are welcome.</li>
+  <li><strong>IndexNow on every release.</strong> A workflow tells Bing and the other IndexNow search engines which addresses changed. Google reads the <a href="/sitemap.xml">sitemap</a>.</li>
+  <li><strong>Privacy by default.</strong> Analytics stays off when a browser sends Global Privacy Control or Do Not Track.</li>
+</ul>
+
+<h2>What is checked before a page goes live?</h2>
+<p>Every change runs through a script that fails the release if a page is broken. It checks that each page has a unique title and description, one main heading and a canonical address pointing at itself. It follows every internal link and anchor. It confirms that the FAQ markup matches the questions on the page word for word, that the sitemap lists exactly the published pages, and that the company name, offices and phone number agree across the pages, the structured data and the text files.</p>
+<p>A second check runs every day against the published site. It requests every page in the sitemap, tests the redirects and the not-found page, and warns two weeks before a certificate expires.</p>
+
+<h2>What did the search consoles report?</h2>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Figures for mvtech.solutions, with their dates and sources</caption><thead><tr><th scope="col">Measure</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Pages indexed by Google</th><td>23 on September 18, 2026, and 65 on November 27, 2026</td><td>Search Console, Page indexing</td></tr>
+<tr><th scope="row">Impressions in Google Search</th><td>About 3,590 in the 28 days to November 29, 2026</td><td>Search Console, Performance</td></tr>
+<tr><th scope="row">Impressions in Google’s generative AI features</th><td>751 in the same 28 days, across 36 pages</td><td>Search Console, generative AI report</td></tr>
+<tr><th scope="row">Citations in Microsoft Copilot and Bing AI answers</th><td>39 between September 16 and November 29, 2026</td><td>Bing Webmaster Tools, AI Performance</td></tr>
+</tbody></table></div>
+<p>The site is new, so traffic is still small, and an impression is not a customer. What these figures show is narrower. Pages are found, indexed and used as sources in AI answers within weeks of being published.</p>
+
+<h2>What did we learn?</h2>
+<ul>
+  <li><strong>Specific guides earn the citations.</strong> The pages that AI features showed most were guides that answer one question in detail. A single guide on reconciling supplier statements in Dynamics 365 Business Central accounted for 301 of the 751 AI impressions.</li>
+  <li><strong>A sitemap is not read as soon as it changes.</strong> Three days after the site grew from 46 to 66 pages, both consoles still held the old sitemap. Resubmitting it made Google read the new one the same day.</li>
+  <li><strong>Old addresses linger.</strong> Bing was still listing addresses from an earlier version of the site. The not-found page now forwards them to the pages that replaced them.</li>
+  <li><strong>Markup has to match the page.</strong> Generating FAQ markup from the visible questions means the two cannot drift apart.</li>
+</ul>
+
+<h2>Can you check this yourself?</h2>
+<p>Yes. Open <a href="/sitemap.xml">sitemap.xml</a>, <a href="/llms.txt">llms.txt</a> and <a href="/robots.txt">robots.txt</a>, or view the source of any page and look for the JSON-LD block near the top. What you find there should match what the page says.</p>
+
+<h2>What would this look like for your site?</h2>
+<p>We start with an audit: which pages are indexed, which facts disagree between pages and profiles, and what a crawler sees without JavaScript. From that we either fix the existing site or rebuild the public pages so they are generated and checked the same way. <a href="/services/web-development/">Web development</a> describes how we scope a build.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>What is answer engine optimization?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Answer engine optimization, or AEO, means making pages easy for AI assistants and AI search features to find, understand and cite. In practice that is crawlable HTML, a direct answer under a clear heading, facts that agree everywhere and structured data that matches the visible text.</p></div></details>
+  <details><summary><span>Does an llms.txt file improve rankings?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>We have no evidence that it does, and Google says it does not use the file for ranking or for its AI features. We publish one as a factual index for assistants and tools that choose to read it. Indexable pages that answer questions clearly do the real work.</p></div></details>
+  <details><summary><span>Do we need a JavaScript framework for a fast website?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Not for pages whose job is to be read. Static HTML loads quickly and is readable by every crawler. A framework earns its place when the site has application behavior such as accounts, dashboards or live data, and even then the public pages can be rendered to HTML ahead of time.</p></div></details>
+</div>
+
+<h2>Ask us for the audit</h2>
+<p>Tell us your domain and what you want the site to do for the business. <a href="/contact/#online-enquiry">Describe your website</a>, and we will tell you what a crawler and an AI assistant can and cannot read on it today.</p>

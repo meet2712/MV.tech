@@ -1,0 +1,76 @@
+<!--meta
+{
+  "name": "Snowflake reporting migration",
+  "title": "Moving sales and inventory reporting into Snowflake and Power BI",
+  "pageTitle": "Snowflake Reporting Migration: Case Study | MV.tech Solutions",
+  "description": "How legacy and manual sales and inventory reports moved into Snowflake views and Power BI models, with each total checked against the source systems.",
+  "kicker": "Data warehouse migration",
+  "workType": "Warehouse migration, data modeling and validation",
+  "status": "Contract engagement",
+  "summary": "Legacy and manual reports rebuilt as reusable Snowflake views and Power BI models. Record counts, date coverage and totals were compared with the sources before anyone switched.",
+  "tools": ["Snowflake", "Power BI", "SQL Server", "SQL"],
+  "serviceKeys": ["data-warehouse-migration", "snowflake-consulting", "power-bi-consulting"],
+  "relatedCases": ["power-bi-analysis-services-impact-review", "redshift-cdc-pipeline-operations"],
+  "relatedArticleRoutes": [
+    "/insights/data-warehouse-migration-to-snowflake-steps-and-checklist/",
+    "/insights/moving-excel-reporting-into-a-cloud-data-warehouse/",
+    "/insights/questions-to-ask-before-hiring-a-remote-data-engineering-consultancy/"
+  ],
+  "order": 1,
+  "legacyAnchor": "warehouse-migration",
+  "ogTitle": "Moving sales and inventory reporting into Snowflake",
+  "ogKicker": "Case study · Data warehouse migration",
+  "published": "2026-12-01",
+  "keywords": ["Snowflake migration case study", "data warehouse migration", "Power BI migration", "report reconciliation", "legacy reporting migration"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Sales, inventory and executive figures came from legacy reports and manual spreadsheets. The rules behind them sat inside report queries and dashboards, and some logic was duplicated.</li>
+    <li><strong>Work.</strong> Our founder traced those rules, rebuilt them as reusable Snowflake views in raw, staging, curated and reporting layers, and designed the fact and dimension tables that Power BI reads.</li>
+    <li><strong>Check.</strong> Each migrated report was compared with its source on record counts, date coverage, duplicates and totals before anyone was asked to rely on it.</li>
+  </ul>
+</div>
+
+<h2>What was the problem?</h2>
+<p>The reporting had grown over years. Some reports ran on a legacy database. Others were assembled by hand each period. Logic was duplicated between views, and some rules were hardcoded in the reports themselves.</p>
+<p>Moving to Snowflake was a chance to fix that, but only if the numbers people already relied on survived the move. A migration that changes a sales total without an explanation loses the room on the first day.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>A layered warehouse.</strong> Data lands in a raw layer, is cleaned in staging, and is shaped in curated and reporting layers. Each layer has one job, so a question about a number has one place to start.</li>
+  <li><strong>Reusable SQL views.</strong> He built views and curated datasets for sales, inventory and executive reporting, and reviewed the view design for naming, duplicated logic and transformations that belonged in a shared layer.</li>
+  <li><strong>Fact and dimension models for Power BI.</strong> Each fact table has a stated grain. Dimensions are shared between subject areas, bridge tables handle many-to-many relationships, and load tracking shows when each source last arrived.</li>
+  <li><strong>Source-to-target mappings.</strong> For every reported field, the mapping records the joins, filters, derived fields and transformation rules that produce it.</li>
+  <li><strong>Documentation for the next person.</strong> Entity relationship diagrams, data-flow notes and validation checklists, written while the work was fresh.</li>
+</ul>
+<p>Before any of that, he profiled the source databases through their system catalogs and extracted table definitions, so the plan started from what the sources contained and not from what the old documentation said.</p>
+
+<h2>How were the migrated numbers checked?</h2>
+<p>He built validation and reconciliation checks that compare the source systems, Snowflake and the finished reports. They run from the cheapest check to the most specific.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Checks run on each migrated report</caption><thead><tr><th scope="col">Check</th><th scope="col">What it catches</th></tr></thead><tbody>
+<tr><th scope="row">Record counts</th><td>Rows dropped or duplicated by a join or a load</td></tr>
+<tr><th scope="row">Date coverage</th><td>A missing day or month, or a period that arrived late</td></tr>
+<tr><th scope="row">Nulls and duplicate keys</th><td>Fields that failed to map and keys that are not unique</td></tr>
+<tr><th scope="row">Totals</th><td>Differences in the sums a manager reads first</td></tr>
+<tr><th scope="row">Metric by metric</th><td>A calculation that moved between the database and the report and changed on the way</td></tr>
+</tbody></table></div>
+<p>When a figure differed, the field mapping showed where to look, from a missing source record to a filter still living inside a report. He worked through metric definitions and mismatches with the business users and Power BI developers who owned them.</p>
+
+<h2>How was personal data handled?</h2>
+<p>The sources included customer and lead records. Access to those datasets was restricted. Executive outputs used aggregated figures. Validation files were checked so that individual records stayed out of anything shared more widely.</p>
+
+<h2>What would a similar migration look like for your team?</h2>
+<p>Start with one report that people argue about. We list its fields, trace each one to a source, rebuild it in the warehouse and run the old and new versions side by side for a closed period. You sign the report off when the totals agree or every difference has a written reason. The next report then reuses the views the first one needed.</p>
+<p>Our guide to <a href="/insights/data-warehouse-migration-to-snowflake-steps-and-checklist/">migrating a data warehouse to Snowflake</a> sets out the full sequence. <a href="/services/data-warehouse-migration/">Data warehouse migration</a> and <a href="/services/snowflake-consulting/">Snowflake consulting</a> describe how we scope the work.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>How do you prove a migrated report matches the old one?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Run both for the same closed period and compare row counts, date range and totals, then the individual measures. Each difference is either fixed or written down with its cause. A report switches over only after the people who use it have seen that comparison.</p></div></details>
+  <details><summary><span>Should a calculation live in Snowflake or in Power BI?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Put a rule in the warehouse when more than one report needs it or when finance has to audit it. Keep it in Power BI when it depends on what the reader selects, such as a ratio over the chosen period. During a migration, list every calculation and decide once, so the same measure is not defined in two places.</p></div></details>
+  <details><summary><span>How long does it take to migrate the first report?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It depends on how many sources feed the report and how well its rules are documented. A report with two or three sources is usually a matter of weeks. Most of that time goes on tracing rules and comparing results, not on loading data.</p></div></details>
+</div>
+
+<h2>Plan your first report migration</h2>
+<p>Tell us which report should move first, where its data comes from and how you will know the new version is right. <a href="/contact/#migration-brief">Describe the report you want to migrate</a>, or read how a <a href="/work/power-bi-analysis-services-impact-review/">dependency review</a> found what would break before the move.</p>

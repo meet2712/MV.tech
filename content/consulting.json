@@ -143,7 +143,12 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your data platform.",
-    "closingCopy": "Bring one report, source or pipeline that needs attention. Tell us how it runs today and what your team checks before using the result."
+    "closingCopy": "Bring one report, source or pipeline that needs attention. Tell us how it runs today and what your team checks before using the result.",
+    "caseStudies": [
+      "redshift-cdc-pipeline-operations",
+      "snowflake-reporting-migration",
+      "reporting-platform-streamlit-redshift"
+    ]
   },
   {
     "path": "/services/offshore-data-engineering-team/",
@@ -306,7 +311,11 @@
     "briefLink": {
       "anchor": "team-brief",
       "label": "Describe your team’s workload"
-    }
+    },
+    "caseStudies": [
+      "redshift-cdc-pipeline-operations",
+      "reporting-platform-streamlit-redshift"
+    ]
   },
   {
     "path": "/services/ai-consulting/",
@@ -463,7 +472,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your AI project.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "ai-reporting-assistant-mcp",
+      "accounting-connector-for-ai-assistant"
+    ]
   },
   {
     "path": "/services/mcp-and-ai-connectors/",
@@ -620,7 +633,12 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your AI integration.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "ai-reporting-assistant-mcp",
+      "accounting-connector-for-ai-assistant",
+      "business-central-finance-reconciliation"
+    ]
   },
   {
     "path": "/services/agentic-ai/",
@@ -771,7 +789,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where agents help.",
     "closingHeading": "Discuss an AI agent for your team.",
-    "closingCopy": "Tell us about the process, the systems involved and who would use the agent. We'll discuss what it should do on its own, what needs approval and what a first release would include."
+    "closingCopy": "Tell us about the process, the systems involved and who would use the agent. We'll discuss what it should do on its own, what needs approval and what a first release would include.",
+    "caseStudies": [
+      "workflow-automation-telemetry",
+      "ai-reporting-assistant-mcp"
+    ]
   },
   {
     "path": "/services/business-intelligence/",
@@ -936,7 +958,12 @@
     "briefLink": {
       "anchor": "bi-platform-brief",
       "label": "Discuss Your Business Intelligence Platform"
-    }
+    },
+    "caseStudies": [
+      "reporting-platform-streamlit-redshift",
+      "ai-reporting-assistant-mcp",
+      "power-bi-analysis-services-impact-review"
+    ]
   },
   {
     "path": "/services/data-warehouse-migration/",
@@ -1114,7 +1141,11 @@
       "anchor": "migration-brief",
       "label": "Outline your migration"
     },
-    "serviceType": "Data warehouse and ETL migration engineering"
+    "serviceType": "Data warehouse and ETL migration engineering",
+    "caseStudies": [
+      "snowflake-reporting-migration",
+      "power-bi-analysis-services-impact-review"
+    ]
   },
   {
     "path": "/services/blockchain-data-analytics/",
@@ -1242,7 +1273,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your blockchain data requirements.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "multi-chain-ledger-bigquery",
+      "blockchain-wallet-labeling-taxonomy"
+    ]
   },
   {
     "path": "/services/workflow-automation/",
@@ -1392,7 +1427,11 @@
     "briefLink": {
       "anchor": "publishing-brief",
       "label": "Discuss Social Media Automation"
-    }
+    },
+    "caseStudies": [
+      "workflow-automation-telemetry",
+      "website-search-and-ai-visibility"
+    ]
   },
   {
     "path": "/services/custom-software/",
@@ -1536,6 +1575,10 @@
         "text": "We run this tool to publish short videos across channels. It sends clips that pass its checks automatically, holds flagged clips for an editor and keeps a receipt for each channel.",
         "label": "See the publishing workspace"
       }
+    ],
+    "caseStudies": [
+      "accounting-connector-for-ai-assistant",
+      "website-search-and-ai-visibility"
     ]
   },
   {
@@ -1656,7 +1699,10 @@
       "it-staff-augmentation"
     ],
     "closingHeading": "Discuss your website or web app.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "website-search-and-ai-visibility"
+    ]
   },
   {
     "path": "/services/application-development/",
@@ -2421,7 +2467,11 @@
     "briefLink": {
       "anchor": "hiring-brief",
       "label": "Write a hiring brief"
-    }
+    },
+    "caseStudies": [
+      "redshift-cdc-pipeline-operations",
+      "snowflake-reporting-migration"
+    ]
   },
   {
     "path": "/services/snowflake-consulting/",
@@ -2571,7 +2621,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your Snowflake requirements.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "snowflake-reporting-migration",
+      "power-bi-analysis-services-impact-review"
+    ]
   },
   {
     "path": "/services/bigquery-consulting/",
@@ -2720,7 +2774,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your BigQuery requirements.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "multi-chain-ledger-bigquery",
+      "blockchain-wallet-labeling-taxonomy"
+    ]
   },
   {
     "path": "/services/power-bi-consulting/",
@@ -2895,7 +2953,11 @@
     "approachHeading": "How we deliver this work.",
     "applicationsHeading": "Where this service fits.",
     "closingHeading": "Discuss your Power BI requirements.",
-    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include."
+    "closingCopy": "Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.",
+    "caseStudies": [
+      "power-bi-analysis-services-impact-review",
+      "snowflake-reporting-migration"
+    ]
   },
   {
     "key": "customer-portal-development",
@@ -3116,7 +3178,10 @@
     "approachHeading": "How we start the engagement",
     "applicationsHeading": "Work we can scope with your team",
     "questionsHeading": "Questions buyers ask",
-    "closingHeading": "Discuss your project"
+    "closingHeading": "Discuss your project",
+    "caseStudies": [
+      "ai-reporting-assistant-mcp"
+    ]
   },
   {
     "key": "reporting-automation",
@@ -3247,7 +3312,11 @@
     "approachHeading": "How we start the engagement",
     "applicationsHeading": "Work we can scope with your team",
     "questionsHeading": "Questions buyers ask",
-    "closingHeading": "Discuss your project"
+    "closingHeading": "Discuss your project",
+    "caseStudies": [
+      "business-central-finance-reconciliation",
+      "reporting-platform-streamlit-redshift"
+    ]
   },
   {
     "path": "/outsourcing/usa/",

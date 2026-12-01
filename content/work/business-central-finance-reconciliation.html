@@ -1,0 +1,70 @@
+<!--meta
+{
+  "name": "Business Central finance reconciliation",
+  "title": "Dynamics 365 Business Central data that reconciles to the ledger",
+  "pageTitle": "Business Central Data Reconciliation: Case Study | MV.tech Solutions",
+  "description": "A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.",
+  "kicker": "Finance data integration",
+  "workType": "ERP connector, snapshots and reconciliation",
+  "status": "Developed and validated",
+  "summary": "A Dynamics 365 Business Central integration that keeps amounts as exact decimals and stores transaction and monthly snapshots, reconciled to the source ledger.",
+  "tools": ["Dynamics 365 Business Central", "Python", "Model Context Protocol (MCP)", "Parquet", "Exact-decimal arithmetic"],
+  "serviceKeys": ["reporting-automation", "data-engineering", "mcp-and-ai-connectors"],
+  "relatedCases": ["accounting-connector-for-ai-assistant", "ai-reporting-assistant-mcp"],
+  "relatedArticleRoutes": [
+    "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/",
+    "/insights/letting-ai-assistants-query-your-data-warehouse-safely/",
+    "/insights/moving-excel-reporting-into-a-cloud-data-warehouse/"
+  ],
+  "order": 5,
+  "legacyAnchor": "finance-reporting",
+  "ogTitle": "Business Central data that reconciles to the ledger",
+  "ogKicker": "Case study · Finance data integration",
+  "published": "2026-12-01",
+  "keywords": ["Dynamics 365 Business Central integration", "Business Central data warehouse", "general ledger reconciliation", "finance data pipeline", "Business Central MCP"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> Finance data copied out of an ERP drifts from the ledger unless something checks it. A report that is a few cents out at month-end stops being used.</li>
+    <li><strong>Work.</strong> Our founder developed an integration that reads ledger entries and accounts from Dynamics 365 Business Central, keeps every amount as an exact decimal and stores both transaction detail and monthly balances.</li>
+    <li><strong>Check.</strong> The transaction and monthly snapshots were reconciled to the source ledger, so a reviewer could compare an account total with Business Central for the same period.</li>
+  </ul>
+</div>
+
+<h2>Why does finance data drift after it leaves the ERP?</h2>
+<p>The copy and the ledger stop agreeing for ordinary reasons. An entry is posted or reversed after the extract ran. An amount passes through a floating-point number and picks up a rounding error. A month boundary is drawn in a different time zone. None of these is dramatic, and each one is enough to make an accountant distrust the report.</p>
+<p>Our guide explains <a href="/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/#warehouse-reconciliation">why Business Central data drifts from warehouse reports</a> in more detail.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>A Business Central connector.</strong> It reads general ledger entries and the chart of accounts.</li>
+  <li><strong>Exact-decimal transformations.</strong> Amounts are handled as decimals from extraction to storage and are never converted to floating-point numbers.</li>
+  <li><strong>Transaction snapshots.</strong> The full detail of each entry, kept so that any balance can be traced to the entries behind it.</li>
+  <li><strong>Monthly snapshots.</strong> A balance per account per month, built from those entries.</li>
+  <li><strong>Read-only access for AI tools.</strong> The reconciled data was exposed through Model Context Protocol (MCP) tools, so an assistant could answer finance questions from checked figures.</li>
+</ul>
+
+<h2>Why insist on exact decimals?</h2>
+<p>Most programming languages store ordinary numbers in binary floating point, which cannot represent many decimal fractions exactly. The standard illustration is small.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>The same sum in floating point and in exact decimals</caption><thead><tr><th scope="col">Calculation</th><th scope="col">Floating point</th><th scope="col">Exact decimal</th></tr></thead><tbody>
+<tr><th scope="row">0.10 + 0.20</th><td>0.30000000000000004</td><td>0.30</td></tr>
+</tbody></table></div>
+<p>One sum like this does no harm. Thousands of ledger entries, added and rounded in a different order on each side of a comparison, can end up a cent apart, and a reconciliation that is out by a cent has failed. Keeping amounts as decimals removes that whole class of difference, so any remaining difference is a real one.</p>
+
+<h2>How was the integration checked?</h2>
+<p>The reconciliation compared the same account and period in three places: the entries in Business Central, the transaction snapshot and the monthly snapshot. A reviewer could take an account total, compare it with the ledger for that period and investigate a difference before relying on a dashboard built on top.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. <a href="/services/reporting-automation/">Reporting automation</a> and <a href="/services/data-engineering/">data engineering</a> describe how we scope it.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>How do you get data out of Dynamics 365 Business Central?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Through its APIs. Business Central provides standard REST APIs and OData web services, and custom API pages can expose fields the standard ones leave out. We read with a dedicated identity that has read-only permissions.</p></div></details>
+  <details><summary><span>Why do warehouse totals differ from Business Central?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The usual causes are entries posted or reversed after the extract ran, amounts stored as floating-point numbers, currency converted at a different rate or date, and month boundaries drawn differently. Reconciling each account and period against the ledger shows which one applies.</p></div></details>
+  <details><summary><span>Can an AI assistant answer questions from Business Central data?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes, if it reads reconciled data through read-only tools and each answer names the period and the source. We would not let a model query the ERP directly or add up amounts itself. The totals should come from the server.</p></div></details>
+</div>
+
+<h2>Bring one closed month</h2>
+<p>Tell us which Business Central company and period to start with, and which report has to agree with it. <a href="/contact/#finance-brief">Describe the reconciliation you want</a>, or read the worked example on <a href="/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/#supplier-statement-reconciliation">reconciling a supplier statement in Business Central</a>.</p>

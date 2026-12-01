@@ -163,6 +163,22 @@ for (const file of files) {
       const article = graph.find((n) => n['@type'] === 'Article');
       assert(article && article.author && article.datePublished && article.headline, `${file}: Article schema incomplete`);
     }
+    // Case studies: an Article that names the services it demonstrates, under Home > Work examples.
+    if (route.startsWith('/work/') && route !== '/work/') {
+      const article = graph.find((n) => n['@type'] === 'Article');
+      assert(article && article.author && article.datePublished && article.headline && article.articleSection === 'Case study', `${file}: case study Article schema incomplete`);
+      assert(article.about?.length >= 1 && article.about.every((service) => routes.has(new URL(service.url).pathname)), `${file}: case study must name at least one live service`);
+      const trail = graph.find((n) => n['@type'] === 'BreadcrumbList').itemListElement.map((item) => item.name);
+      assert.deepEqual(trail.slice(0, 2), ['Home', 'Work examples'], `${file}: case study breadcrumb must pass through Work examples`);
+      const main = textContent(one('main', 'id', 'main-content'));
+      assert(main.includes('Whose work') && (main.includes('Our founder’s earlier engineering work') || main.includes(`${site.name} project`)), `${file}: case study must say whose work it describes`);
+    }
+    if (route === '/work/') {
+      const list = graph.find((n) => n['@type'] === 'ItemList');
+      const studyRoutes = [...routes].filter((path) => path.startsWith('/work/') && path !== '/work/');
+      assert(list && list.itemListElement.length === studyRoutes.length, 'The Work page must list every case study in its ItemList');
+      for (const path of studyRoutes) assert(nodes.some((node) => node.tagName === 'a' && attr(node, 'href') === path), `The Work page has no card for ${path}`);
+    }
     // FAQ schema must mirror the visible <details> questions exactly
     const details = all('details').filter((d) => d.childNodes.some((c) => c.tagName === 'summary'));
     const faqNode = graph.find((n) => n['@type'] === 'FAQPage') ?? (Array.isArray(webpage.mainEntity) ? { mainEntity: webpage.mainEntity } : null);
@@ -286,7 +302,7 @@ for (const page of consulting) {
       if (href !== from && inbound.has(href)) inbound.get(href).add(from);
     }
   }
-  const weak = [...inbound].filter(([route, from]) => /^\/(services|insights)\/./.test(route) && from.size < 3).map(([route, from]) => `${route} (${from.size})`);
+  const weak = [...inbound].filter(([route, from]) => /^\/(services|insights|work)\/./.test(route) && from.size < 3).map(([route, from]) => `${route} (${from.size})`);
   assert(weak.length === 0, `Pages linked from fewer than three other pages' content: ${weak.join(', ')}`);
 }
 const contact = await readFile('contact/index.html', 'utf8');

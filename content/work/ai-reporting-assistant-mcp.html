@@ -1,0 +1,70 @@
+<!--meta
+{
+  "name": "AI reporting assistant with MCP",
+  "title": "An AI assistant that answers from the reports your team already trusts",
+  "pageTitle": "AI Reporting Assistant with MCP: Case Study | MV.tech Solutions",
+  "description": "Read-only MCP tools gave AI assistants access to business reports, limited to what each signed-in person could open, with exact totals and refresh times.",
+  "kicker": "MCP and AI connectors",
+  "workType": "MCP server and reporting integration",
+  "status": "Rolled out to staff",
+  "summary": "Read-only Model Context Protocol tools let Claude, Codex and Cursor answer from approved reports, using each person’s own permissions, exact totals and visible refresh times.",
+  "tools": ["Model Context Protocol (MCP)", "Python", "Amazon Redshift", "Parquet", "Google SSO", "Claude", "Codex", "Cursor"],
+  "serviceKeys": ["mcp-and-ai-connectors", "ai-consulting", "business-intelligence"],
+  "relatedCases": ["accounting-connector-for-ai-assistant", "reporting-platform-streamlit-redshift"],
+  "relatedArticleRoutes": [
+    "/insights/letting-ai-assistants-query-your-data-warehouse-safely/",
+    "/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/",
+    "/insights/rag-vs-fine-tuning-for-internal-knowledge-assistants/"
+  ],
+  "order": 3,
+  "legacyAnchor": "ai-bi-platform",
+  "ogTitle": "An AI assistant that answers from your reports",
+  "ogKicker": "Case study · MCP and AI connectors",
+  "published": "2026-12-01",
+  "keywords": ["MCP server case study", "AI assistant for business reports", "Model Context Protocol", "AI assistant data warehouse access", "read-only AI connector"]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li><strong>Problem.</strong> People look up the same figures in dashboards every week. An AI assistant can save that time, but only if its answers come from approved reports and respect who is allowed to see what.</li>
+    <li><strong>Work.</strong> Our founder built read-only Model Context Protocol (MCP) tools on top of an existing reporting platform. The assistant finds a report, reads what the signed-in person can open and gets totals calculated across all matching records.</li>
+    <li><strong>Check.</strong> Each answer carries its source report and the time the data last refreshed. Access can be revoked per person, and identities are redacted in restricted reports.</li>
+  </ul>
+</div>
+
+<h2>What was the problem?</h2>
+<p>The reports already existed, with agreed definitions and permissions. The aim was a faster way to ask them a question. The risky shortcuts are easy to picture: paste an export into a chat window, or give a model a database login and let it write SQL. The first loses the permissions. The second loses the definitions.</p>
+
+<h2>What did our founder build?</h2>
+<ul>
+  <li><strong>Tools instead of a database login.</strong> The assistant receives a small set of read-only tools. It can find a report, read rows from it and ask for a total. It cannot write anything, and it never holds database credentials.</li>
+  <li><strong>The reader’s own permissions.</strong> People sign in with Google single sign-on. The assistant can open only the reports that person can already open.</li>
+  <li><strong>Exact aggregation.</strong> Totals are calculated by the server across every matching record. The model does not add up a sample of rows.</li>
+  <li><strong>Row limits.</strong> Responses are bounded, so one question cannot pull an entire table into a conversation.</li>
+  <li><strong>Freshness and provenance.</strong> Each response says which report it came from and when that data last refreshed.</li>
+  <li><strong>Identity redaction.</strong> In restricted reports, personal identifiers are removed before anything reaches the assistant.</li>
+  <li><strong>Per-user token revocation.</strong> One person’s access can be withdrawn without affecting anyone else.</li>
+</ul>
+<p>The tools were rolled out to staff and used from Claude, Codex and Cursor.</p>
+
+<h2>Why tools over approved reports, and not text-to-SQL?</h2>
+<p>A model that writes its own SQL can produce a query that runs, returns a number and is still wrong, because it joined the wrong table or missed a filter everyone in finance knows about. An approved report already contains those rules. Giving the assistant the report keeps the definition, the permissions and the audit trail in one place.</p>
+<p>Text-to-SQL still has a use for analysts exploring data they understand. Our guide to <a href="/insights/letting-ai-assistants-query-your-data-warehouse-safely/">letting an AI assistant query your data warehouse safely</a> compares the options.</p>
+
+<h2>What does an answer look like?</h2>
+<p>Take “What were sales by region last quarter?” The assistant finds the relevant report, asks the server for totals across all matching records and shows when the data last refreshed. Someone checking the figure can open the underlying rows and the reporting rules behind it.</p>
+<p>You can try the idea on sample data. The <a href="/#studio-feature-title">Business Intelligence Platform demo</a> on our home page shows an assistant answering from a sample report, including when the data last refreshed.</p>
+
+<h2>What would this look like for your team?</h2>
+<p>Start with one report and five questions people really ask about it. We agree who may ask, define the tools, and test them against those questions with the expected answers written down first. A small group uses it before anyone else does. <a href="/services/mcp-and-ai-connectors/">MCP servers and AI connectors</a> describes the scope, permissions and tests in more detail.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>Does the AI assistant see all of our data?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>No. It can call only the tools the server offers, and each call runs with the signed-in person’s report permissions. Reports that person cannot open are not available to their assistant, and row limits cap how much any one answer returns.</p></div></details>
+  <details><summary><span>How do you stop the assistant from getting a total wrong?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The model does not do the arithmetic. A server-side tool calculates the total over every matching record and returns it with the source report and refresh time, so a reader can open the report and check the figure.</p></div></details>
+  <details><summary><span>Which AI assistants can use an MCP server?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Any client that supports the Model Context Protocol. This work was used from Claude, Codex and Cursor. Client support and sign-in options change quickly, so we confirm both for your tools at the start of a project.</p></div></details>
+</div>
+
+<h2>Bring one report and five questions</h2>
+<p>Tell us which report people ask about most and which AI tools your team uses. <a href="/contact/#bi-platform-brief">Describe the report assistant you have in mind</a>, or see a second connector built the same way for <a href="/work/accounting-connector-for-ai-assistant/">accounting data in Xero</a>.</p>
