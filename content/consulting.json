@@ -584,11 +584,11 @@
         "label": "MCP guide"
       },
       {
-        "href": "/insights/rag-vs-fine-tuning-for-internal-knowledge-assistants/",
-        "kicker": "AI approach",
-        "title": "RAG or fine-tuning for an internal knowledge assistant?",
-        "text": "When each approach fits, with permissions, evaluation and cost in plain language.",
-        "label": "Approach comparison"
+        "href": "/insights/xero-mcp-server-options-and-when-to-build-your-own/",
+        "kicker": "Worked example",
+        "title": "Xero MCP servers, and when to build your own",
+        "text": "Xero’s hosted and open-source servers compared, and the rules that still justify a custom connector.",
+        "label": "Xero MCP guide"
       },
       {
         "href": "/insights/letting-ai-assistants-query-your-data-warehouse-safely/",

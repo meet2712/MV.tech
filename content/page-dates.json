@@ -65,7 +65,7 @@
     "modified": "2026-11-26"
   },
   "/insights/": {
-    "hash": "545e0638fcfb1f25",
+    "hash": "05772007a410b79b",
     "published": "2026-09-10",
     "modified": "2026-12-18"
   },
@@ -140,8 +140,13 @@
     "modified": "2026-12-18"
   },
   "/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/": {
-    "hash": "5609abd2ebf77433",
+    "hash": "e3fe76b43cdb1c44",
     "published": "2026-09-10",
+    "modified": "2026-12-18"
+  },
+  "/insights/xero-mcp-server-options-and-when-to-build-your-own/": {
+    "hash": "186f4266b7bd2d5e",
+    "published": "2026-12-18",
     "modified": "2026-12-18"
   },
   "/outsourcing/": {
@@ -280,9 +285,9 @@
     "modified": "2026-11-23"
   },
   "/services/mcp-and-ai-connectors/": {
-    "hash": "0840ebbd22cd4f61",
+    "hash": "1d5c0dc1367edc88",
     "published": "2026-09-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/offshore-data-engineering-team/": {
     "hash": "760097d5f990eb43",
@@ -335,7 +340,7 @@
     "modified": "2026-12-01"
   },
   "/work/accounting-connector-for-ai-assistant/": {
-    "hash": "cd99779235534470",
+    "hash": "c1b8a292f384d5b9",
     "published": "2026-12-01",
     "modified": "2026-12-18"
   },
