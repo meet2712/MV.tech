@@ -2,15 +2,19 @@
 {
   "name": "Reconciling Business Central",
   "title": "How to reconcile supplier and vendor statements in Dynamics 365 Business Central",
-  "description": "Reconcile a supplier (vendor) statement in Dynamics 365 Business Central step by step, with a worksheet template, month-end examples and warehouse checks.",
+  "description": "Reconcile a supplier (vendor) statement in Dynamics 365 Business Central: which report to run, a worksheet template, matching rules and automation options.",
   "kicker": "Finance data engineering",
-  "ogTitle": "Reconciling Business Central with your data warehouse",
-  "ogKicker": "Why ledgers drift · Exact decimals · Control totals · A first milestone",
+  "ogTitle": "Supplier statement reconciliation in Business Central",
+  "ogKicker": "Which report to run · Worksheet layout · Matching rules · Automation",
   "published": "2026-10-12",
   "keywords": [
     "Business Central supplier statement reconciliation",
     "Dynamics 365 Business Central vendor statement reconciliation",
     "supplier statement reconciliation template",
+    "Business Central creditor statement reconciliation",
+    "supplier statement matching",
+    "accounts payable reconciliation in Business Central",
+    "supplier statement reconciliation software",
     "Business Central data warehouse integration",
     "reconcile ERP data with data warehouse",
     "Dynamics 365 Business Central reporting",
@@ -30,17 +34,27 @@
   <p class="eyebrow">In brief</p>
   <ul>
     <li>If a <a href="#supplier-statement-reconciliation">supplier statement</a> differs from Business Central, compare both balances for the same vendor, currency and closing date. Then match the documents behind the difference.</li>
+    <li>Run the <a href="#which-report">vendor report that fits the statement</a>: a detail trial balance for a statement of activity, a balance to date for a list of unpaid invoices.</li>
+    <li>If matching by hand takes days each month, compare <a href="#automation-options">a worksheet, an extension and a custom automation</a> before you buy or build anything.</li>
     <li>If Business Central agrees with the supplier and the <a href="#warehouse-reconciliation">warehouse still disagrees</a>, trace the entries from the ledger to the report. Check posting dates, amounts, reversals and the last successful refresh.</li>
   </ul>
 </div>
 
 <h2 id="supplier-statement-reconciliation">How do you reconcile a supplier statement in Business Central?</h2>
-<p>Business Central calls suppliers vendors, so supplier statement reconciliation and vendor statement reconciliation are the same task: agreeing the balance a supplier says you owe with the balance on that vendor’s ledger. Work through three steps.</p>
+<p>To reconcile a supplier statement in Dynamics 365 Business Central, run the vendor report for the same vendor, currency and closing date as the statement, match each invoice, credit and payment by the supplier’s document number, then list and explain whatever is left. Business Central calls suppliers vendors, and some countries call them creditors, so supplier, vendor and creditor statement reconciliation are the same task: agreeing the balance a supplier says you owe with the balance on that vendor’s ledger. Work through three steps.</p>
 <ol>
   <li><strong>Start with one vendor and one statement date.</strong> In Business Central, run Vendor – Detail Trial Balance (report 304). Filter to the vendor and the statement period. Use the currency on the statement and compare the opening balances first. If they already differ, go back to the last agreed balance. <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/reports/report-304">Microsoft’s guide to the vendor report</a>.</li>
-  <li><strong>Match each invoice, credit and payment.</strong> Put the supplier’s document reference beside the external document number or payment reference in Business Central. Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice. <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-apply-purchase-transactions-manually">How Business Central applies vendor entries</a>.</li>
+  <li><strong>Match each invoice, credit and payment.</strong> Put the supplier’s document reference beside the external document number or payment reference in Business Central. The supplier’s invoice number is the value typed into the Vendor Invoice No. field when the purchase invoice was posted, and Purchases &amp; Payables Setup can make that field mandatory, which is worth turning on if references are often missing (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/purchasing-how-record-purchases">Microsoft’s guide to recording purchases</a>). Compare the amount and posting date. For a payment covering several invoices, check how much was applied to each one. A vendor’s total can agree even when a payment is sitting against the wrong invoice. <a href="https://learn.microsoft.com/en-us/dynamics365/business-central/payables-how-apply-purchase-transactions-manually">How Business Central applies vendor entries</a>.</li>
   <li><strong>Explain what remains.</strong> For each unmatched line, keep the reference, both dates, the amount in the statement currency and who will follow up. A missing invoice needs a copy from the supplier. A payment in transit needs its bank reference and clearing date. Recheck each item on the next statement.</li>
 </ol>
+<h3 id="which-report">Which Business Central report matches the supplier’s statement?</h3>
+<p>It depends on what the supplier sent. A statement of activity lists every transaction in the period between an opening and a closing balance. An open-item statement lists only the invoices still unpaid on the statement date. Each has a vendor report that produces the same view from your ledger.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Business Central vendor reports for each kind of supplier statement</caption><thead><tr><th scope="col">The supplier sent</th><th scope="col">Run in Business Central</th><th scope="col">What the report shows</th></tr></thead><tbody>
+<tr><th scope="row">A statement of activity with opening and closing balances</th><td>Vendor – Detail Trial Balance (report 304)</td><td>The opening balance, each transaction in the period with its remaining amount and due date, and the closing balance, in your local currency or the vendor’s</td></tr>
+<tr><th scope="row">An open-item statement: unpaid invoices at a date</th><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/reports/report-321">Vendor – Balance to Date (report 321)</a></td><td>Remaining amounts as of the ending date. An invoice paid after that date still appears, because it was outstanding on the date</td></tr>
+<tr><th scope="row">An aged statement: balances by how overdue they are</th><td><a href="https://learn.microsoft.com/en-us/dynamics365/business-central/reports/report-4403">Aged Accounts Payable (Excel) (report 4403)</a></td><td>Remaining amounts aged by due date, posting date or document date. It replaces report 322, which Microsoft marks obsolete from version 28.0</td></tr>
+</tbody></table></div>
+<p>Set the report’s date to the statement’s closing date, not today’s date. A report run on today’s balance has already absorbed the payments and credits posted since the statement was printed, and the two will not agree.</p>
 <h3>A credit that crosses month-end</h3>
 <p>Suppose both sides start July at zero. The supplier invoices £1,200 and issues a £300 credit on July 31. Its statement closes at £900 owed. Your team posts that credit in Business Central on August 1, so the July vendor report shows £1,200 owed. The £300 difference is the credit. Keep its reference with the July reconciliation and check that the August posting clears it.</p>
 <p>A warehouse report of £1,200 would agree with Business Central at July 31 in this example. If the dashboard shows £900, check whether it used the supplier’s document date or today’s remaining balance to recreate July. If this comparison keeps taking hours, tell us the statement date, the two totals and where the report runs. <a href="/contact/#finance-brief">Describe the reconciliation you want to automate</a>.</p>
@@ -53,6 +67,28 @@
 <tr><th scope="row">Closing balance</th><td>July 31</td><td>£900.00</td><td>Vendor – Detail Trial Balance</td><td>July 31</td><td>£1,200.00</td><td>−£300.00</td><td>Explained by CR-0207</td></tr>
 </tbody></table></div>
 <p>Use a short list of statuses so the worksheet can be filtered: matched, timing difference, missing in Business Central, missing on the statement, and amount differs. The reconciliation is finished when every difference has a status, an owner and a date to recheck. Business Central’s own reconciliation pages are built for bank accounts and payments, so supplier statements are usually matched in a worksheet like this, with an extension from AppSource, or with a warehouse check like the one below.</p>
+
+<h3 id="payables-account">Reconcile the payables account in the general ledger as well</h3>
+<p>A supplier statement proves one vendor. It does not prove that all vendors together equal the payables account in the general ledger, which is what accounts payable reconciliation usually means. For that, run Reconcile Cust. and Vend. Accs. (report 33) with the same date filter as your month-end. It totals the net change in the general ledger and in the vendor ledger for the period, split by posting group, and highlights any difference between the two (<a href="https://learn.microsoft.com/en-us/dynamics365/business-central/reports/report-33">Microsoft’s description of the report</a>). A difference usually means someone posted a journal directly to the payables account, which the vendor ledger never saw.</p>
+
+<h2 id="automation-options">What are the options for automating supplier statement reconciliation?</h2>
+<p>There are four: a worksheet, an extension installed in Business Central, a statement-matching service that runs outside it, and an automation built for your own suppliers and close. Standard Business Central has no page that reads a supplier’s statement and matches it to the vendor ledger, so every team picks one of these. Volume, the number of companies and currencies, and the formats your suppliers send decide which.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Ways to reconcile supplier statements in Dynamics 365 Business Central</caption><thead><tr><th scope="col">Option</th><th scope="col">How it works</th><th scope="col">Suits</th><th scope="col">Check before you choose</th></tr></thead><tbody>
+<tr><th scope="row">Worksheet</th><td>Export the vendor report to Excel and match by the supplier’s document number, using the template above</td><td>A few dozen statements a month in one or two companies</td><td>Who reviews it, and whether open differences are carried into next month</td></tr>
+<tr><th scope="row">Extension from AppSource</th><td>An app installed in Business Central reads a statement and proposes matches against vendor ledger entries</td><td>Teams that want to stay inside Business Central</td><td>Which statement formats it reads, how it treats part payments and foreign currency, and whether the license is per user or per company</td></tr>
+<tr><th scope="row">Statement-matching service</th><td>A separate product reads statements you upload or forward and compares them with data it reads from Business Central</td><td>High volumes of PDF statements from many suppliers</td><td>Where your data is processed, and whether the connection to Business Central is read-only</td></tr>
+<tr><th scope="row">Custom automation</th><td>A pipeline reads statements in the formats your suppliers send, reads vendor ledger entries from Business Central through its API or a published web service, applies your matching rules and writes the exceptions to a worksheet, a dashboard or your data warehouse</td><td>Several companies or currencies, formats the products do not read, or results that must land in reporting you already have</td><td>Who will own and maintain it, and the build cost against a subscription</td></tr>
+</tbody></table></div>
+<h3 id="statement-matching">How should automated statement matching work?</h3>
+<p>In passes, strictest first, with anything doubtful left for a person. Whichever option you choose, ask how it handles each pass.</p>
+<ol>
+  <li><strong>Exact match.</strong> Same vendor, same document number as the Vendor Invoice No. on the posted document, same amount in the statement currency.</li>
+  <li><strong>Cleaned-up reference.</strong> The same number once spaces, punctuation, prefixes and leading zeros are removed, with the same amount. INV-001041 and 1041 are usually one invoice.</li>
+  <li><strong>Amount and date only.</strong> The same amount within a few days and no usable reference. Suggest the pair and wait for someone to accept it.</li>
+  <li><strong>Payments.</strong> Match on amount and date to the payment entry, then check which invoices the payment was applied to in Business Central.</li>
+</ol>
+<p>Every line that survives the four passes gets one of the worksheet statuses: timing difference, missing in Business Central, missing on the statement, or amount differs. Be wary of anything that forces every line to match. The unmatched lines are what the reconciliation exists to find.</p>
+<p>We build the fourth option as a scoped project. Our <a href="/services/business-central-supplier-statement-reconciliation/">supplier statement reconciliation service for Business Central</a> describes what is delivered and what decides the price. It sits alongside our <a href="/services/reporting-automation/">reporting automation service</a>, and the <a href="/work/business-central-finance-reconciliation/">Business Central reconciliation case study</a> shows how our founder kept ledger amounts exact and traceable in an earlier integration.</p>
 
 <h2 id="warehouse-reconciliation">Why does Business Central data drift from warehouse reports?</h2>
 <p>It drifts because the warehouse copy is transformed on the way in, and every transformation is a chance to disagree with the ledger. The ledger itself is rarely wrong; the extract, the data types, the date logic and the timing of the load are where the differences enter.</p>
@@ -97,10 +133,14 @@
 
 <h2>Frequently asked questions</h2>
 <div class="faq-list">
+  <details><summary><span>Is supplier statement reconciliation the same as vendor or creditor statement reconciliation?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes. Business Central uses the word vendor, British and Australian finance teams usually say supplier or creditor, and all three mean checking the balance on a statement the supplier sent against the balance on that vendor’s ledger. The steps and the reports are the same whichever word you use.</p></div></details>
+  <details><summary><span>Does Business Central have a built-in supplier statement reconciliation feature?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Not for matching a statement line by line. Standard Business Central has vendor reports that show the balance and its entries at a date, and reconciliation pages for bank accounts and payments. It has no page that imports a supplier’s statement and matches it to vendor ledger entries, so teams use a worksheet, an extension from AppSource, a statement-matching service or a custom automation.</p></div></details>
+  <details><summary><span>What is the format of a supplier statement reconciliation?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>One row per statement line with eight columns: the statement reference, statement date and statement amount, then the Business Central document, posting date and ledger amount, then the difference, and a status with an owner. Add a row for every ledger entry that has no statement line, and finish with the two closing balances and the items that explain the gap between them.</p></div></details>
+  <details><summary><span>What is the difference between supplier statement reconciliation and accounts payable reconciliation?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Supplier statement reconciliation compares one vendor’s ledger with the statement that supplier sent. Accounts payable reconciliation compares the total of all vendor ledgers with the payables account in the general ledger, which in Business Central is the Reconcile Cust. and Vend. Accs. report. Month-end needs both: the first catches missing invoices and credits, the second catches journals posted straight to the payables account.</p></div></details>
   <details><summary><span>Should we load the trial balance report instead of the ledger entries?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>No. A report is already an aggregation, so it cannot be reconciled below the level it was produced at, and it carries its author's date and dimension logic. Load the entries, derive your own monthly figures, and use the trial balance as the check.</p></div></details>
   <details><summary><span>Is the standard Business Central API enough, or do we need an extension?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The standard API covers general ledger entries, accounts, dimensions and a trial balance, enough for most first milestones. Missing fields such as reversal references, or volumes that make paging slow, are the usual reasons to publish a query or add a small API page.</p></div></details>
   <details><summary><span>What happens when finance needs to adjust a number the ledger does not show yet?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>It goes into the override table with the reason, the author and the original value, and the dashboard shows it as a layer over the reconciled figure. When the posting lands in Business Central the override is retired, and the control totals confirm that ledger and report agree without it.</p></div></details>
 </div>
 
 <h2>Reconcile your Business Central reporting with MV.tech Solutions</h2>
-<p>Our <a href="/services/workflow-automation/">workflow automation service</a> covers the scheduled extracts, reconciliation checks, exception handling and override process described here. Book a <a href="/contact/#book-call">scoping call</a> with your company count, the ledgers you report from, your warehouse and the dashboard finance argues about.</p>
+<p>Our <a href="/services/workflow-automation/">workflow automation service</a> covers supplier statement matching, the scheduled extracts, reconciliation checks, exception handling and override process described here. Book a <a href="/contact/#book-call">scoping call</a> with your company count, the ledgers you report from, your warehouse and the dashboard finance argues about.</p>

@@ -34,36 +34,40 @@
 
 <p>Every business that tries to make an AI assistant useful eventually hits the same wall: the assistant needs to look things up in, or act on, systems the model has never seen. Customer records, ticket queues, order status, internal documentation, the finance system. The Model Context Protocol is the emerging standard way to make those connections, and "MCP server development" has become a common request from teams who want their AI tools to do more than chat. This guide explains what an MCP server is in practical terms, when it is worth building one, and what to insist on if you do.</p>
 
-<h2>What MCP is</h2>
-<p>MCP is an open protocol, originally released by Anthropic in late 2024 and since supported across the major AI assistant and developer platforms, that standardizes how an AI application (the <em>client</em>) discovers and uses capabilities offered by an external program (the <em>server</em>). The full specification and reference implementations are published at <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</p>
+<h2>What is the Model Context Protocol (MCP)?</h2>
+<p>MCP is an open protocol, <a href="https://www.anthropic.com/news/model-context-protocol">originally released by Anthropic in November 2024</a> and since supported across the major AI assistant and developer platforms, that standardizes how an AI application (the <em>client</em>) discovers and uses capabilities offered by an external program (the <em>server</em>). In <a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">December 2025</a> Anthropic donated it to the Agentic AI Foundation, a fund under the Linux Foundation, so no single vendor owns it. The full specification and reference implementations are published at <a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</p>
 <p>Before MCP, connecting an assistant to a system meant writing a custom integration for each combination of assistant and system. With MCP, a system exposes its capabilities once, and any compatible client, whether a chat assistant, a coding tool or an internal agent, can use them the same way.</p>
 
-<h2>What an MCP server exposes</h2>
+<h2>What does an MCP server expose?</h2>
+<p>An MCP server exposes three kinds of capability to an AI client: tools, resources and prompts.</p>
 <ul>
-  <li><strong>Tools:</strong> actions the assistant can call, with typed inputs and outputs. For example <code>lookup_order(order_id)</code>, <code>create_ticket(summary, priority)</code> or <code>run_approved_report(name, date_range)</code>.</li>
-  <li><strong>Resources:</strong> data the assistant can read, such as a document, a record or a query result, identified by a URI.</li>
-  <li><strong>Prompts:</strong> reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".</li>
+  <li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">Tools</a>:</strong> actions the assistant can call, each described by a schema for its inputs and, optionally, its outputs. For example <code>lookup_order(order_id)</code>, <code>create_ticket(summary, priority)</code> or <code>run_approved_report(name, date_range)</code>.</li>
+  <li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/resources">Resources</a>:</strong> data the assistant can read, such as a document, a record or a query result, identified by a URI.</li>
+  <li><strong><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/prompts">Prompts</a>:</strong> reusable, parameterized instructions that package a well-tested way of doing a task, for example "prepare a weekly status summary from these sources".</li>
 </ul>
-<p>The server describes these capabilities in a machine-readable way, the client shows them to the model, and the model decides when to use them. The server, not the model, enforces what is allowed.</p>
+<p>The server describes these capabilities in a machine-readable way. The model decides when to call a tool, the application decides which resources to load, and a person picks a prompt. The server, not the model, enforces what is allowed.</p>
 
-<h2>When building an MCP server makes sense</h2>
+<h2>When should a business build an MCP server?</h2>
+<p>Build one when an assistant needs access to a system that has no ready-made connector, when several AI clients need the same access, or when permissions and logging have to be enforced in one place. Four situations make the case.</p>
 <ul>
-  <li><strong>Your systems have no ready-made connector.</strong> Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.</li>
+  <li><strong>Your systems have no ready-made connector.</strong> Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation. Where a vendor does publish a server, compare it with your rules before building: our <a href="/insights/xero-mcp-server-options-and-when-to-build-your-own/">guide to Xero’s MCP servers</a> works through one example.</li>
   <li><strong>Several AI clients need the same access.</strong> If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.</li>
   <li><strong>Governance has to live in one place.</strong> An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.</li>
   <li><strong>You want the assistant to act, not just answer.</strong> Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.</li>
 </ul>
 
-<h2>When you probably do not need one</h2>
+<h2>When do you not need an MCP server?</h2>
+<p>When a simpler connection does the job. Three cases come up most often.</p>
 <ul>
   <li>One application, one model, one integration that will never be reused. A direct API call inside that application is simpler.</li>
   <li>The system you want to connect already has a well-maintained MCP server from its vendor. Evaluate it before building.</li>
   <li>The real problem is that the assistant cannot answer from documents. That is a retrieval problem; see <a href="/insights/rag-vs-fine-tuning-for-internal-knowledge-assistants/">RAG versus fine-tuning</a>. MCP can expose a retrieval tool, but the retrieval quality is the work.</li>
 </ul>
 
-<h2>Security decisions you cannot skip</h2>
+<h2>What security decisions does an MCP server need?</h2>
+<p>Five: how the server identifies the user, how narrow each tool is, which actions wait for a person, what is logged, and how content returned by a tool is treated.</p>
 <h3>Authentication and identity</h3>
-<p>The server must know who is asking. Remote servers should use standards-based authentication, such as OAuth, and pass the user's identity through to the underlying systems so that existing permissions apply. A server that connects with one privileged service account on behalf of everyone is a data leak waiting for a clever prompt.</p>
+<p>The server must know who is asking. Remote servers should use standards-based authorization, which in the <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization">MCP specification</a> means OAuth, and should act for the signed-in user when they call the underlying systems so that existing permissions apply. That does not mean forwarding the token the client sent. The specification forbids it, and the server obtains its own token for each system behind it. A server that connects with one privileged service account on behalf of everyone is a data leak waiting for a clever prompt.</p>
 <h3>Least-privilege tool design</h3>
 <p>Expose narrow, purpose-built tools rather than "run any query" or "call any endpoint". Validate inputs, cap result sizes and separate read tools from write tools. The model will use whatever it is given; the server decides what that is.</p>
 <h3>Human approval for consequential actions</h3>
@@ -71,9 +75,10 @@
 <h3>Logging and audit</h3>
 <p>Record the caller, tool name, time, outcome and a request identifier. Keep arguments and results to an approved set of fields, mask secrets and personal data, and agree retention and access to the logs. An audit trail should help explain a call without creating another copy of confidential data. Review the protocol's <a href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" target="_blank" rel="noopener">security guidance</a> alongside your own access requirements.</p>
 <h3>Untrusted content</h3>
-<p>Data returned by a tool may contain text that tries to instruct the model (a classic prompt injection). Servers should treat returned content as data, clients should display it as such, and consequential actions should never be triggered by content alone.</p>
+<p>Data returned by a tool may contain text that tries to instruct the model (a classic <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">prompt injection</a>). Servers should treat returned content as data, clients should display it as such, and consequential actions should never be triggered by content alone.</p>
 
-<h2>What a sensible first MCP project looks like</h2>
+<h2>What does a sensible first MCP project look like?</h2>
+<p>One system, two or three tools, the people who will actually use it and a few weeks of work.</p>
 <ol>
   <li><strong>Pick one system and two or three tools</strong> that would remove real friction, for example looking up a customer, summarizing their recent tickets and drafting (not sending) a reply.</li>
   <li><strong>Define the tool contracts</strong> with typed inputs, outputs, error cases and result limits, and agree which are read-only.</li>

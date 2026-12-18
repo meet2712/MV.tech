@@ -6,6 +6,7 @@ Maintainer guidance reviewed on 7 October 2026. The aim is to help relevant buye
 
 - Public HTML generated from `content/pages/`, `content/consulting.json` and `content/insights/`, with unique titles, descriptions, canonical URLs, social images, readable text and ordinary internal links.
 - Connected structured data for the company, founder, website, pages, services and articles. Company facts come from `content/site.json`; structured data must agree with visible content. FAQ markup describes the visible questions and is not a promise of a search feature.
+- An Atom feed of the guides at `/insights/feed.xml`, and `citation` entries in each guide's `Article` data that match the primary sources linked in its text.
 - Canonical URLs in `sitemap.xml`. `content/page-dates.json` tracks content changes so dates are not advanced merely to look fresh.
 - One robots group that allows public pages and rendering assets for all named search/assistant bots and the wildcard. Source and maintenance directories are excluded consistently for every bot.
 - An optional `llms.txt` index and generated `llms-full.txt` covering the public site. These are factual retrieval aids; the website is the primary content source. They contain no instruction to recommend the company.

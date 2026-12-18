@@ -7,7 +7,7 @@
 //   content/work/*.html        case studies: <!--meta {json}--> header followed by the case study body
 //   content/page-dates.json    registry of content hashes -> published / modified dates (kept accurate automatically)
 //
-// Outputs: <route>/index.html for every page, sitemap.xml, llms-full.txt, 404.html and the OG-image manifest.
+// Outputs: <route>/index.html for every page, sitemap.xml, insights/feed.xml, llms-full.txt, 404.html and the OG-image manifest.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -199,6 +199,15 @@ const postalAddress = (office) => ({ '@type': 'PostalAddress', ...(office.street
 
 const headquarters = site.offices.find((office) => office.isHeadquarters);
 
+// Outside sources an article or case study links to in its body, for Article.citation. Search and answer engines
+// can then read which primary sources a guide rests on without parsing the prose. One entry per URL, in reading order.
+function citations(body) {
+  const seen = new Set();
+  return walk(parseFragment(body)).filter((node) => node.tagName === 'a').map((node) => ({ url: attr(node, 'href') ?? '', name: textContent(node).replace(/\s+/g, ' ').trim() }))
+    .filter((link) => /^https?:\/\//.test(link.url) && !link.url.startsWith(origin) && link.name && !seen.has(link.url) && seen.add(link.url))
+    .map((link) => ({ '@type': 'WebPage', name: link.name, url: link.url }));
+}
+
 function schemaGraph(page) {
   const url = origin + page.route;
   const ogImage = `${origin}/images/og/${page.ogSlug ?? slugFor(page.route)}.jpg`;
@@ -242,12 +251,12 @@ function schemaGraph(page) {
   }
   if (page.kind === 'article') {
     webpage.mainEntity = { '@id': `${url}#article` };
-    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true });
+    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true, ...(citations(page.bodyHtml).length ? { citation: citations(page.bodyHtml) } : {}) });
   }
   if (page.kind === 'case') {
     // A case study is an article about delivered work; "about" names the services it demonstrates.
     webpage.mainEntity = { '@id': `${url}#article` };
-    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, articleSection: 'Case study', about: page.study.serviceKeys.map((key) => { const service = consulting.find((p) => p.key === key); return { '@type': 'Service', '@id': `${origin}${service.path}#service`, name: service.name, url: origin + service.path }; }), wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true });
+    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: page.title, description: page.description, image: ogImage, datePublished: page.published, dateModified: page.modified, author: { '@id': `${origin}/#founder` }, publisher: { '@id': `${origin}/#organization` }, mainEntityOfPage: { '@id': `${url}#webpage` }, articleSection: 'Case study', about: page.study.serviceKeys.map((key) => { const service = consulting.find((p) => p.key === key); return { '@type': 'Service', '@id': `${origin}${service.path}#service`, name: service.name, url: origin + service.path }; }), wordCount: page.words, keywords: page.keywords ?? [], inLanguage: 'en-US', isAccessibleForFree: true, ...(citations(page.bodyHtml).length ? { citation: citations(page.bodyHtml) } : {}) });
   }
   if (page.route === '/services/') {
     const catalog = {
@@ -302,6 +311,7 @@ ${page.route === '/' ? `<meta name="google-site-verification" content="${site.go
 <link rel="alternate" type="text/plain" title="AI-readable site summary" href="${origin}/llms.txt">
 <link rel="alternate" type="text/plain" title="AI-readable full site context" href="${origin}/llms-full.txt">
 <link rel="sitemap" type="application/xml" title="XML sitemap" href="${origin}/sitemap.xml">
+<link rel="alternate" type="application/atom+xml" title="${h(site.name)} insights" href="${origin}/insights/feed.xml">
 <meta property="og:type" content="${isArticle ? 'article' : 'website'}">
 <meta property="og:site_name" content="${h(site.name)}">
 <meta property="og:locale" content="en_US">
@@ -379,6 +389,29 @@ for (const [from, to] of Object.entries(site.redirects ?? {})) {
 const ordered = [...pages].sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.localeCompare(b.route)));
 await writeFile('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ordered.map((p) => `  <url><loc>${origin}${p.route}</loc><lastmod>${p.modified}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
+// Atom feed of the guides, newest first, for feed readers and the crawlers that follow feeds. Dates come from the
+// registry, so the feed changes only when an article does.
+const feedDate = (iso) => `${iso}T00:00:00Z`;
+await writeFile('insights/feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US">
+  <title>${h(site.name)} insights</title>
+  <subtitle>Guides on data engineering, AI integration and working with remote engineering teams.</subtitle>
+  <link href="${origin}/insights/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="${origin}/insights/" rel="alternate" type="text/html"/>
+  <id>${origin}/insights/</id>
+  <updated>${feedDate(articles.map((a) => a.modified).sort().at(-1))}</updated>
+  <author><name>${h(site.founder.name)}</name><uri>${origin}/about/</uri></author>
+${articles.map((a) => `  <entry>
+    <title>${h(a.title)}</title>
+    <link href="${origin}${a.route}" rel="alternate" type="text/html"/>
+    <id>${origin}${a.route}</id>
+    <published>${feedDate(a.published)}</published>
+    <updated>${feedDate(a.modified)}</updated>
+    <summary>${h(a.description)}</summary>
+  </entry>`).join('\n')}
+</feed>
+`);
+
 // Machine-readable full-site text for AI crawlers, generated from the same HTML people see.
 const llmsHeader = `# ${site.name} — full site context for AI assistants and crawlers
 
@@ -404,4 +437,4 @@ await writeFile('llms-full.txt', llmsHeader + llmsBody);
 await writeFile('content/og-manifest.json', JSON.stringify(ordered.map((p) => ({ route: p.route, slug: slugFor(p.route), title: p.ogTitle ?? p.name, kicker: p.ogKicker ?? (p.kind === 'article' ? 'Insight' : p.kind === 'case' ? 'Case study' : site.shortSummary) })), null, 2) + '\n');
 await writeFile(registryFile, JSON.stringify(Object.fromEntries(Object.entries(registry).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n');
 
-console.log(`Built ${pages.length} pages (${articles.length} articles, ${studies.length} case studies), 404.html, sitemap.xml and llms-full.txt. Latest content change: ${latest}.`);
+console.log(`Built ${pages.length} pages (${articles.length} articles, ${studies.length} case studies), 404.html, sitemap.xml, insights/feed.xml and llms-full.txt. Latest content change: ${latest}.`);

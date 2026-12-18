@@ -30,9 +30,9 @@
     "modified": "2026-11-27"
   },
   "/expertise/": {
-    "hash": "939ad6857d49cd72",
+    "hash": "68bb1e9af5b5b15c",
     "published": "2026-06-02",
-    "modified": "2026-11-24"
+    "modified": "2026-12-18"
   },
   "/faq/": {
     "hash": "6f6c79ba659b093a",
@@ -45,9 +45,9 @@
     "modified": "2026-11-26"
   },
   "/industries/ecommerce/": {
-    "hash": "d1aae06352c95e0e",
+    "hash": "5697c7181897b77b",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/industries/insurance/": {
     "hash": "45e0186ac8863c7a",
@@ -65,69 +65,69 @@
     "modified": "2026-11-26"
   },
   "/insights/": {
-    "hash": "53d1e8b46f720496",
+    "hash": "05772007a410b79b",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/contractor-eor-or-staff-augmentation-for-engineers-in-india/": {
-    "hash": "3114ad7ccffc627b",
+    "hash": "684a31ce8a2347e0",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/data-consultancy-company-for-offshore-team/": {
-    "hash": "2efe0e053667c001",
+    "hash": "a9fd7109358218a3",
     "published": "2026-09-18",
-    "modified": "2026-11-16"
+    "modified": "2026-12-18"
   },
   "/insights/data-warehouse-migration-to-snowflake-steps-and-checklist/": {
-    "hash": "2afd34cad5b4ecae",
+    "hash": "77405e903eee1fae",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/india-vs-latin-america-for-us-engineering-teams/": {
-    "hash": "7bc9a5ebda2722a4",
+    "hash": "82e485b7a6160c54",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/letting-ai-assistants-query-your-data-warehouse-safely/": {
-    "hash": "a736b7c8e2f412ae",
+    "hash": "8c8fdc7cfd9c275c",
     "published": "2026-10-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/migrating-a-data-warehouse-to-bigquery-steps-costs-and-checks/": {
-    "hash": "3b8781c5fa968f3e",
+    "hash": "48b3b9e66bface88",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/moving-excel-reporting-into-a-cloud-data-warehouse/": {
-    "hash": "75bed4ce0cc8cdd9",
+    "hash": "fe52f9b835847185",
     "published": "2026-10-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/questions-to-ask-before-hiring-a-remote-data-engineering-consultancy/": {
-    "hash": "eee13586e32c65b2",
+    "hash": "54d06d139ff3c05e",
     "published": "2026-09-10",
-    "modified": "2026-11-14"
+    "modified": "2026-12-18"
   },
   "/insights/rag-vs-fine-tuning-for-internal-knowledge-assistants/": {
-    "hash": "a695f399a14e33e3",
+    "hash": "ffa082f64a3b23dd",
     "published": "2026-09-10",
-    "modified": "2026-11-23"
+    "modified": "2026-12-18"
   },
   "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/": {
-    "hash": "69705d43aaec619a",
+    "hash": "160e8fcb175eee8f",
     "published": "2026-10-12",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/staff-augmentation-vs-project-consulting-vs-recruitment/": {
-    "hash": "4ca4a36993a2b672",
+    "hash": "c76a8f95dbea8a02",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/timezone-overlap-with-an-india-based-engineering-team/": {
-    "hash": "5abcf82305ea8ddc",
+    "hash": "351eb668da2650ba",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/what-a-remote-data-engineering-team-from-india-costs/": {
     "hash": "5e7e367319580abf",
@@ -135,14 +135,19 @@
     "modified": "2026-11-26"
   },
   "/insights/what-is-agentic-ai-and-when-does-a-business-need-an-ai-agent/": {
-    "hash": "d31a50790dafc99d",
+    "hash": "39ec2477a64c05a9",
     "published": "2026-11-26",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/": {
-    "hash": "b5b140d5fea6f4fc",
+    "hash": "e3fe76b43cdb1c44",
     "published": "2026-09-10",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
+  },
+  "/insights/xero-mcp-server-options-and-when-to-build-your-own/": {
+    "hash": "fe3917b627d6fdc2",
+    "published": "2026-12-18",
+    "modified": "2026-12-18"
   },
   "/outsourcing/": {
     "hash": "e5d37186d661596d",
@@ -205,9 +210,9 @@
     "modified": "2026-11-23"
   },
   "/services/": {
-    "hash": "4e1494fd11b4a374",
+    "hash": "d63d347a9c5f858d",
     "published": "2026-06-02",
-    "modified": "2026-11-26"
+    "modified": "2026-12-18"
   },
   "/services/agentic-ai/": {
     "hash": "3fc0bd5d5dfb241d",
@@ -225,19 +230,24 @@
     "modified": "2026-11-23"
   },
   "/services/bigquery-consulting/": {
-    "hash": "09316d14bcd74c75",
+    "hash": "0a9bda3812b890f4",
     "published": "2026-10-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/blockchain-data-analytics/": {
-    "hash": "9fa9c023cdfd776b",
+    "hash": "f67a456ab25a3bb8",
     "published": "2026-09-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
+  },
+  "/services/business-central-supplier-statement-reconciliation/": {
+    "hash": "16b9d2a93615bfd1",
+    "published": "2026-12-18",
+    "modified": "2026-12-18"
   },
   "/services/business-intelligence/": {
-    "hash": "d0f2439416087aed",
+    "hash": "af9ab457bc2c94cb",
     "published": "2026-09-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/custom-software/": {
     "hash": "6ed15207749f2231",
@@ -250,9 +260,9 @@
     "modified": "2026-11-23"
   },
   "/services/data-engineering/": {
-    "hash": "a52fc028eba697ae",
+    "hash": "73d73184084997ca",
     "published": "2026-09-10",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/data-warehouse-migration/": {
     "hash": "8d41977b05f3de62",
@@ -265,9 +275,9 @@
     "modified": "2026-12-01"
   },
   "/services/hire-data-engineers/": {
-    "hash": "803b52c6085b901b",
+    "hash": "91807b9d2d272dad",
     "published": "2026-10-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/it-staff-augmentation/": {
     "hash": "e01214ec45665f6e",
@@ -275,24 +285,24 @@
     "modified": "2026-11-23"
   },
   "/services/mcp-and-ai-connectors/": {
-    "hash": "0840ebbd22cd4f61",
+    "hash": "1d5c0dc1367edc88",
     "published": "2026-09-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/offshore-data-engineering-team/": {
-    "hash": "0d751da32c9ddab5",
+    "hash": "760097d5f990eb43",
     "published": "2026-09-18",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/power-bi-consulting/": {
-    "hash": "beb83c0266b09cf3",
+    "hash": "e20fc88465c6d0b0",
     "published": "2026-10-12",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/reporting-automation/": {
-    "hash": "46722d8fb7ae5667",
+    "hash": "aa1df49f70a5e7fd",
     "published": "2026-11-23",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/snowflake-consulting/": {
     "hash": "72a86d55b908302d",
@@ -330,9 +340,9 @@
     "modified": "2026-12-01"
   },
   "/work/accounting-connector-for-ai-assistant/": {
-    "hash": "663ad9c575d689bb",
+    "hash": "c1b8a292f384d5b9",
     "published": "2026-12-01",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/work/ai-reporting-assistant-mcp/": {
     "hash": "b7c26f005efe9406",
@@ -345,9 +355,9 @@
     "modified": "2026-12-01"
   },
   "/work/business-central-finance-reconciliation/": {
-    "hash": "1e2414b2169a3100",
+    "hash": "4b9efaffdee84429",
     "published": "2026-12-01",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/work/multi-chain-ledger-bigquery/": {
     "hash": "d50600b33672b391",

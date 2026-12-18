@@ -34,13 +34,14 @@
 
 <p>Teams that want an assistant over their own documents, tickets and data usually ask the same first question: should we fine-tune a model on our content, or use retrieval? The short answer is that these techniques solve different problems, and for internal knowledge the answer is usually retrieval first, with fine-tuning added later only if a specific, measurable need appears. Here is the reasoning, without the jargon.</p>
 
-<h2>What each approach actually does</h2>
+<h2>What is the difference between RAG and fine-tuning?</h2>
+<p>RAG gives the model passages from your documents at question time and leaves the model unchanged. Fine-tuning changes the model’s weights with training examples so that it behaves differently.</p>
 <h3>Retrieval-augmented generation</h3>
 <p>RAG splits your documents into passages, indexes them (typically with embeddings and often a keyword index as well), and at question time retrieves the passages most relevant to the question. Those passages are placed in the model's context along with the question, and the model writes an answer grounded in them. The model itself is unchanged; what changes is what it is shown.</p>
 <h3>Fine-tuning</h3>
 <p>Fine-tuning continues training a model on examples of inputs and desired outputs, adjusting its weights. It can teach a tone of voice, an output format, domain vocabulary or a narrow classification task. Facts learned in weights are harder to keep current, and those weights do not provide a reliable source reference. A fine-tuned model can still use retrieval when it needs current, attributable information.</p>
 
-<h2>A side-by-side comparison</h2>
+<h2>How do RAG and fine-tuning compare side by side?</h2>
 <div class="table-wrap" tabindex="0"><table class="data-table"><caption>RAG and fine-tuning compared for company knowledge assistants</caption><thead><tr><th scope="col">Consideration</th><th scope="col">Retrieval-augmented generation</th><th scope="col">Fine-tuning</th></tr></thead><tbody>
 <tr><th scope="row">Keeping up with changing content</th><td>Refresh the index, then check that updated passages are retrieved; timing depends on the ingestion schedule</td><td>Updating facts learned in weights requires another training and deployment cycle; a fine-tuned model can also use retrieval</td></tr>
 <tr><th scope="row">Citing sources</th><td>Retrieved passages can support citations, which still need to be checked against the answer</td><td>Fine-tuning alone does not provide source provenance; retrieval or another evidence layer can add it</td></tr>
@@ -51,7 +52,8 @@
 <tr><th scope="row">Ongoing cost</th><td>Longer prompts per query; index maintenance</td><td>Hosting or serving a custom model; periodic retraining</td></tr>
 </tbody></table></div>
 
-<h2>When RAG is the right choice</h2>
+<h2>When is RAG the right choice?</h2>
+<p>When answers must come from company content that changes, show where they came from and respect what each user is allowed to see.</p>
 <ul>
   <li>The assistant must answer from documents, policies, tickets or records that change over time.</li>
   <li>Users need to see where an answer came from before they trust it.</li>
@@ -60,7 +62,8 @@
 </ul>
 <p>These requirements arise in HR and policy questions, engineering runbooks, customer-support knowledge, and contract and procedure lookups.</p>
 
-<h2>When fine-tuning earns its place</h2>
+<h2>When is fine-tuning worth it?</h2>
+<p>When the task is narrow and repetitive, prompting has been measured and still falls short, and the gap is in how the model behaves, not in what it knows.</p>
 <ul>
   <li>A narrow, repetitive task with a stable format: classifying tickets, extracting fields from a known document type, writing in a strict house style.</li>
   <li>Prompting has been tried and measured, and the remaining error rate is about behavior rather than missing information.</li>
@@ -68,7 +71,8 @@
 </ul>
 <p>Fine-tuning and RAG are not mutually exclusive. A common mature design uses retrieval for knowledge and a lightly fine-tuned or carefully prompted model for consistent behavior. Start with retrieval and good prompting; add fine-tuning when you can name the metric it will improve.</p>
 
-<h2>The work that actually decides success</h2>
+<h2>What decides whether a knowledge assistant succeeds?</h2>
+<p>Four things, whichever technique you choose: retrieval quality, access control, evaluation with real questions and a tested way to decline.</p>
 <h3>Retrieval quality</h3>
 <p>Check whether the right passage reached the model before changing the model itself. Document structure, semantic and keyword search, metadata filters and re-ranking can all affect retrieval. Measure retrieval separately from answer quality so you can tell whether the source was missing, the wrong passage was selected or the answer misused the evidence.</p>
 <h3>Access control</h3>
@@ -78,7 +82,7 @@
 <h3>Unanswerable questions</h3>
 <p>A good assistant says "I could not find this in the approved sources" and points to a human. A bad one improvises. Build the decline path deliberately, test it, and make it easy for users to report wrong answers.</p>
 
-<h2>A sensible first project</h2>
+<h2>What is a sensible first project?</h2>
 <p>Choose one defined collection of documents and a small group of users. Collect twenty to fifty real questions. Build retrieval and answering over that collection, with source references and a decline path, and review the results with the users. Only then decide on wider access, automated actions or any fine-tuning. Agree the timeline after checking source access, permissions and the evaluation requirements.</p>
 
 <p>For the underlying approach, see the original <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">RAG research paper</a> and <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" target="_blank" rel="noopener">AWS's guide to retrieval and source citations</a>. Implementation choices still need testing against your own sources and users.</p>

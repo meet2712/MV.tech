@@ -34,17 +34,19 @@
 
 <p>Companies hesitate about remote teams in India for one reason more than any other: the clock. The worry is reasonable, and it is also solvable, because it is mostly a planning problem rather than a geography problem. This guide covers what realistic overlap looks like from different regions, what to agree before an engagement begins, and the working habits that make distributed delivery feel closer than it is.</p>
 
-<h2>Where India sits on the clock</h2>
-<p>India Standard Time is UTC+5:30 all year; India does not observe daylight saving. That places an Indian working day roughly like this relative to other regions:</p>
+<h2>What is the time difference between India and the US, UK, Europe, the Gulf and Australia?</h2>
+<p>India Standard Time is <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2096622&amp;reg=48&amp;lang=2">UTC+5:30</a> all year; India does not observe daylight saving. That places an Indian working day roughly like this relative to other regions:</p>
 <ul>
-  <li><strong>United Kingdom and Europe:</strong> India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.</li>
-  <li><strong>North America:</strong> India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting around midday IST, to cover the US morning.</li>
+  <li><strong>United Kingdom and Europe:</strong> India is 4.5 to 5.5 hours ahead of London and 3.5 to 4.5 hours ahead of Berlin, depending on the season. Clocks in <a href="https://www.gov.uk/when-do-the-clocks-change">the UK</a> and <a href="https://transport.ec.europa.eu/transport-themes/summertime_en">the EU</a> change on the last Sundays of March and October. An engineer working a standard Indian day shares most of the UK and European morning and early afternoon.</li>
+  <li><strong>North America:</strong> India is 9.5 to 10.5 hours ahead of US Eastern time and 12.5 to 13.5 hours ahead of Pacific. The smaller figures apply during <a href="https://www.nist.gov/pml/time-and-frequency-division/popular-links/daylight-saving-time-dst">US daylight saving time</a>, from the second Sunday of March to the first Sunday of November. A standard Indian day barely touches the US morning, so teams that serve American clients shift their hours later, typically starting in the early afternoon IST, to cover the US morning.</li>
   <li><strong>Gulf:</strong> India is only 1.5 hours ahead of Dubai. Overlap is almost the whole day.</li>
   <li><strong>Asia-Pacific:</strong> India is 2.5 hours behind Singapore and 4.5 to 5.5 hours behind Sydney, so Australian afternoons coincide with Indian mornings.</li>
 </ul>
 <p>The practical conclusion: a team in India can give a European client a half-day of overlap without any adjustment, and can give an American client three to four hours every morning by shifting its day. It cannot give a single client both a full US afternoon and a full Australian morning with the same people, and any vendor who implies otherwise is describing something other than a normal working week.</p>
+<p>The US and Europe change their clocks on different dates, so for two to three weeks in March and about a week in the autumn the gaps above do not all move together. Define each window in the client’s local time and it stays put for them.</p>
 
-<h2>Typical overlap windows</h2>
+<h2>How many hours can an India-based team overlap with your working day?</h2>
+<p>About four hours of a New York morning, three hours of a San Francisco morning, six and a half hours of a London day, seven hours in Berlin or Singapore, nine in Dubai and five and a half hours of a Sydney afternoon.</p>
 <p>These are the windows we plan engagements around at MV.tech Solutions. Yours may differ; the point is that they are specific.</p>
 <div class="table-wrap" tabindex="0"><table class="data-table"><caption>Illustrative collaboration windows for a team in Ahmedabad, India</caption><thead><tr><th scope="col">Your team</th><th scope="col">Overlap in your local time</th><th scope="col">Equivalent in IST</th></tr></thead><tbody>
 <tr><th scope="row">New York (US Eastern)</th><td>9:00 am – 1:00 pm</td><td>6:30 pm – 10:30 pm during EDT<br>7:30 pm – 11:30 pm during EST</td></tr>
@@ -57,7 +59,8 @@
 </tbody></table></div>
 <p>Write the window into the agreement in your local time. If you need a 9 am New York handover all year, your Ahmedabad team will move it an hour later in India when New York returns to standard time.</p>
 
-<h2>Four things to agree before the first sprint</h2>
+<h2>What should you agree before the first sprint?</h2>
+<p>Four things: the collaboration window, where decisions are recorded, what happens outside the window, and when releases go out.</p>
 <h3>1. The collaboration window, in your time</h3>
 <p>Write down the recurring hours during which the team is reachable synchronously, which meetings live inside them, and who attends. "Flexible" is not a window. "9:00 am to 1:00 pm Eastern, Monday to Friday, with standup at 9:15" is.</p>
 <h3>2. Where decisions live</h3>
@@ -67,7 +70,7 @@
 <h3>4. Release windows</h3>
 <p>Decide when changes may reach production and who must be awake when they do. A team that deploys during the client's morning, with the client's own engineers online, avoids most of the drama associated with remote delivery.</p>
 
-<h2>Async habits that actually work</h2>
+<h2>Which async habits make a distributed team work?</h2>
 <ul>
   <li><strong>Written standups.</strong> Three lines per person, posted before the client's day begins: done, next, blocked. Ten minutes of reading replaces a meeting nobody wanted at 7:00 am.</li>
   <li><strong>Recorded demos.</strong> A five-minute screen recording of a working feature, shared in the channel, lets stakeholders review at their convenience and reply with timestamps.</li>
@@ -76,10 +79,10 @@
   <li><strong>One synchronous ritual that never moves.</strong> A weekly review inside the window, with a demo and a look at the plan. Everything else can flex; this cannot.</li>
 </ul>
 
-<h2>What should still be synchronous</h2>
+<h2>What should still be synchronous?</h2>
 <p>Discovery conversations, design decisions with real trade-offs, incident response, and anything involving disagreement. If a thread has gone back and forth three times without converging, book fifteen minutes inside the window and settle it. Async is a default, not a religion.</p>
 
-<h2>Warning signs when evaluating a remote vendor</h2>
+<h2>What are the warning signs when evaluating a remote vendor?</h2>
 <ul>
   <li><strong>"We provide 24/7 support"</strong> from a team of five. Ask who exactly is awake at 3:00 am your time and what they are authorized to do.</li>
   <li><strong>No named engineers</strong> before signing. If you cannot meet the people who will do the work, you are buying a promise, not a team.</li>

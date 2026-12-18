@@ -140,8 +140,8 @@
   {
     "route": "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/",
     "slug": "insights-reconciling-dynamics-365-business-central-with-your-data-warehouse",
-    "title": "Reconciling Business Central with your data warehouse",
-    "kicker": "Why ledgers drift · Exact decimals · Control totals · A first milestone"
+    "title": "Supplier statement reconciliation in Business Central",
+    "kicker": "Which report to run · Worksheet layout · Matching rules · Automation"
   },
   {
     "route": "/insights/staff-augmentation-vs-project-consulting-vs-recruitment/",
@@ -172,6 +172,12 @@
     "slug": "insights-what-is-an-mcp-server-and-when-should-a-business-build-one",
     "title": "What is an MCP server, and when should a business build one?",
     "kicker": "Model Context Protocol explained · When to build · Security · A first project"
+  },
+  {
+    "route": "/insights/xero-mcp-server-options-and-when-to-build-your-own/",
+    "slug": "insights-xero-mcp-server-options-and-when-to-build-your-own",
+    "title": "Xero MCP servers, and when to build your own",
+    "kicker": "Hosted vs open source · Organizations · Read-only use · Limits"
   },
   {
     "route": "/outsourcing/",
@@ -280,6 +286,12 @@
     "slug": "services-blockchain-data-analytics",
     "title": "Blockchain & On-Chain Data Analytics",
     "kicker": "MV.tech Solutions · Consulting · Development · Integration"
+  },
+  {
+    "route": "/services/business-central-supplier-statement-reconciliation/",
+    "slug": "services-business-central-supplier-statement-reconciliation",
+    "title": "Supplier statement reconciliation for Business Central",
+    "kicker": "MV.tech Solutions · Engineering services"
   },
   {
     "route": "/services/business-intelligence/",
