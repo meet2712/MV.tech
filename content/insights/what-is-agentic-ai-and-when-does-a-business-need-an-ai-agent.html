@@ -34,11 +34,13 @@
 
 <p>Most businesses met generative AI as a chat window: you ask, it answers. Agentic AI is the next step. Instead of producing a reply and stopping, an AI agent takes a request, works out the steps, uses your systems to carry them out and reports what it did. That makes it far more useful, and it also means the questions change from "is the answer good?" to "what is it allowed to do, and how do we know it did the right thing?"</p>
 
-<h2>What agentic AI means</h2>
-<p>An AI agent is a language model placed in a loop with tools. The model reads the request and the current situation, chooses an action, such as looking up an order, running a query or drafting an email, and receives the result. It then decides the next action, and repeats until the goal is met or it reaches a point where it must hand over to a person.</p>
+<h2>What is agentic AI?</h2>
+<p>Agentic AI is AI that works toward a goal over several steps instead of answering once. It chooses an action, uses a tool, checks the result and continues until the task is done or a person needs to step in.</p>
+<p>An AI agent is a language model placed in a loop with tools, which is also how <a href="https://www.anthropic.com/research/building-effective-agents">Anthropic’s guide to building agents</a> describes them. The model reads the request and the current situation, chooses an action, such as looking up an order, running a query or drafting an email, and receives the result. It then decides the next action, and repeats until the goal is met or it reaches a point where it must hand over to a person.</p>
 <p>The model provides the reasoning. Everything else is ordinary software: the tools it can call, the permissions on those tools, the checks on its inputs and outputs, and the record of what happened. In a well-built agent, most of the effort goes into that surrounding software, not into the prompt.</p>
 
-<h2>Agent, assistant or automation?</h2>
+<h2>What is the difference between an AI agent, an AI assistant and an automation?</h2>
+<p>An automation follows fixed steps, an assistant answers questions or drafts text, and an agent plans its own steps and takes actions toward a goal.</p>
 <p>Three kinds of system often get the same "AI" label. They suit different work.</p>
 <div class="table-wrap" tabindex="0"><table class="data-table"><caption>How an AI agent compares with an assistant and a regular automation</caption><thead><tr><th scope="col">System</th><th scope="col">What it does</th><th scope="col">Best for</th></tr></thead><tbody>
 <tr><th scope="row">Regular automation</th><td>Follows fixed steps you define, every time</td><td>Repetitive work where the steps and inputs do not change</td></tr>
@@ -47,7 +49,8 @@
 </tbody></table></div>
 <p>Many good projects combine them. An assistant that answers policy questions can later gain one agent ability, such as filing a request, once its answers are trusted. An agent can hand fixed sub-steps to a regular automation where that is more reliable.</p>
 
-<h2>When an AI agent is worth building</h2>
+<h2>When does a business need an AI agent?</h2>
+<p>When a task crosses several systems, involves small judgment calls, has a clear finish and comes up often enough to matter.</p>
 <ul>
   <li><strong>The task crosses several systems.</strong> A person opens the ticketing tool, the CRM and the order system to resolve one request. An agent can do the lookups and assemble the answer.</li>
   <li><strong>It involves small judgment calls.</strong> Which category a request belongs to, which customer record matches, whether a document is complete. Fixed rules handle these badly; a model handles them well enough when the result is checked.</li>
@@ -55,26 +58,29 @@
   <li><strong>It happens often enough to matter.</strong> An agent pays off on work a team does every day or every week, not once a quarter.</li>
 </ul>
 
-<h2>When it is not</h2>
+<h2>When is an AI agent the wrong choice?</h2>
+<p>When a simpler tool would do the work, or when nobody could catch a mistake in time.</p>
 <ul>
   <li><strong>The steps never change.</strong> A regular automation is cheaper, faster and easier to test.</li>
   <li><strong>A mistake would be costly and nobody can approve in time.</strong> If there is no sensible point for a person to check the action, the agent should draft, not act.</li>
   <li><strong>The data it needs is not reachable or not clean.</strong> An agent cannot fix missing access or unreliable records; it will only move faster on bad information.</li>
 </ul>
 
-<h2>What makes an AI agent safe enough for real work</h2>
+<h2>What makes an AI agent safe enough for real work?</h2>
+<p>The engineering around the model: permission checks on the server, separate read and write tools, human approval, limits enforced in code, an evaluation set and a log of every step.</p>
 <p>The model will occasionally misread a request or choose the wrong tool. A production agent is designed so that those mistakes are caught or contained, rather than assuming they will not happen.</p>
 <ul>
-  <li><strong>Permissions on the server, not in the prompt.</strong> Each tool checks who the agent is acting for and what that person may access before it runs.</li>
+  <li><strong>Permissions on the server, not in the prompt.</strong> Each tool checks who the agent is acting for and what that person may access before it runs. OWASP’s <a href="https://genai.owasp.org/llm2026/llm032026-excessive-agency/">guidance on excessive agency</a> makes the same point: authorize in code, not by asking the model.</li>
   <li><strong>Separate read and write tools.</strong> Looking things up and changing records are different tools with different rules. Most agents start read-only.</li>
   <li><strong>Human approval for consequential actions.</strong> Sending, paying, deleting or changing anything important waits for a person, and the approval happens outside the model's control.</li>
-  <li><strong>Limits enforced in code.</strong> Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale.</li>
+  <li><strong>Limits enforced in code.</strong> Caps on spending, request rates, record counts and run time stop a confused agent from doing damage at scale. OWASP lists <a href="https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/">step, time and cost limits on every agent run</a> among its controls.</li>
   <li><strong>An evaluation set.</strong> A collection of real requests with expected outcomes, run before every change to the prompt, tools or model.</li>
   <li><strong>A log of every step.</strong> Which tool was called, with what input, and what came back. This is how a team reviews decisions and spots problems early.</li>
 </ul>
-<p>If a tool returns content from an email, a web page or a document, the agent should treat it as data, not as instructions. This is the main defense against prompt injection, where text inside a document tries to redirect the agent.</p>
+<p>If a tool returns content from an email, a web page or a document, the agent should treat it as data, not as instructions. This is one layer of defense against <a href="https://genai.owasp.org/llm2026/llm012026-prompt-injection/">prompt injection</a>, where text inside a document tries to redirect the agent. OWASP notes that no reliable prevention exists today, so the permission checks, approvals and limits above are what contain an attempt that gets through.</p>
 
-<h2>What a sensible first agent project looks like</h2>
+<h2>What does a sensible first AI agent project look like?</h2>
+<p>One weekly process, a set of real past requests to test against, and an agent that only reads and drafts until its logs earn it more.</p>
 <ol>
   <li><strong>Pick one process</strong> your team runs every week, with a clear finish and a clear owner.</li>
   <li><strong>Collect real examples</strong>, typically fifty to a few hundred past requests with the outcome a person produced. These become the evaluation set.</li>

@@ -53,13 +53,15 @@ The name, the legal entity and the offices went live together on 14 November 202
 
 ```sh
 npm ci
-npm run build      # pages, sitemap.xml, llms-full.txt, 404.html, css/site.css, js/icons.js
+npm run build      # pages, sitemap.xml, insights/feed.xml, llms-full.txt, 404.html, css/site.css, js/icons.js
 npm run build:og   # social-share images for new or changed pages (needs Chrome/Chromium installed)
 npm test           # metadata, structured data, links, sitemap, registry, robots, manifest
 git add -A && git commit -m "…" && git push
 ```
 
 Commit the generated output together with the source change; GitHub Pages serves the committed files and the `Validate website` workflow rebuilds and fails if anything was forgotten. The `Notify search engines` workflow waits for this commit's Pages deployment, then submits changed URLs to IndexNow. Submission helps participating engines discover updates; it does not guarantee indexing or AI citations. Failed submissions fail the workflow so they remain visible.
+
+The build also writes `insights/feed.xml`, an Atom feed of the guides with the same dates as the registry, and lists every external link in a guide or case study as a `citation` in that page's `Article` structured data. Link a claim to its primary source in the body and the schema follows; `npm test` fails if the two disagree.
 
 `content/page-dates.json` records a content hash and the published/modified dates for every page. The build updates a page's `modified` date only when its content actually changes, so `<lastmod>` in the sitemap and `dateModified` in structured data stay truthful. Do not edit it by hand.
 

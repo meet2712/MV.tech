@@ -37,9 +37,9 @@
 <h2>What changes when you move to Snowflake?</h2>
 <p>Snowflake separates storage from compute and removes much of the tuning a traditional warehouse needs. Some of what your current platform does for you no longer happens, so decide how you will replace it.</p>
 <div class="table-wrap" tabindex="0"><table class="data-table"><caption>How common warehouse features map to Snowflake</caption><thead><tr><th scope="col">In your current warehouse</th><th scope="col">In Snowflake</th><th scope="col">What to do</th></tr></thead><tbody>
-<tr><th scope="row">Indexes and statistics tuned by hand</th><td>Automatic micro-partitions, with optional clustering keys</td><td>Drop the index definitions. Add a clustering key only to very large tables that are always filtered on the same columns</td></tr>
+<tr><th scope="row">Indexes and statistics tuned by hand</th><td>Automatic <a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">micro-partitions</a>, with optional clustering keys</td><td>Drop the index definitions. Add a clustering key only to very large tables that are always filtered on the same columns</td></tr>
 <tr><th scope="row">One server or cluster sized for peak load</th><td>Virtual warehouses that start, stop and resize independently of storage</td><td>Create separate warehouses for loading, transformation and BI, each with auto-suspend</td></tr>
-<tr><th scope="row">Primary, unique and foreign keys enforced</th><td>Declared but not enforced on standard tables; only NOT NULL is enforced</td><td>Add tests for duplicates and missing parents to the pipeline</td></tr>
+<tr><th scope="row">Primary, unique and foreign keys enforced</th><td>Declared but <a href="https://docs.snowflake.com/en/sql-reference/constraints-overview">not enforced on standard tables</a>; only NOT NULL and CHECK constraints are enforced</td><td>Add tests for duplicates and missing parents to the pipeline</td></tr>
 <tr><th scope="row">Stored procedures in T-SQL, PL/SQL or BTEQ</th><td>Snowflake Scripting, JavaScript or Python procedures, or SQL models in a tool such as dbt</td><td>Rewrite set-based logic as models and keep procedures for work that is truly procedural</td></tr>
 <tr><th scope="row">Licenses or fixed nodes</th><td>Compute billed per second while a warehouse runs; storage billed separately</td><td>Set resource monitors and short auto-suspend times from the first day</td></tr>
 <tr><th scope="row">Backups and restore jobs</th><td>Time Travel and zero-copy clones</td><td>Use clones for test environments and Time Travel to recover from accidental changes</td></tr>
@@ -49,7 +49,7 @@
 <ol>
   <li><strong>Inventory what exists.</strong> List the tables with their sizes and row counts, the ETL jobs and schedules, the stored procedures, the reports and their owners, and the users and roles. Query logs show which tables and reports are still used. Those that are not do not need to move.</li>
   <li><strong>Decide what moves first and what gets redesigned.</strong> Lift and shift keeps the table structures and gets you off the old platform sooner. A redesign fixes the model and takes longer. A common compromise is to move structures as they are, then remodel one subject area at a time.</li>
-  <li><strong>Convert schemas and SQL.</strong> Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake stores unquoted names in upper case. Translate dialect-specific functions. Snowflake’s SnowConvert tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.</li>
+  <li><strong>Convert schemas and SQL.</strong> Map the data types, for example DATETIME to TIMESTAMP_NTZ and money types to NUMBER with a fixed scale. Decide how to handle identifier case, because Snowflake <a href="https://docs.snowflake.com/en/sql-reference/identifiers-syntax">stores unquoted names in upper case</a>. Translate dialect-specific functions. Snowflake’s <a href="https://docs.snowflake.com/en/migrations/snowconvert-docs/overview">SnowConvert AI</a> tool translates much of the code from SQL Server, Oracle, Teradata and other sources; treat its output as a first draft to review and test.</li>
   <li><strong>Load history.</strong> Export tables to compressed Parquet or CSV files in cloud storage, create a stage and load them with COPY INTO. Load the largest tables in date ranges so that a failure repeats only one range. Record row counts and control totals for every load.</li>
   <li><strong>Rebuild the pipelines.</strong> Point ingestion at Snowflake using batch loads, Snowpipe for files that arrive continuously, or the ELT tool you already use. Then rebuild the transformations in dependency order and schedule them with tasks, dbt or your orchestrator.</li>
   <li><strong>Run old and new in parallel.</strong> For at least one full reporting cycle, usually a month-end, load both warehouses from the same sources and compare them every day.</li>
@@ -63,15 +63,15 @@
   <li><strong>Control totals:</strong> sums of the key amounts and counts of distinct keys by period.</li>
   <li><strong>Report figures:</strong> the numbers on the reports people use, such as month-end revenue by entity, agreed with the old report for closed periods.</li>
 </ul>
-<p>Inside Snowflake, the HASH_AGG function returns one fingerprint for a whole table, which is a quick way to confirm that two Snowflake copies are identical after a reload. Between platforms, rely on counts and totals, because hash functions differ from one system to another.</p>
+<p>Inside Snowflake, the <a href="https://docs.snowflake.com/en/sql-reference/functions/hash_agg">HASH_AGG function</a> returns one fingerprint for a whole table, which is a quick way to check that two Snowflake copies match after a reload. Two different tables can, rarely, produce the same fingerprint, so compare the rows themselves when you need certainty. Between platforms, rely on counts and totals, because hash functions differ from one system to another.</p>
 <p>Keep a log of every difference. Some are improvements, such as a duplicate removed or a rounding error fixed. Each one needs a reason and the name of the report owner who accepted it. The same method is described in our guide to <a href="/insights/moving-excel-reporting-into-a-cloud-data-warehouse/">checking a reporting migration</a>.</p>
 
 <h2>What does Snowflake cost to run after the migration?</h2>
-<p>Snowflake charges for compute while a virtual warehouse is running, by the second with a one-minute minimum each time it resumes, and for compressed storage by the month. Compute is usually the larger part, and it is the part you control.</p>
+<p>Snowflake charges for compute while a virtual warehouse is running, <a href="https://docs.snowflake.com/en/user-guide/cost-understanding-compute">by the second with a one-minute minimum</a> each time it resumes, and for compressed storage by the month. Compute is usually the larger part, and it is the part you control.</p>
 <ul>
   <li><strong>Auto-suspend every warehouse</strong> after a minute or two of inactivity, with auto-resume on.</li>
   <li><strong>Start with small warehouses</strong> and increase the size only when a specific workload needs it.</li>
-  <li><strong>Set resource monitors</strong> that alert, then suspend a warehouse, at a credit limit.</li>
+  <li><strong>Set <a href="https://docs.snowflake.com/en/user-guide/resource-monitors">resource monitors</a></strong> that alert, then suspend a warehouse, at a credit limit.</li>
   <li><strong>Give each workload its own warehouse</strong> so you can see what loading, transformation and BI each cost.</li>
   <li><strong>Budget for the overlap.</strong> During the parallel run you pay for both platforms, so agree its length in advance.</li>
 </ul>

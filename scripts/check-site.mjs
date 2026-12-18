@@ -174,6 +174,9 @@ for (const file of files) {
     if (route.startsWith('/insights/') && route !== '/insights/') {
       const article = graph.find((n) => n['@type'] === 'Article');
       assert(article && article.author && article.datePublished && article.headline, `${file}: Article schema incomplete`);
+      // Outside sources linked in the article body are listed as citations, and every citation is a link a reader can follow.
+      const bodyLinks = new Set(walk(nodes.find((node) => attr(node, 'class')?.split(' ').includes('article-body')) ?? {}).filter((node) => node.tagName === 'a').map((node) => attr(node, 'href')).filter((href) => /^https?:\/\//.test(href ?? '') && !href.startsWith(origin)));
+      assert.deepEqual(new Set((article.citation ?? []).map((item) => item.url)), bodyLinks, `${file}: Article.citation must match the outside sources linked in the article`);
     }
     // Case studies: an Article that names the services it demonstrates, under Home > Work examples.
     if (route.startsWith('/work/') && route !== '/work/') {
@@ -244,6 +247,21 @@ assert.deepEqual(new Set(sitemapEntries.map((m) => new URL(m[1]).pathname)), rou
 assert.equal(sitemapEntries.length, routes.size, 'Duplicate sitemap URL');
 for (const [, loc, lastmod] of sitemapEntries) assert.equal(lastmod, registry[new URL(loc).pathname].modified, `Sitemap lastmod differs from registry for ${loc}`);
 assert.deepEqual(new Set(Object.keys(registry)), routes, 'content/page-dates.json has routes that do not exist');
+// Atom feed of the guides: one entry per article, with the registry's dates, linked from every page.
+{
+  const feed = await readFile('insights/feed.xml', 'utf8');
+  const entries = [...feed.matchAll(/<entry>[\s\S]*?<id>([^<]+)<\/id>\s*<published>([^<]+)<\/published>\s*<updated>([^<]+)<\/updated>[\s\S]*?<\/entry>/g)];
+  const articleRoutes = [...routes].filter((route) => route.startsWith('/insights/') && route !== '/insights/');
+  assert.deepEqual(new Set(entries.map((m) => new URL(m[1]).pathname)), new Set(articleRoutes), 'insights/feed.xml must list every article exactly');
+  assert.equal(entries.length, articleRoutes.length, 'Duplicate entry in insights/feed.xml');
+  for (const [, id, published, updated] of entries) {
+    const dates = registry[new URL(id).pathname];
+    assert.equal(published, `${dates.published}T00:00:00Z`, `Feed published date differs from registry for ${id}`);
+    assert.equal(updated, `${dates.modified}T00:00:00Z`, `Feed updated date differs from registry for ${id}`);
+  }
+  assert(feed.includes(`<link href="${origin}/insights/feed.xml" rel="self"`), 'insights/feed.xml must name its own address');
+  for (const file of files) assert((await readFile(file, 'utf8')).includes(`type="application/atom+xml" title="${site.name} insights" href="${origin}/insights/feed.xml"`), `${file}: link to the insights feed missing`);
+}
 const robots = await readFile('robots.txt', 'utf8');
 assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt must reference the sitemap');
 for (const bot of ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'bingbot']) assert(robots.includes(bot), `robots.txt should explicitly welcome ${bot}`);

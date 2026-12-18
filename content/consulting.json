@@ -58,7 +58,7 @@
       "Azure Data Factory",
       "Power BI",
       "Tableau",
-      "Looker Studio",
+      "Data Studio (Looker Studio)",
       "Salesforce CRM Analytics",
       "AWS",
       "Google Cloud",
@@ -210,7 +210,7 @@
       "PostgreSQL",
       "Power BI",
       "Tableau",
-      "Looker Studio",
+      "Data Studio (Looker Studio)",
       "Streamlit",
       "Azure Data Factory",
       "AWS",
@@ -801,7 +801,7 @@
     "name": "Business Intelligence & Dashboards",
     "title": "Business Intelligence & Dashboard Development | MV.tech Solutions",
     "description": "BI consulting for Power BI and Tableau teams. Build dashboards, check KPI definitions or scope a custom AI assistant for your reports.",
-    "intro": "We build dashboards and reporting models in Power BI, Tableau, Looker Studio and Streamlit. Bring us a report people still ask an analyst to explain. We can improve the report or build a custom AI assistant around it. Our Business Intelligence Platform example shows how the Model Context Protocol (MCP) can limit the assistant to reports each person can open.",
+    "intro": "We build dashboards and reporting models in Power BI, Tableau, Data Studio (formerly Looker Studio) and Streamlit. Bring us a report people still ask an analyst to explain. We can improve the report or build a custom AI assistant around it. Our Business Intelligence Platform example shows how the Model Context Protocol (MCP) can limit the assistant to reports each person can open.",
     "fitHeading": "Make reporting useful across the business.",
     "fit": [
       "Replace recurring spreadsheet preparation with refreshable business reports.",
@@ -848,7 +848,7 @@
       "Power BI",
       "DAX",
       "Tableau",
-      "Looker Studio",
+      "Data Studio (Looker Studio)",
       "Streamlit",
       "SSAS / Azure Analysis Services",
       "Tabular Editor",
@@ -877,7 +877,7 @@
       },
       {
         "question": "Which BI tool should we use?",
-        "answer": "Start with the tools your analysts use and the job the report needs to do. We build Power BI semantic models, Tableau workbooks, Looker Studio dashboards and custom applications in Streamlit. If an existing dashboard can answer the question with a better measure or filter, we can start there."
+        "answer": "Start with the tools your analysts use and the job the report needs to do. We build Power BI semantic models, Tableau workbooks, Data Studio dashboards and custom applications in Streamlit. If an existing dashboard can answer the question with a better measure or filter, we can start there."
       },
       {
         "question": "Do we need a data warehouse before we can do BI properly?",
@@ -1213,7 +1213,7 @@
       "Parquet",
       "SQL",
       "Docker",
-      "Looker Studio"
+      "Data Studio (Looker Studio)"
     ],
     "questions": [
       {
@@ -1234,7 +1234,7 @@
       },
       {
         "question": "Can this feed our existing warehouse and dashboards?",
-        "answer": "Yes. On-chain data is just another source: it lands in the same layered warehouse, under the same validation and modeling standards, and is read by Power BI, Looker Studio, Tableau or a Streamlit tool alongside everything else. Teams usually want it joined to off-chain records — customers, internal accounts, fiat movements — and that join is where most of the analytical value appears."
+        "answer": "Yes. On-chain data is just another source: it lands in the same layered warehouse, under the same validation and modeling standards, and is read by Power BI, Data Studio (formerly Looker Studio), Tableau or a Streamlit tool alongside everything else. Teams usually want it joined to off-chain records — customers, internal accounts, fiat movements — and that join is where most of the analytical value appears."
       },
       {
         "question": "How much does blockchain data analytics consulting cost?",
@@ -2361,7 +2361,7 @@
       "PostgreSQL",
       "Power BI",
       "Tableau",
-      "Looker Studio",
+      "Data Studio (Looker Studio)",
       "Streamlit",
       "Azure Data Factory",
       "AWS",
@@ -2655,7 +2655,7 @@
       },
       {
         "title": "Analytics and reporting integration",
-        "text": "Create curated views and models for Looker Studio, Power BI and downstream applications. Reconcile important metrics and document their definitions."
+        "text": "Create curated views and models for Data Studio (formerly Looker Studio), Power BI and downstream applications. Reconcile important metrics and document their definitions."
       },
       {
         "title": "Migration, cost and performance review",
@@ -2685,7 +2685,7 @@
       "Python",
       "Cloud Run",
       "Cloud Logging",
-      "Looker Studio",
+      "Data Studio (Looker Studio)",
       "Power BI",
       "Parquet",
       "REST APIs",
@@ -2717,8 +2717,8 @@
         "answer": "Yes. Our team works from New York and Ahmedabad, India, and agrees a collaboration window in your time zone before the engagement starts, which typically covers UK and European business hours, US Eastern mornings, Gulf hours or Asia-Pacific afternoons. Access is through your own Google Cloud project with IAM roles you grant and can revoke, logs stay in your project and no credentials are needed for an initial inquiry."
       },
       {
-        "question": "Is Looker Studio good enough, or do we need Power BI?",
-        "answer": "Looker Studio is reasonable for reporting over BigQuery when the model lives in the warehouse and the reports read curated views. Power BI becomes the better choice when you need a governed semantic layer, row-level security or complex measures, or when the organization already runs on Microsoft 365. Either way the metric definitions belong in BigQuery, so changing the reporting tool later is a repointing exercise rather than a rebuild."
+        "question": "Is Data Studio (formerly Looker Studio) good enough, or do we need Power BI?",
+        "answer": "Data Studio, which Google called Looker Studio until April 2026, is reasonable for reporting over BigQuery when the model lives in the warehouse and the reports read curated views. Power BI becomes the better choice when you need a governed semantic layer, row-level security or complex measures, or when the organization already runs on Microsoft 365. Either way the metric definitions belong in BigQuery, so changing the reporting tool later is a repointing exercise rather than a rebuild."
       },
       {
         "question": "Is MV.tech Solutions a Google Cloud partner?",
@@ -2889,7 +2889,7 @@
         "href": "/services/business-intelligence/",
         "kicker": "Service detail",
         "title": "Business intelligence and dashboards",
-        "text": "Tableau, Looker Studio and Streamlit reporting alongside Power BI, with KPI governance and semantic layers.",
+        "text": "Tableau, Data Studio and Streamlit reporting alongside Power BI, with KPI governance and semantic layers.",
         "label": "BI service"
       },
       {
@@ -5122,7 +5122,7 @@
       "Ad platform data",
       "Marketing attribution",
       "BigQuery and Snowflake",
-      "Power BI and Looker Studio",
+      "Power BI and Data Studio (Looker Studio)",
       "Inventory and order integration",
       "React and Next.js",
       "Python",

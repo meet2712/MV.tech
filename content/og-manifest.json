@@ -140,8 +140,8 @@
   {
     "route": "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/",
     "slug": "insights-reconciling-dynamics-365-business-central-with-your-data-warehouse",
-    "title": "Reconciling Business Central with your data warehouse",
-    "kicker": "Why ledgers drift · Exact decimals · Control totals · A first milestone"
+    "title": "Supplier statement reconciliation in Business Central",
+    "kicker": "Which report to run · Worksheet layout · Matching rules · Automation"
   },
   {
     "route": "/insights/staff-augmentation-vs-project-consulting-vs-recruitment/",

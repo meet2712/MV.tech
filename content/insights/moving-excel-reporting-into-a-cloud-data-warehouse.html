@@ -41,7 +41,7 @@
 <ul>
   <li><strong>Typed-in adjustments.</strong> Someone overwrites a cell each month because the source is known to be wrong, and the correction exists nowhere else.</li>
   <li><strong>Versioned filenames.</strong> A file called <code>report_final_v3.xlsx</code> is a change log without the log.</li>
-  <li><strong>Lookups into other spreadsheets.</strong> A VLOOKUP into a file on a shared drive is a dependency on an undocumented table.</li>
+  <li><strong>Lookups into other spreadsheets.</strong> A VLOOKUP into a file on a shared drive is a dependency on an undocumented table. Excel calls these <a href="https://support.microsoft.com/en-us/excel/manage-workbook-links">workbook links</a>, and they have to be refreshed and repaired when they break.</li>
   <li><strong>Two numbers for the same thing.</strong> The dashboard says one figure, the board pack another, and the spreadsheet is the one people believe.</li>
 </ul>
 <p>Each is a reason to treat the spreadsheet as a legacy system with an undocumented data model.</p>
@@ -64,9 +64,9 @@
 <tr><th scope="row">3. Rules written down</th><td>A rule register with owners and worked examples</td><td>No formula or manual adjustment is unexplained</td></tr>
 <tr><th scope="row">4. Warehouse layers</th><td>Raw, staging, curated and reporting layers in Snowflake, BigQuery or Redshift</td><td>The reporting layer reproduces the report's structure</td></tr>
 <tr><th scope="row">5. Reconciliation</th><td>Automated comparison with the last three to six months of manual figures</td><td>Every difference is fixed or documented as deliberate</td></tr>
-<tr><th scope="row">6. Dashboard repointing</th><td>Power BI, Tableau or Looker Studio reading the reporting layer</td><td>The dashboard matches the signed-off figures, visual by visual</td></tr>
+<tr><th scope="row">6. Dashboard repointing</th><td>Power BI, Tableau or <a href="https://docs.cloud.google.com/data-studio/welcome">Data Studio (formerly Looker Studio)</a> reading the reporting layer</td><td>The dashboard matches the signed-off figures, visual by visual</td></tr>
 </tbody></table></div>
-<p>Raw holds the exports as they arrived, so you can prove where a number came from; staging conforms types, keys and dates; curated holds the facts and dimensions, where the rule register becomes code; reporting holds the shapes a BI tool reads. When a reconciliation fails, the layers show which step introduced the difference.</p>
+<p>Raw holds the exports as they arrived, so you can prove where a number came from; <a href="https://docs.getdbt.com/best-practices/how-we-structure/2-staging">staging</a> conforms types, keys and dates; curated holds the facts and dimensions, where the rule register becomes code; reporting holds the shapes a BI tool reads. When a reconciliation fails, the layers show which step introduced the difference.</p>
 <p>Reconciliation is the step teams are tempted to cut, and the step that decides whether anyone trusts the result. Compare row counts, control totals and every reported figure with the spreadsheet versions, and investigate each difference: some will be defects in the new pipeline, some defects in the spreadsheet found for the first time. Dashboards are repointed last, once the <a href="/services/business-intelligence/">semantic model</a> carries the definitions.</p>
 
 <h2>What does a reconciled migration of manual reporting look like in practice?</h2>

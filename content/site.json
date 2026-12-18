@@ -120,7 +120,7 @@
     "Azure data services including Azure Data Factory, Azure SQL Database, Blob Storage and Data Lake ingestion",
     "Google Cloud data services including BigQuery, Cloud Run, Cloud Logging, Secret Manager and Apps Script",
     "AWS data services including Amazon Redshift, S3 and EC2",
-    "Business intelligence and dashboards in Power BI, Tableau, Looker Studio and Streamlit",
+    "Business intelligence and dashboards in Power BI, Tableau, Data Studio (formerly Looker Studio) and Streamlit",
     "Power BI and SSAS or Azure Analysis Services semantic model review",
     "Salesforce CRM Analytics datasets, recipes, dataflows and field mapping",
     "KPI definition, metric governance and executive reporting layers",
