@@ -282,6 +282,12 @@
     "kicker": "MV.tech Solutions · Consulting · Development · Integration"
   },
   {
+    "route": "/services/business-central-supplier-statement-reconciliation/",
+    "slug": "services-business-central-supplier-statement-reconciliation",
+    "title": "Supplier statement reconciliation for Business Central",
+    "kicker": "MV.tech Solutions · Engineering services"
+  },
+  {
     "route": "/services/business-intelligence/",
     "slug": "services-business-intelligence",
     "title": "Business Intelligence & Dashboards",

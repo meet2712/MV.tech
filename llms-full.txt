@@ -2852,7 +2852,7 @@ In passes, strictest first, with anything doubtful left for a person. Whichever 
 - Payments. Match on amount and date to the payment entry, then check which invoices the payment was applied to in Business Central.
 Every line that survives the four passes gets one of the worksheet statuses: timing difference, missing in Business Central, missing on the statement, or amount differs. Be wary of anything that forces every line to match. The unmatched lines are what the reconciliation exists to find.
 
-We build the fourth option as a scoped project. It is part of our reporting automation service, and the Business Central reconciliation case study shows how our founder kept ledger amounts exact and traceable in an earlier integration.
+We build the fourth option as a scoped project. Our supplier statement reconciliation service for Business Central describes what is delivered and what decides the price. It sits alongside our reporting automation service, and the Business Central reconciliation case study shows how our founder kept ledger amounts exact and traceable in an earlier integration.
 
 ### Why does Business Central data drift from warehouse reports?
 
@@ -5655,7 +5655,7 @@ Data Engineering Warehouse Migration Snowflake Consulting BigQuery Consulting Bl
 
 Give finance, operations and management teams consistent reporting. We define KPIs, build semantic models and develop dashboards in Power BI, Tableau, Data Studio (formerly Looker Studio) and Streamlit.
 
-BI & Dashboard Development Power BI Consulting Reporting Automation
+BI & Dashboard Development Power BI Consulting Reporting Automation Statement Reconciliation
 
 #### Web, Application & Software Development
 
@@ -5695,6 +5695,7 @@ Find a service by the work you need done
 | Launch a SaaS product or MVP | Application Development |
 | Build a customer or partner portal | Customer Portal Development |
 | Automate a recurring finance or operations report | Reporting Automation |
+| Reconcile supplier statements in Business Central | Business Central Supplier Statement Reconciliation |
 | Help employees find answers in internal policies | Employee AI Chatbots |
 | Let an AI agent complete multi-step tasks in your tools | Agentic AI & AI Agents |
 | Connect AI to documents or business systems | AI Consulting |
@@ -6547,6 +6548,176 @@ Your next step
 ### Discuss your blockchain data requirements.
 
 Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.
+
+---
+
+# Business Central Supplier Statement Reconciliation | MV.tech Solutions
+
+URL: https://mvtech.solutions/services/business-central-supplier-statement-reconciliation/
+Description: Automate supplier (vendor) statement reconciliation in Dynamics 365 Business Central: statement intake, vendor ledger matching and an exceptions list.
+Last modified: 2026-12-18
+
+Engineering services
+
+## Supplier statement reconciliation for Dynamics 365 Business Central
+
+Standard Business Central has no page that reads a supplier’s statement and matches it to the vendor ledger. MV.tech Solutions builds that step for your suppliers and your month-end: statements arrive as PDF, Excel or email, each line is matched to vendor ledger entries, and accounts payable gets a list of the differences to act on.
+
+- New York headquarters and Ahmedabad office
+- Overlap with your time zone
+- Senior specialists, direct access
+- Scope agreed in writing
+The starting point
+
+### Is statement matching still done by hand?
+
+- Accounts payable ticks supplier statements against a vendor report line by line every month.
+- Missing invoices and unapplied credits surface when a supplier chases payment or puts the account on hold.
+- You run several companies or currencies in Business Central, or your suppliers send layouts a packaged product does not read.
+- Your controller or auditor wants a record of which statements were reconciled and what was left open.
+What we deliver
+
+### What we deliver for the suppliers you choose
+
+01
+
+#### Statement intake
+
+Read the statements your suppliers send as PDF, Excel or CSV, from a shared mailbox or a folder, into one layout: document number, date, amount, currency and closing balance. A statement that fails its checks goes to a person, not into the match.
+
+02
+
+#### Matching against the vendor ledger
+
+Read vendor ledger entries from Business Central with read-only permissions and match in passes: exact document number and amount first, then a cleaned-up reference, then amount and date as a suggestion for someone to accept.
+
+03
+
+#### An exceptions list with reasons
+
+Label every unmatched line as a timing difference, missing in Business Central, missing on the statement or an amount difference, with the supplier, document and value. Deliver it in Excel, Power BI or your data warehouse.
+
+04
+
+#### A month-end record and control check
+
+Keep a dated record of each statement reconciled, the closing balance on both sides and the open items carried forward. Compare the vendor ledger total with the payables account in the general ledger.
+
+- Dynamics 365 Business Central
+- Business Central APIs
+- Python
+- SQL
+- Excel
+- Power BI
+- PDF and email intake
+- Exact-decimal arithmetic
+Business applications
+
+### Work we can scope with your team
+
+- The monthly statement run. Reconcile the statements that arrive around month-end and hand accounts payable a list of what to chase.
+- Before a payment run. Check your largest suppliers’ statements against open entries so missing invoices and unapplied credits surface before money moves.
+- Year-end and audit support. Keep evidence that creditor balances were agreed to supplier statements, with each difference explained.
+- Several companies in one view. Bring the results from each Business Central company into one report or warehouse table.
+Engagement scope
+
+### What determines the scope and price
+
+We estimate after seeing a sample of real statements, the number of suppliers and companies, the currencies involved and where the results should appear. The number of statement layouts is the largest driver, because each layout needs its own reading rules and tests. If an extension from AppSource already reads your suppliers’ formats and you want to work inside Business Central, that is usually the cheaper route, and we will say so.
+
+Working together
+
+### How we start the engagement
+
+- 01 — Reconcile one month by hand, together — Take ten to twenty suppliers and one closed month. We reconcile them with your accounts payable lead on a worksheet, so the matching rules and the awkward cases are written down.
+- 02 — Automate intake and matching for those suppliers — Build the statement readers and the matching passes, connect to Business Central with read-only permissions and produce the exceptions list.
+- 03 — Run both for one close, then widen — Compare the automated result with the manual one at month-end. When every difference is explained, add suppliers, companies and currencies in batches.
+From our founder’s engineering work
+
+- Moving reporting into a cloud warehouse
+- Reconciling ledger and dashboard totals
+- Building read-only data connectors
+Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Business Central finance reconciliation · all work examples.
+
+Before we begin
+
+### Questions buyers ask
+
+Not answered here? Ask us directly or read the full FAQ.
+
+Microsoft documentation for the features named on this page: Vendor - Balance to Date report, Vendor - Detail Trial Balance report, Payment Reconciliation Journal, Payables Agent overview, Business Central REST APIs, purchaseInvoice API resource, Service-to-service authentication.
+
+**Does Business Central have built-in supplier statement reconciliation?**
+No. Standard Business Central gives you vendor reports to compare a statement against, such as Vendor - Balance to Date and Vendor - Detail Trial Balance, but no page that reads a supplier’s statement and matches it line by line. The Payment Reconciliation Journal matches bank transactions, and Microsoft describes its Payables Agent as processing vendor invoices and credit notes. Statement matching needs a worksheet, an extension, an outside service or a custom build.
+
+**Is this supplier statement reconciliation software or a service?**
+A service that leaves you with working software: readers for your suppliers’ statement layouts, matching rules, an exceptions report and documentation, running in your own environment. You are not buying a packaged product from us. If a packaged product fits your suppliers and your process, choose that.
+
+**When is an AppSource extension the better choice?**
+When your suppliers send statements in formats the extension already reads, you work in one or two companies and your team wants to stay inside Business Central. Ask how it treats part payments, credit notes and foreign currency, and try it on a month of your own statements. A custom build earns its cost when the formats, companies, currencies or reporting needs fall outside what the products handle.
+
+**How do you read data from Business Central?**
+Through its APIs, with an application identity that has been given read permissions only. Vendors and posted purchase invoices, including the vendor’s own invoice number, are in the standard API. Vendor ledger entries are read through a custom API page or a published web service. We do not post or change anything in Business Central.
+
+**Can you read PDF supplier statements?**
+Usually. A statement produced by an accounting system as a text PDF reads reliably once a layout is set up for that supplier. Scanned or photographed statements need optical character recognition and more review. Each layout is tested against real statements, and a statement whose lines do not add up to its closing balance goes to a person.
+
+**Is supplier, vendor and creditor statement reconciliation the same thing?**
+Yes. Business Central calls the party a vendor, and many finance teams say supplier or creditor. The reconciliation is the same: the supplier’s list of what you owe, compared with your accounts payable ledger for that supplier.
+
+**Do you provide a supplier statement reconciliation template?**
+Our guide describes a worksheet layout you can build in Excel, with the columns, statuses and sign-off fields, and many teams should start there. We do not offer it as a download. This service begins where the worksheet stops keeping up.
+
+**What do you need to quote the work?**
+A month of statements from ten or so representative suppliers, the number of Business Central companies and currencies, how statements reach you today and where you want the exceptions to appear. Samples with the names and amounts changed are fine.
+
+Related services
+
+### Other ways we can help.
+
+#### Reporting Automation
+
+Automation of recurring finance and operations reports, from source extraction and validation to Power BI or governed Excel output.
+
+#### Workflow Automation Consulting
+
+Reduce the manual work between your business systems.
+
+#### Power BI Consulting
+
+Develop Power BI reports that give business teams a consistent view of performance.
+
+Related guides
+
+### Resources for planning this work.
+
+Step by step
+
+### How to reconcile a supplier statement in Business Central
+
+Which vendor report to run, a worksheet layout, matching rules and the automation options compared.
+
+Read the guide
+Founder experience
+
+### Business Central data that reconciles to the ledger
+
+An integration our founder developed that keeps amounts as exact decimals and reconciles its snapshots to the source ledger.
+
+Read the case study
+Reporting migration
+
+### Moving a spreadsheet process into a data warehouse
+
+How to map spreadsheet rules and prove the automated figures match the manual ones before switching.
+
+Read the guide
+Your next step
+
+### Discuss your statement reconciliation
+
+Bring a month of statements from a few suppliers and tell us how many companies and currencies you run in Business Central.
 
 ---
 
@@ -8394,7 +8565,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/reporting-automation/
 Description: Hire MV.tech Solutions to automate recurring reports from spreadsheets, databases or APIs and reconcile the results in Power BI or your preferred reporting tool.
-Last modified: 2026-12-01
+Last modified: 2026-12-18
 
 Engineering services
 
@@ -8500,6 +8671,10 @@ Related services
 
 ### Other ways we can help.
 
+#### Business Central Supplier Statement Reconciliation
+
+Automated supplier (vendor) statement reconciliation for Dynamics 365 Business Central: statement intake, matching to the vendor ledger, an exceptions list and a month-end record.
+
 #### Workflow Automation Consulting
 
 Reduce the manual work between your business systems.
@@ -8507,10 +8682,6 @@ Reduce the manual work between your business systems.
 #### Power BI Consulting
 
 Develop Power BI reports that give business teams a consistent view of performance.
-
-#### Business Intelligence & Dashboards
-
-Give business teams a consistent view of performance.
 
 Related guides
 
@@ -9952,7 +10123,7 @@ Tell us what you have today and what you need to trust at the end. On a 30-minut
 
 URL: https://mvtech.solutions/work/business-central-finance-reconciliation/
 Description: A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
-Last modified: 2026-12-01
+Last modified: 2026-12-18
 
 Case study · Finance data integration
 
@@ -9960,7 +10131,7 @@ Case study · Finance data integration
 
 A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
 
-Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · Updated December 18, 2026 · 3 min read
 
 - Type of work
   ERP connector, snapshots and reconciliation
@@ -10005,7 +10176,7 @@ The reconciliation compared the same account and period in three places: the ent
 
 ### What would this look like for your team?
 
-Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. Reporting automation and data engineering describe how we scope it.
+Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. For vendors, the next step is often supplier statement reconciliation. Reporting automation and data engineering describe how we scope it.
 
 ### Frequently asked questions
 

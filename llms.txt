@@ -45,6 +45,7 @@ This is a factual index of the company's public website. The linked pages contai
 - [Customer Portal Development](https://mvtech.solutions/services/customer-portal-development/) — Customer and partner portals with account permissions, order or request tracking and integrations to existing business systems.
 - [Employee AI Chatbot Development](https://mvtech.solutions/services/employee-ai-chatbots/) — Internal employee chatbots that answer questions from approved documents with citations, access controls and evaluation.
 - [Reporting Automation](https://mvtech.solutions/services/reporting-automation/) — Automation of recurring finance and operations reports, from source extraction and validation to Power BI or governed Excel output.
+- [Business Central Supplier Statement Reconciliation](https://mvtech.solutions/services/business-central-supplier-statement-reconciliation/) — Automated supplier (vendor) statement reconciliation for Dynamics 365 Business Central: statement intake, matching to the vendor ledger, an exceptions list and a month-end record.
 
 ## Engineering capacity and hiring
 

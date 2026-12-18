@@ -88,7 +88,7 @@
   <li><strong>Payments.</strong> Match on amount and date to the payment entry, then check which invoices the payment was applied to in Business Central.</li>
 </ol>
 <p>Every line that survives the four passes gets one of the worksheet statuses: timing difference, missing in Business Central, missing on the statement, or amount differs. Be wary of anything that forces every line to match. The unmatched lines are what the reconciliation exists to find.</p>
-<p>We build the fourth option as a scoped project. It is part of our <a href="/services/reporting-automation/">reporting automation service</a>, and the <a href="/work/business-central-finance-reconciliation/">Business Central reconciliation case study</a> shows how our founder kept ledger amounts exact and traceable in an earlier integration.</p>
+<p>We build the fourth option as a scoped project. Our <a href="/services/business-central-supplier-statement-reconciliation/">supplier statement reconciliation service for Business Central</a> describes what is delivered and what decides the price. It sits alongside our <a href="/services/reporting-automation/">reporting automation service</a>, and the <a href="/work/business-central-finance-reconciliation/">Business Central reconciliation case study</a> shows how our founder kept ledger amounts exact and traceable in an earlier integration.</p>
 
 <h2 id="warehouse-reconciliation">Why does Business Central data drift from warehouse reports?</h2>
 <p>It drifts because the warehouse copy is transformed on the way in, and every transformation is a chance to disagree with the ledger. The ledger itself is rarely wrong; the extract, the data types, the date logic and the timing of the load are where the differences enter.</p>

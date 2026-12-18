@@ -236,7 +236,7 @@ ${page.region ? regionSection(page, site, allPages) : ''}${remote ? `  <section 
   </section>
   <section class="band band-light">
     <div class="container split">
-      <div><p class="eyebrow">Before we begin</p><h2>${h(page.questionsHeading ?? `Questions about ${midSentence(page.name)}.`)}</h2><p class="body-copy">Not answered here? <a href="/contact/">Ask us directly</a> or read the <a href="/faq/">full FAQ</a>.</p></div>
+      <div><p class="eyebrow">Before we begin</p><h2>${h(page.questionsHeading ?? `Questions about ${midSentence(page.name)}.`)}</h2><p class="body-copy">Not answered here? <a href="/contact/">Ask us directly</a> or read the <a href="/faq/">full FAQ</a>.</p>${page.sources?.length ? `<p class="body-copy">${h(page.sourcesLabel ?? 'Microsoft documentation for the features named on this page')}: ${page.sources.map((item) => `<a href="${h(item.url)}">${h(item.title)}</a>`).join(', ')}.</p>` : ''}</div>
       ${faqList(page.questions)}
     </div>
   </section>

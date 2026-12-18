@@ -115,7 +115,7 @@
     "modified": "2026-12-18"
   },
   "/insights/reconciling-dynamics-365-business-central-with-your-data-warehouse/": {
-    "hash": "d51b13582dba8b9d",
+    "hash": "160e8fcb175eee8f",
     "published": "2026-10-12",
     "modified": "2026-12-18"
   },
@@ -205,7 +205,7 @@
     "modified": "2026-11-23"
   },
   "/services/": {
-    "hash": "b873b70395966dc9",
+    "hash": "d63d347a9c5f858d",
     "published": "2026-06-02",
     "modified": "2026-12-18"
   },
@@ -232,6 +232,11 @@
   "/services/blockchain-data-analytics/": {
     "hash": "f67a456ab25a3bb8",
     "published": "2026-09-12",
+    "modified": "2026-12-18"
+  },
+  "/services/business-central-supplier-statement-reconciliation/": {
+    "hash": "16b9d2a93615bfd1",
+    "published": "2026-12-18",
     "modified": "2026-12-18"
   },
   "/services/business-intelligence/": {
@@ -290,9 +295,9 @@
     "modified": "2026-12-18"
   },
   "/services/reporting-automation/": {
-    "hash": "46722d8fb7ae5667",
+    "hash": "aa1df49f70a5e7fd",
     "published": "2026-11-23",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/services/snowflake-consulting/": {
     "hash": "72a86d55b908302d",
@@ -345,9 +350,9 @@
     "modified": "2026-12-01"
   },
   "/work/business-central-finance-reconciliation/": {
-    "hash": "1e2414b2169a3100",
+    "hash": "4b9efaffdee84429",
     "published": "2026-12-01",
-    "modified": "2026-12-01"
+    "modified": "2026-12-18"
   },
   "/work/multi-chain-ledger-bigquery/": {
     "hash": "d50600b33672b391",
