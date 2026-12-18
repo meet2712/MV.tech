@@ -1,0 +1,135 @@
+<!--meta
+{
+  "name": "Xero MCP servers",
+  "title": "Xero MCP server: the official options and when to build your own",
+  "description": "Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.",
+  "kicker": "AI engineering",
+  "ogTitle": "Xero MCP servers, and when to build your own",
+  "ogKicker": "Hosted vs open source · Organizations · Read-only use · Limits",
+  "published": "2026-12-18",
+  "keywords": [
+    "Xero MCP server",
+    "Xero MCP",
+    "Xero Remote MCP server",
+    "Xero MCP connector",
+    "Xero MCP multiple organizations",
+    "Xero MCP read-only",
+    "Xero MCP Gemini",
+    "Xero AI assistant",
+    "Model Context Protocol accounting data"
+  ],
+  "pageTitle": "Xero MCP Server Options and When to Build Your Own | MV.tech Solutions",
+  "relatedArticleRoutes": [
+    "/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/",
+    "/insights/letting-ai-assistants-query-your-data-warehouse-safely/",
+    "/insights/what-is-agentic-ai-and-when-does-a-business-need-an-ai-agent/"
+  ]
+}
+-->
+<div class="in-brief">
+  <p class="eyebrow">In brief</p>
+  <ul>
+    <li>Xero publishes two MCP servers: a hosted Remote MCP server at <code>https://api.xero.com/mcp/v1</code> and an open-source server you run yourself. Both can change Xero data as well as read it. A separate read-only Xero connector is listed in Claude’s directory for people who only want answers.</li>
+    <li>The hosted server signs each user in through OAuth 2.0, runs every call against one organization, and is included on Xero’s paid developer plans. You make it read-only by approving only the <code>.read</code> scopes.</li>
+    <li>Build your own server when you need something scopes cannot give you: no write tools at all, a fixed rule for who reads which organization, your own audit record, or totals worked out by the server.</li>
+  </ul>
+</div>
+
+<p>People look for a Xero MCP server because they want an AI assistant to answer from their books: what is overdue, what was spent with a supplier, what the trial balance says. Xero now publishes its own servers, so the first question is which of them to use and whether either is enough. This guide sets out what Xero’s documentation said in December 2026, and where a custom server still earns its cost. If the term is new, start with <a href="/insights/what-is-an-mcp-server-and-when-should-a-business-build-one/">what an MCP server is</a>.</p>
+
+<h2 id="official-servers">Is there an official Xero MCP server?</h2>
+<p>Yes, two. Xero runs a hosted server, the <a href="https://developer.xero.com/documentation/guides/remote-mcp/overview/">Developer Remote MCP Server</a>, at <code>https://api.xero.com/mcp/v1</code>. It also publishes an <a href="https://github.com/XeroAPI/xero-mcp-server">open-source Xero MCP server</a> that you run yourself. Both give an AI assistant tools that read Xero data and tools that change it.</p>
+<p>A third thing has a similar name. <a href="https://claude.com/marketplace/plugins/xero">Claude’s directory lists a Xero connector</a>, made by Xero, which the listing describes as read-only. It suits a person who uses Claude and wants answers from their own Xero data. Xero’s <a href="https://developer.xero.com/faq/remote-mcp">Remote MCP FAQ</a> says the developer server, by contrast, is “for those building custom agents and apps”. The rest of this guide is about the two developer servers.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Xero’s two MCP servers compared with a custom server, December 2026</caption><thead><tr><th scope="col">Question</th><th scope="col">Hosted Remote MCP</th><th scope="col">Open-source server</th><th scope="col">Your own server</th></tr></thead><tbody>
+<tr><th scope="row">Where it runs</th><td>Xero’s infrastructure. Nothing to install</td><td>Your machine, started with npx. Needs Node.js 18 or later</td><td>Your own cloud</td></tr>
+<tr><th scope="row">Sign-in</th><td>OAuth 2.0 with PKCE, or client credentials for an app that serves one organization</td><td>A client ID and secret for one organization, or a bearer token you supply</td><td>Your design. A token per person is the pattern to copy</td></tr>
+<tr><th scope="row">Organizations</th><td>A user can authorize several. Each call runs against one</td><td>One with a client ID and secret. Bearer-token mode is meant for several accounts</td><td>Your rule, checked on every call</td></tr>
+<tr><th scope="row">Tools</th><td>39 tools for invoices, contacts, bank transactions, payments, journals and reports. 21 of them change data</td><td>51 commands, including payroll</td><td>Only the tools you define</td></tr>
+<tr><th scope="row">Confirmation before a change</th><td>None from the server</td><td>Not described</td><td>Your design</td></tr>
+<tr><th scope="row">Cost</th><td>Included on paid developer plans. The free plan gets the demo company only</td><td>MIT licensed. Xero’s API plans and limits still apply</td><td>Build and hosting</td></tr>
+<tr><th scope="row">Record of use</th><td>API calls in the Developer Portal. Not tool calls or prompts</td><td>Whatever your client keeps</td><td>Your design</td></tr>
+</tbody></table></div>
+
+<h2 id="hosted-vs-open-source">What is the difference between Xero’s hosted and open-source MCP servers?</h2>
+<p>Where the server runs and how it signs in. The hosted server runs on Xero’s infrastructure. The assistant connects to the URL, the user signs in through Xero’s OAuth 2.0 flow with PKCE, picks the organizations to share and approves the scopes. The open-source server is a Node.js program that the client starts on your own machine, using credentials you put in its configuration.</p>
+<p>The tool sets differ as well. The hosted server lists 39 tools across invoices, contacts, bank transactions, payments, manual journals, reports and settings. The open-source README lists 51 commands and adds payroll: employees, leave and timesheets.</p>
+<p>One change matters if you follow the open-source README. Its first sign-in mode is a custom connection, and <a href="https://developer.xero.com/documentation/guides/oauth2/custom-connections/">Xero stopped creating new custom connections on December 1, 2026</a>. Existing ones keep working until September 2027. They can use the local server and cannot use the hosted one. For one organization, <a href="https://developer.xero.com/faq/custom-integration">Xero now points to a Single Organisation App</a> that uses client credentials and needs a paid plan, and its migration steps replace the old client ID and secret with the new app’s.</p>
+
+<h2 id="clients">Which AI assistants can connect to Xero through MCP?</h2>
+<p>Any client that supports remote MCP servers and can start an OAuth sign-in. Xero says it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. The open-source README shows the configuration for Claude Desktop.</p>
+<p>For other assistants, this is what each vendor’s own documentation said in December 2026 about adding a remote MCP server.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Remote MCP server support by assistant, from each vendor’s documentation, December 2026</caption><thead><tr><th scope="col">Assistant</th><th scope="col">What its documentation says</th></tr></thead><tbody>
+<tr><th scope="row">Claude, Cowork and Claude Desktop</th><td><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Custom connectors</a> take a remote MCP server by URL on every plan, with one connector on the free plan. You can enter your own OAuth client ID, with or without a secret, and the redirect address to register is fixed</td></tr>
+<tr><th scope="row">Claude Code</th><td><a href="https://code.claude.com/docs/en/mcp.md">Remote HTTP servers</a> with OAuth, a client ID with no secret for a public client, and a fixed callback port to match a registered redirect address</td></tr>
+<tr><th scope="row">ChatGPT</th><td><a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt">Custom MCP server connections</a> for Business, Enterprise and Edu workspaces on the web, with OAuth sign-in</td></tr>
+<tr><th scope="row">Gemini CLI</th><td><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md">OAuth 2.0 for remote MCP servers</a>, with the sign-in returning to an address on your own machine</td></tr>
+<tr><th scope="row">Gemini Enterprise</th><td>A <a href="https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server">custom MCP server connector</a> over Streamable HTTP only. Its setup asks for an OAuth client ID and client secret, with PKCE as an option</td></tr>
+</tbody></table></div>
+<p>None of these pages mentions Xero, and we have not tested every pairing. They show that the client can add a server by URL and sign in with OAuth, which is what Xero’s server asks of a client. Check two details before relying on one. The redirect address the client requires has to be registered on your Xero app. And where a client insists on a client secret, as Gemini Enterprise’s setup does, you are outside the PKCE app Xero recommends: Xero says an app with a secret works technically and advises against it. Try the pairing in the demo company first.</p>
+<p>Where an assistant cannot use Xero’s server directly, or the rules below matter more than convenience, a custom server is the other route. Our founder built one for Gemini Enterprise, described in the <a href="/work/accounting-connector-for-ai-assistant/">read-only Xero connector case study</a>.</p>
+
+<h2 id="multiple-organizations">Can one connection cover several Xero organizations?</h2>
+<p>Yes on the hosted server, and this is where care is needed. A user can authorize several organizations for the same app, each through its own consent step. Every tool call then runs against one organization. The agent is expected to list the connected organizations and be told which one to use.</p>
+<p>Xero’s documentation says this shifts work to your agent, which has to track the organization it is acting on and make that clear to the user before it writes anything. With client credentials there is one organization per app, so the question does not arise.</p>
+<p>The risk is the ordinary one for a connector that serves more than one company: the organization becomes something said in a conversation. If an accountant has ten clients connected, “show overdue invoices” has ten possible answers. A custom server can refuse to guess. It fixes which organizations each person may read and checks every call against that list, which is the <a href="/work/accounting-connector-for-ai-assistant/">ownership check in our case study</a>.</p>
+
+<h2 id="read-only">Can a Xero MCP server be made read-only?</h2>
+<p>Yes, with scopes. There is no read-only switch, but the hosted server only lets the agent call tools the app has approved scopes for, and Xero publishes the scope each tool needs. Reading tools need the <code>.read</code> scopes, such as <code>accounting.invoices.read</code> and <code>accounting.reports.trialbalance.read</code>. Tools that change data need the broader ones, such as <code>accounting.invoices</code>.</p>
+<p>Approve only the <code>.read</code> scopes and the agent has 18 tools that list and report, and none that create, update, authorize or void. The open-source server takes its scopes from the <code>XERO_SCOPES</code> setting or from the token you pass it, so the same approach applies there.</p>
+<p>Two cautions. Scopes are a setting on the app, not a property of the server. The write tools still exist, and a later change to the app’s scopes, once a user approves it, brings them back. And if you do allow writes, the server will not ask the user to confirm. Xero tells developers to build a confirmation step into the agent, above all before it authorizes or voids an invoice.</p>
+
+<h2 id="logging">What does Xero log, and what do you have to log yourself?</h2>
+<p>Xero logs every API call the agent makes, in the Developer Portal under the app. It does not log the tool calls or the prompts behind them. If finance or audit needs to know who asked what and why, your client or agent has to keep that record.</p>
+<p>Access can be removed from either side. The person who authorized it can disconnect the app on the Connected Apps page in Xero, and the developer can manage connections in the Developer Portal.</p>
+
+<h2 id="limits-and-plans">What are the rate limits and plan requirements?</h2>
+<p>The hosted server uses the ordinary Xero API limits and is included on paid plans. These are the figures on Xero’s <a href="https://developer.xero.com/documentation/guides/oauth2/limits/">API limits</a> and <a href="https://developer.xero.com/pricing">pricing</a> pages in December 2026.</p>
+<div class="table-wrap" tabindex="0"><table class="data-table"><caption>Xero limits and plan rules that apply to MCP use, December 2026</caption><thead><tr><th scope="col">Rule</th><th scope="col">What Xero states</th></tr></thead><tbody>
+<tr><th scope="row">Calls in progress at once</th><td>5 for each organization</td></tr>
+<tr><th scope="row">Calls a minute</th><td>60 for each organization, and 10,000 across all organizations for one app</td></tr>
+<tr><th scope="row">Calls a day</th><td>1,000 for each organization on the free plan and 5,000 on paid plans. Remote MCP calls and direct API calls count toward the same total</td></tr>
+<tr><th scope="row">Remote MCP with a real organization</th><td>Core plan and above. The free Starter plan can use the demo company only</td></tr>
+<tr><th scope="row">Data returned</th><td>Counts toward the plan’s monthly data allowance, the same as API calls</td></tr>
+<tr><th scope="row">Certification</th><td>Required for apps on the Plus, Advanced and Enterprise plans, whether or not they use MCP</td></tr>
+<tr><th scope="row">Uncertified apps</th><td>An organization can connect five. A Single Organisation App counts as one</td></tr>
+</tbody></table></div>
+<p>An agent spends calls faster than a person expects, because one question can take several tool calls. When a limit is reached, Xero answers with HTTP 429 and a Retry-After header that says how long to wait.</p>
+
+<h2 id="build-your-own">When should you build your own Xero MCP server?</h2>
+<p>Start with Xero’s. It is maintained by the team that builds the API and it runs on Xero’s infrastructure. Build your own when you need one of these and cannot get it from scopes and agent instructions.</p>
+<ul>
+  <li><strong>No write tools at all.</strong> A server that defines only reading tools has no write access to grant by mistake.</li>
+  <li><strong>A fixed rule for who reads which organization.</strong> The server decides from the caller’s identity and refuses the rest.</li>
+  <li><strong>Your own audit record.</strong> Each question, tool call and answer is stored where finance and audit can read it.</li>
+  <li><strong>Totals worked out by the server.</strong> A model that adds up four hundred invoice lines will sometimes be wrong. A tool can return the total, the period and the number of records, so the assistant quotes a figure and does not calculate one.</li>
+  <li><strong>Xero alongside other systems.</strong> When a question needs Xero and a warehouse, CRM or ERP together, one server over reconciled data is more dependable than an agent joining several connectors. Our guide to <a href="/insights/letting-ai-assistants-query-your-data-warehouse-safely/">letting AI assistants query a data warehouse safely</a> covers that design.</li>
+  <li><strong>Hosting in your own cloud.</strong> The layer between the assistant and the books runs in an account you control.</li>
+</ul>
+<p>A custom server is production software, with sign-in, token refresh, tests and someone to maintain it. Weigh that against a plan fee and an afternoon of setup.</p>
+
+<h2 id="checklist">What should a finance team check before connecting an assistant to Xero?</h2>
+<ol>
+  <li><strong>Start in the demo company.</strong> It works on every plan, and Xero suggests naming it in the agent’s instructions during development.</li>
+  <li><strong>Create the app with PKCE.</strong> There is no client secret to leak into a prompt or a configuration file.</li>
+  <li><strong>Approve the smallest set of scopes.</strong> Begin with <code>.read</code> scopes and add a write scope only for a task that needs it.</li>
+  <li><strong>Decide who may connect which organization.</strong> Each one is a separate consent, so agree the list before people start.</li>
+  <li><strong>Put two rules in the agent’s instructions.</strong> Name the organization it is working in, and confirm with the user before anything is written.</li>
+  <li><strong>Choose where your own record lives.</strong> Xero keeps the API calls. The questions and answers are yours to keep.</li>
+  <li><strong>Know how to disconnect.</strong> Find the Connected Apps page in Xero before you need it.</li>
+  <li><strong>Watch the daily call limit.</strong> Remote MCP calls and direct API calls from the same app count toward one total for each organization.</li>
+  <li><strong>Check the first answers against Xero.</strong> Compare a total the assistant gives with the same report in Xero for the same dates.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+  <details><summary><span>What is the Xero MCP server URL?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The hosted Remote MCP server is at https://api.xero.com/mcp/v1. Add it to your MCP client as a remote server and sign in when Xero prompts you. A quick test is to ask the agent to call get_connected_tenants, which should return your organization.</p></div></details>
+  <details><summary><span>Does Xero’s MCP server work with ChatGPT or Gemini?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Xero says its hosted server works with any client that supports remote MCP servers and OAuth, and it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. OpenAI documents custom MCP server connections for ChatGPT Business, Enterprise and Edu workspaces, and Google documents them for Gemini CLI and Gemini Enterprise. Neither vendor’s page mentions Xero, so test the pairing in the demo company before relying on it.</p></div></details>
+  <details><summary><span>Is there a Xero connector for Claude?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes. Claude’s directory lists a connector made by Xero, and the listing says Claude connects with read-only access. It is separate from Xero’s developer Remote MCP server, which is for people building their own agents and apps and includes tools that change data.</p></div></details>
+  <details><summary><span>Is the Xero MCP server free?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The open-source server is MIT licensed and free to run. The hosted Remote MCP server is included on Xero’s paid developer plans, from Core upward. On the free Starter plan it works with the demo company only.</p></div></details>
+  <details><summary><span>Can the Xero MCP server create or approve invoices?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Yes, if the app has the write scope. The hosted server has tools to create, update, authorize and void invoices, and it does not ask the user to confirm first. Leave the accounting.invoices scope out if you want reading only.</p></div></details>
+  <details><summary><span>Can I still use a custom connection with the Xero MCP server?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>Only an existing one, and only with the open-source server. Xero stopped creating custom connections on December 1, 2026. Existing ones run until September 2027 and cannot use the hosted server. A new setup for one organization uses a Single Organisation App.</p></div></details>
+  <details><summary><span>Does the Xero MCP server include payroll?</span><i data-lucide="chevron-down" aria-hidden="true"></i></summary><div class="faq-answer"><p>The open-source server lists payroll tools for employees, leave and timesheets, and its README says payroll queries need a New Zealand or UK organization. The hosted server’s tool list in December 2026 has no payroll tools.</p></div></details>
+</div>
+
+<h2>Plan a Xero or accounting connector with MV.tech Solutions</h2>
+<p>Our <a href="/services/mcp-and-ai-connectors/">MCP server development service</a> covers tool design, sign-in, ownership checks, logging and deployment. The <a href="/work/accounting-connector-for-ai-assistant/">Xero connector case study</a> shows the pattern. Tell us which assistant your team uses, how many Xero organizations are involved and what people need to ask, and <a href="/contact/#book-call">book a scoping call</a>.</p>

@@ -1445,6 +1445,13 @@ Insights
 
 Written by the people who do the work. Plain answers to the questions teams ask before they hire a remote data, software or AI team.
 
+AI engineering
+
+### Xero MCP server: the official options and when to build your own
+
+Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
+
+Dec 18, 2026 · 11 min read
 Hiring models
 
 ### Contractor, employer of record or staff augmentation: how a US company adds engineers in India
@@ -2852,7 +2859,7 @@ In passes, strictest first, with anything doubtful left for a person. Whichever 
 - Payments. Match on amount and date to the payment entry, then check which invoices the payment was applied to in Business Central.
 Every line that survives the four passes gets one of the worksheet statuses: timing difference, missing in Business Central, missing on the statement, or amount differs. Be wary of anything that forces every line to match. The unmatched lines are what the reconciliation exists to find.
 
-We build the fourth option as a scoped project. It is part of our reporting automation service, and the Business Central reconciliation case study shows how our founder kept ledger amounts exact and traceable in an earlier integration.
+We build the fourth option as a scoped project. Our supplier statement reconciliation service for Business Central describes what is delivered and what decides the price. It sits alongside our reporting automation service, and the Business Central reconciliation case study shows how our founder kept ledger amounts exact and traceable in an earlier integration.
 
 ### Why does Business Central data drift from warehouse reports?
 
@@ -3601,7 +3608,7 @@ The server describes these capabilities in a machine-readable way. The model dec
 
 Build one when an assistant needs access to a system that has no ready-made connector, when several AI clients need the same access, or when permissions and logging have to be enforced in one place. Four situations make the case.
 
-- Your systems have no ready-made connector. Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation.
+- Your systems have no ready-made connector. Internal databases, custom applications, older business systems and in-house APIs rarely come with an MCP integration. Building one is how they join the conversation. Where a vendor does publish a server, compare it with your rules before building: our guide to Xero’s MCP servers works through one example.
 - Several AI clients need the same access. If your support assistant, your internal chat tool and a coding agent all need to read the same records, one server with consistent rules beats three bespoke integrations.
 - Governance has to live in one place. An MCP server is where you enforce who may do what, log every call and shape which data leaves the system. That is far more reliable than instructions inside prompts.
 - You want the assistant to act, not just answer. Creating tickets, updating records, triggering workflows: actions need typed inputs, validation and often human approval, which is exactly what a tool interface provides.
@@ -3682,6 +3689,196 @@ Buyer question
 How to evaluate a data consultancy for an offshore team, and where MV.tech Solutions fits for data engineering, analytics, BI and AI delivery from India.
 
 3 min read
+AI engineering
+
+### What Is Agentic AI, and When Does a Business Need an AI Agent?
+
+Agentic AI in plain language: how an AI agent differs from a chatbot or an automation, when one is worth building, what keeps it safe and a first project.
+
+7 min read
+About the author
+
+### Meet Vaghasia
+
+Meet Vaghasia is the founder of MV.tech Solutions. His work includes building data pipelines, moving reports into cloud warehouses and connecting AI assistants to business systems. He holds the Google Cloud Professional Data Engineer certification and IBM Mastery Awards in big data engineering and artificial intelligence analysis.
+
+About MV.tech SolutionsSelected engineering workServices
+Your next step
+
+### Want help applying this?
+
+Book a 30-minute call with the engineers who would do the work. We can talk through your situation and suggest a practical next step, whether or not that involves MV.tech Solutions.
+
+---
+
+# Xero MCP Server Options and When to Build Your Own | MV.tech Solutions
+
+URL: https://mvtech.solutions/insights/xero-mcp-server-options-and-when-to-build-your-own/
+Description: Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
+Last modified: 2026-12-18
+
+AI engineering
+
+## Xero MCP server: the official options and when to build your own
+
+Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
+
+By Meet Vaghasia, Founder & Lead Engineer · Published December 18, 2026 · 11 min read
+
+In brief
+
+- Xero publishes two MCP servers: a hosted Remote MCP server at https://api.xero.com/mcp/v1 and an open-source server you run yourself. Both can change Xero data as well as read it. A separate read-only Xero connector is listed in Claude’s directory for people who only want answers.
+- The hosted server signs each user in through OAuth 2.0, runs every call against one organization, and is included on Xero’s paid developer plans. You make it read-only by approving only the .read scopes.
+- Build your own server when you need something scopes cannot give you: no write tools at all, a fixed rule for who reads which organization, your own audit record, or totals worked out by the server.
+People look for a Xero MCP server because they want an AI assistant to answer from their books: what is overdue, what was spent with a supplier, what the trial balance says. Xero now publishes its own servers, so the first question is which of them to use and whether either is enough. This guide sets out what Xero’s documentation said in December 2026, and where a custom server still earns its cost. If the term is new, start with what an MCP server is.
+
+### Is there an official Xero MCP server?
+
+Yes, two. Xero runs a hosted server, the Developer Remote MCP Server, at https://api.xero.com/mcp/v1. It also publishes an open-source Xero MCP server that you run yourself. Both give an AI assistant tools that read Xero data and tools that change it.
+
+A third thing has a similar name. Claude’s directory lists a Xero connector, made by Xero, which the listing describes as read-only. It suits a person who uses Claude and wants answers from their own Xero data. Xero’s Remote MCP FAQ says the developer server, by contrast, is “for those building custom agents and apps”. The rest of this guide is about the two developer servers.
+
+Xero’s two MCP servers compared with a custom server, December 2026
+| Question | Hosted Remote MCP | Open-source server | Your own server |
+| Where it runs | Xero’s infrastructure. Nothing to install | Your machine, started with npx. Needs Node.js 18 or later | Your own cloud |
+| Sign-in | OAuth 2.0 with PKCE, or client credentials for an app that serves one organization | A client ID and secret for one organization, or a bearer token you supply | Your design. A token per person is the pattern to copy |
+| Organizations | A user can authorize several. Each call runs against one | One with a client ID and secret. Bearer-token mode is meant for several accounts | Your rule, checked on every call |
+| Tools | 39 tools for invoices, contacts, bank transactions, payments, journals and reports. 21 of them change data | 51 commands, including payroll | Only the tools you define |
+| Confirmation before a change | None from the server | Not described | Your design |
+| Cost | Included on paid developer plans. The free plan gets the demo company only | MIT licensed. Xero’s API plans and limits still apply | Build and hosting |
+| Record of use | API calls in the Developer Portal. Not tool calls or prompts | Whatever your client keeps | Your design |
+
+### What is the difference between Xero’s hosted and open-source MCP servers?
+
+Where the server runs and how it signs in. The hosted server runs on Xero’s infrastructure. The assistant connects to the URL, the user signs in through Xero’s OAuth 2.0 flow with PKCE, picks the organizations to share and approves the scopes. The open-source server is a Node.js program that the client starts on your own machine, using credentials you put in its configuration.
+
+The tool sets differ as well. The hosted server lists 39 tools across invoices, contacts, bank transactions, payments, manual journals, reports and settings. The open-source README lists 51 commands and adds payroll: employees, leave and timesheets.
+
+One change matters if you follow the open-source README. Its first sign-in mode is a custom connection, and Xero stopped creating new custom connections on December 1, 2026. Existing ones keep working until September 2027. They can use the local server and cannot use the hosted one. For one organization, Xero now points to a Single Organisation App that uses client credentials and needs a paid plan, and its migration steps replace the old client ID and secret with the new app’s.
+
+### Which AI assistants can connect to Xero through MCP?
+
+Any client that supports remote MCP servers and can start an OAuth sign-in. Xero says it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. The open-source README shows the configuration for Claude Desktop.
+
+For other assistants, this is what each vendor’s own documentation said in December 2026 about adding a remote MCP server.
+
+Remote MCP server support by assistant, from each vendor’s documentation, December 2026
+| Assistant | What its documentation says |
+| Claude, Cowork and Claude Desktop | Custom connectors take a remote MCP server by URL on every plan, with one connector on the free plan. You can enter your own OAuth client ID, with or without a secret, and the redirect address to register is fixed |
+| Claude Code | Remote HTTP servers with OAuth, a client ID with no secret for a public client, and a fixed callback port to match a registered redirect address |
+| ChatGPT | Custom MCP server connections for Business, Enterprise and Edu workspaces on the web, with OAuth sign-in |
+| Gemini CLI | OAuth 2.0 for remote MCP servers, with the sign-in returning to an address on your own machine |
+| Gemini Enterprise | A custom MCP server connector over Streamable HTTP only. Its setup asks for an OAuth client ID and client secret, with PKCE as an option |
+None of these pages mentions Xero, and we have not tested every pairing. They show that the client can add a server by URL and sign in with OAuth, which is what Xero’s server asks of a client. Check two details before relying on one. The redirect address the client requires has to be registered on your Xero app. And where a client insists on a client secret, as Gemini Enterprise’s setup does, you are outside the PKCE app Xero recommends: Xero says an app with a secret works technically and advises against it. Try the pairing in the demo company first.
+
+Where an assistant cannot use Xero’s server directly, or the rules below matter more than convenience, a custom server is the other route. Our founder built one for Gemini Enterprise, described in the read-only Xero connector case study.
+
+### Can one connection cover several Xero organizations?
+
+Yes on the hosted server, and this is where care is needed. A user can authorize several organizations for the same app, each through its own consent step. Every tool call then runs against one organization. The agent is expected to list the connected organizations and be told which one to use.
+
+Xero’s documentation says this shifts work to your agent, which has to track the organization it is acting on and make that clear to the user before it writes anything. With client credentials there is one organization per app, so the question does not arise.
+
+The risk is the ordinary one for a connector that serves more than one company: the organization becomes something said in a conversation. If an accountant has ten clients connected, “show overdue invoices” has ten possible answers. A custom server can refuse to guess. It fixes which organizations each person may read and checks every call against that list, which is the ownership check in our case study.
+
+### Can a Xero MCP server be made read-only?
+
+Yes, with scopes. There is no read-only switch, but the hosted server only lets the agent call tools the app has approved scopes for, and Xero publishes the scope each tool needs. Reading tools need the .read scopes, such as accounting.invoices.read and accounting.reports.trialbalance.read. Tools that change data need the broader ones, such as accounting.invoices.
+
+Approve only the .read scopes and the agent has 18 tools that list and report, and none that create, update, authorize or void. The open-source server takes its scopes from the XERO_SCOPES setting or from the token you pass it, so the same approach applies there.
+
+Two cautions. Scopes are a setting on the app, not a property of the server. The write tools still exist, and a later change to the app’s scopes, once a user approves it, brings them back. And if you do allow writes, the server will not ask the user to confirm. Xero tells developers to build a confirmation step into the agent, above all before it authorizes or voids an invoice.
+
+### What does Xero log, and what do you have to log yourself?
+
+Xero logs every API call the agent makes, in the Developer Portal under the app. It does not log the tool calls or the prompts behind them. If finance or audit needs to know who asked what and why, your client or agent has to keep that record.
+
+Access can be removed from either side. The person who authorized it can disconnect the app on the Connected Apps page in Xero, and the developer can manage connections in the Developer Portal.
+
+### What are the rate limits and plan requirements?
+
+The hosted server uses the ordinary Xero API limits and is included on paid plans. These are the figures on Xero’s API limits and pricing pages in December 2026.
+
+Xero limits and plan rules that apply to MCP use, December 2026
+| Rule | What Xero states |
+| Calls in progress at once | 5 for each organization |
+| Calls a minute | 60 for each organization, and 10,000 across all organizations for one app |
+| Calls a day | 1,000 for each organization on the free plan and 5,000 on paid plans. Remote MCP calls and direct API calls count toward the same total |
+| Remote MCP with a real organization | Core plan and above. The free Starter plan can use the demo company only |
+| Data returned | Counts toward the plan’s monthly data allowance, the same as API calls |
+| Certification | Required for apps on the Plus, Advanced and Enterprise plans, whether or not they use MCP |
+| Uncertified apps | An organization can connect five. A Single Organisation App counts as one |
+An agent spends calls faster than a person expects, because one question can take several tool calls. When a limit is reached, Xero answers with HTTP 429 and a Retry-After header that says how long to wait.
+
+### When should you build your own Xero MCP server?
+
+Start with Xero’s. It is maintained by the team that builds the API and it runs on Xero’s infrastructure. Build your own when you need one of these and cannot get it from scopes and agent instructions.
+
+- No write tools at all. A server that defines only reading tools has no write access to grant by mistake.
+- A fixed rule for who reads which organization. The server decides from the caller’s identity and refuses the rest.
+- Your own audit record. Each question, tool call and answer is stored where finance and audit can read it.
+- Totals worked out by the server. A model that adds up four hundred invoice lines will sometimes be wrong. A tool can return the total, the period and the number of records, so the assistant quotes a figure and does not calculate one.
+- Xero alongside other systems. When a question needs Xero and a warehouse, CRM or ERP together, one server over reconciled data is more dependable than an agent joining several connectors. Our guide to letting AI assistants query a data warehouse safely covers that design.
+- Hosting in your own cloud. The layer between the assistant and the books runs in an account you control.
+A custom server is production software, with sign-in, token refresh, tests and someone to maintain it. Weigh that against a plan fee and an afternoon of setup.
+
+### What should a finance team check before connecting an assistant to Xero?
+
+- Start in the demo company. It works on every plan, and Xero suggests naming it in the agent’s instructions during development.
+- Create the app with PKCE. There is no client secret to leak into a prompt or a configuration file.
+- Approve the smallest set of scopes. Begin with .read scopes and add a write scope only for a task that needs it.
+- Decide who may connect which organization. Each one is a separate consent, so agree the list before people start.
+- Put two rules in the agent’s instructions. Name the organization it is working in, and confirm with the user before anything is written.
+- Choose where your own record lives. Xero keeps the API calls. The questions and answers are yours to keep.
+- Know how to disconnect. Find the Connected Apps page in Xero before you need it.
+- Watch the daily call limit. Remote MCP calls and direct API calls from the same app count toward one total for each organization.
+- Check the first answers against Xero. Compare a total the assistant gives with the same report in Xero for the same dates.
+
+### Frequently asked questions
+
+**What is the Xero MCP server URL?**
+The hosted Remote MCP server is at https://api.xero.com/mcp/v1. Add it to your MCP client as a remote server and sign in when Xero prompts you. A quick test is to ask the agent to call get_connected_tenants, which should return your organization.
+
+**Does Xero’s MCP server work with ChatGPT or Gemini?**
+Xero says its hosted server works with any client that supports remote MCP servers and OAuth, and it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. OpenAI documents custom MCP server connections for ChatGPT Business, Enterprise and Edu workspaces, and Google documents them for Gemini CLI and Gemini Enterprise. Neither vendor’s page mentions Xero, so test the pairing in the demo company before relying on it.
+
+**Is there a Xero connector for Claude?**
+Yes. Claude’s directory lists a connector made by Xero, and the listing says Claude connects with read-only access. It is separate from Xero’s developer Remote MCP server, which is for people building their own agents and apps and includes tools that change data.
+
+**Is the Xero MCP server free?**
+The open-source server is MIT licensed and free to run. The hosted Remote MCP server is included on Xero’s paid developer plans, from Core upward. On the free Starter plan it works with the demo company only.
+
+**Can the Xero MCP server create or approve invoices?**
+Yes, if the app has the write scope. The hosted server has tools to create, update, authorize and void invoices, and it does not ask the user to confirm first. Leave the accounting.invoices scope out if you want reading only.
+
+**Can I still use a custom connection with the Xero MCP server?**
+Only an existing one, and only with the open-source server. Xero stopped creating custom connections on December 1, 2026. Existing ones run until September 2027 and cannot use the hosted server. A new setup for one organization uses a Single Organisation App.
+
+**Does the Xero MCP server include payroll?**
+The open-source server lists payroll tools for employees, leave and timesheets, and its README says payroll queries need a New Zealand or UK organization. The hosted server’s tool list in December 2026 has no payroll tools.
+
+### Plan a Xero or accounting connector with MV.tech Solutions
+
+Our MCP server development service covers tool design, sign-in, ownership checks, logging and deployment. The Xero connector case study shows the pattern. Tell us which assistant your team uses, how many Xero organizations are involved and what people need to ask, and book a scoping call.
+
+Related guides
+
+### Keep planning the engagement.
+
+AI engineering
+
+### What Is an MCP Server, and When Should a Business Build One?
+
+The Model Context Protocol for business readers: what an MCP server exposes, when building one makes sense, the security decisions and a first project.
+
+7 min read
+AI engineering
+
+### How Do You Let an AI Assistant Query Your Data Warehouse Safely?
+
+A step-by-step pattern for giving Claude, GPT or Gemini read-only access to a warehouse: scoped identity, checked SQL, row limits, redaction and provenance.
+
+8 min read
 AI engineering
 
 ### What Is Agentic AI, and When Does a Business Need an AI Agent?
@@ -5655,7 +5852,7 @@ Data Engineering Warehouse Migration Snowflake Consulting BigQuery Consulting Bl
 
 Give finance, operations and management teams consistent reporting. We define KPIs, build semantic models and develop dashboards in Power BI, Tableau, Data Studio (formerly Looker Studio) and Streamlit.
 
-BI & Dashboard Development Power BI Consulting Reporting Automation
+BI & Dashboard Development Power BI Consulting Reporting Automation Statement Reconciliation
 
 #### Web, Application & Software Development
 
@@ -5695,6 +5892,7 @@ Find a service by the work you need done
 | Launch a SaaS product or MVP | Application Development |
 | Build a customer or partner portal | Customer Portal Development |
 | Automate a recurring finance or operations report | Reporting Automation |
+| Reconcile supplier statements in Business Central | Business Central Supplier Statement Reconciliation |
 | Help employees find answers in internal policies | Employee AI Chatbots |
 | Let an AI agent complete multi-step tasks in your tools | Agentic AI & AI Agents |
 | Connect AI to documents or business systems | AI Consulting |
@@ -6547,6 +6745,176 @@ Your next step
 ### Discuss your blockchain data requirements.
 
 Tell us about the work, your current systems and the people who will use the result. We’ll discuss the requirements, delivery options and what an engagement would include.
+
+---
+
+# Business Central Supplier Statement Reconciliation | MV.tech Solutions
+
+URL: https://mvtech.solutions/services/business-central-supplier-statement-reconciliation/
+Description: Automate supplier (vendor) statement reconciliation in Dynamics 365 Business Central: statement intake, vendor ledger matching and an exceptions list.
+Last modified: 2026-12-18
+
+Engineering services
+
+## Supplier statement reconciliation for Dynamics 365 Business Central
+
+Standard Business Central has no page that reads a supplier’s statement and matches it to the vendor ledger. MV.tech Solutions builds that step for your suppliers and your month-end: statements arrive as PDF, Excel or email, each line is matched to vendor ledger entries, and accounts payable gets a list of the differences to act on.
+
+- New York headquarters and Ahmedabad office
+- Overlap with your time zone
+- Senior specialists, direct access
+- Scope agreed in writing
+The starting point
+
+### Is statement matching still done by hand?
+
+- Accounts payable ticks supplier statements against a vendor report line by line every month.
+- Missing invoices and unapplied credits surface when a supplier chases payment or puts the account on hold.
+- You run several companies or currencies in Business Central, or your suppliers send layouts a packaged product does not read.
+- Your controller or auditor wants a record of which statements were reconciled and what was left open.
+What we deliver
+
+### What we deliver for the suppliers you choose
+
+01
+
+#### Statement intake
+
+Read the statements your suppliers send as PDF, Excel or CSV, from a shared mailbox or a folder, into one layout: document number, date, amount, currency and closing balance. A statement that fails its checks goes to a person, not into the match.
+
+02
+
+#### Matching against the vendor ledger
+
+Read vendor ledger entries from Business Central with read-only permissions and match in passes: exact document number and amount first, then a cleaned-up reference, then amount and date as a suggestion for someone to accept.
+
+03
+
+#### An exceptions list with reasons
+
+Label every unmatched line as a timing difference, missing in Business Central, missing on the statement or an amount difference, with the supplier, document and value. Deliver it in Excel, Power BI or your data warehouse.
+
+04
+
+#### A month-end record and control check
+
+Keep a dated record of each statement reconciled, the closing balance on both sides and the open items carried forward. Compare the vendor ledger total with the payables account in the general ledger.
+
+- Dynamics 365 Business Central
+- Business Central APIs
+- Python
+- SQL
+- Excel
+- Power BI
+- PDF and email intake
+- Exact-decimal arithmetic
+Business applications
+
+### Work we can scope with your team
+
+- The monthly statement run. Reconcile the statements that arrive around month-end and hand accounts payable a list of what to chase.
+- Before a payment run. Check your largest suppliers’ statements against open entries so missing invoices and unapplied credits surface before money moves.
+- Year-end and audit support. Keep evidence that creditor balances were agreed to supplier statements, with each difference explained.
+- Several companies in one view. Bring the results from each Business Central company into one report or warehouse table.
+Engagement scope
+
+### What determines the scope and price
+
+We estimate after seeing a sample of real statements, the number of suppliers and companies, the currencies involved and where the results should appear. The number of statement layouts is the largest driver, because each layout needs its own reading rules and tests. If an extension from AppSource already reads your suppliers’ formats and you want to work inside Business Central, that is usually the cheaper route, and we will say so.
+
+Working together
+
+### How we start the engagement
+
+- 01 — Reconcile one month by hand, together — Take ten to twenty suppliers and one closed month. We reconcile them with your accounts payable lead on a worksheet, so the matching rules and the awkward cases are written down.
+- 02 — Automate intake and matching for those suppliers — Build the statement readers and the matching passes, connect to Business Central with read-only permissions and produce the exceptions list.
+- 03 — Run both for one close, then widen — Compare the automated result with the manual one at month-end. When every difference is explained, add suppliers, companies and currencies in batches.
+From our founder’s engineering work
+
+- Moving reporting into a cloud warehouse
+- Reconciling ledger and dashboard totals
+- Building read-only data connectors
+Explore our expertiseTime zones, team and engagement costsOutsourcing by region
+Related case studies: Business Central finance reconciliation · all work examples.
+
+Before we begin
+
+### Questions buyers ask
+
+Not answered here? Ask us directly or read the full FAQ.
+
+Microsoft documentation for the features named on this page: Vendor - Balance to Date report, Vendor - Detail Trial Balance report, Payment Reconciliation Journal, Payables Agent overview, Business Central REST APIs, purchaseInvoice API resource, Service-to-service authentication.
+
+**Does Business Central have built-in supplier statement reconciliation?**
+No. Standard Business Central gives you vendor reports to compare a statement against, such as Vendor - Balance to Date and Vendor - Detail Trial Balance, but no page that reads a supplier’s statement and matches it line by line. The Payment Reconciliation Journal matches bank transactions, and Microsoft describes its Payables Agent as processing vendor invoices and credit notes. Statement matching needs a worksheet, an extension, an outside service or a custom build.
+
+**Is this supplier statement reconciliation software or a service?**
+A service that leaves you with working software: readers for your suppliers’ statement layouts, matching rules, an exceptions report and documentation, running in your own environment. You are not buying a packaged product from us. If a packaged product fits your suppliers and your process, choose that.
+
+**When is an AppSource extension the better choice?**
+When your suppliers send statements in formats the extension already reads, you work in one or two companies and your team wants to stay inside Business Central. Ask how it treats part payments, credit notes and foreign currency, and try it on a month of your own statements. A custom build earns its cost when the formats, companies, currencies or reporting needs fall outside what the products handle.
+
+**How do you read data from Business Central?**
+Through its APIs, with an application identity that has been given read permissions only. Vendors and posted purchase invoices, including the vendor’s own invoice number, are in the standard API. Vendor ledger entries are read through a custom API page or a published web service. We do not post or change anything in Business Central.
+
+**Can you read PDF supplier statements?**
+Usually. A statement produced by an accounting system as a text PDF reads reliably once a layout is set up for that supplier. Scanned or photographed statements need optical character recognition and more review. Each layout is tested against real statements, and a statement whose lines do not add up to its closing balance goes to a person.
+
+**Is supplier, vendor and creditor statement reconciliation the same thing?**
+Yes. Business Central calls the party a vendor, and many finance teams say supplier or creditor. The reconciliation is the same: the supplier’s list of what you owe, compared with your accounts payable ledger for that supplier.
+
+**Do you provide a supplier statement reconciliation template?**
+Our guide describes a worksheet layout you can build in Excel, with the columns, statuses and sign-off fields, and many teams should start there. We do not offer it as a download. This service begins where the worksheet stops keeping up.
+
+**What do you need to quote the work?**
+A month of statements from ten or so representative suppliers, the number of Business Central companies and currencies, how statements reach you today and where you want the exceptions to appear. Samples with the names and amounts changed are fine.
+
+Related services
+
+### Other ways we can help.
+
+#### Reporting Automation
+
+Automation of recurring finance and operations reports, from source extraction and validation to Power BI or governed Excel output.
+
+#### Workflow Automation Consulting
+
+Reduce the manual work between your business systems.
+
+#### Power BI Consulting
+
+Develop Power BI reports that give business teams a consistent view of performance.
+
+Related guides
+
+### Resources for planning this work.
+
+Step by step
+
+### How to reconcile a supplier statement in Business Central
+
+Which vendor report to run, a worksheet layout, matching rules and the automation options compared.
+
+Read the guide
+Founder experience
+
+### Business Central data that reconciles to the ledger
+
+An integration our founder developed that keeps amounts as exact decimals and reconciles its snapshots to the source ledger.
+
+Read the case study
+Reporting migration
+
+### Moving a spreadsheet process into a data warehouse
+
+How to map spreadsheet rules and prove the automated figures match the manual ones before switching.
+
+Read the guide
+Your next step
+
+### Discuss your statement reconciliation
+
+Bring a month of statements from a few suppliers and tell us how many companies and currencies you run in Business Central.
 
 ---
 
@@ -7852,7 +8220,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/mcp-and-ai-connectors/
 Description: Connect AI assistants to databases, business APIs and internal tools with custom MCP servers and connectors, including permissions, testing and deployment.
-Last modified: 2026-12-01
+Last modified: 2026-12-18
 
 MV.tech Solutions services
 
@@ -7997,13 +8365,13 @@ MCP explained
 What an MCP server exposes, when building one makes sense, and the security decisions involved.
 
 MCP guide
-AI approach
+Worked example
 
-### RAG or fine-tuning for an internal knowledge assistant?
+### Xero MCP servers, and when to build your own
 
-When each approach fits, with permissions, evaluation and cost in plain language.
+Xero’s hosted and open-source servers compared, and the rules that still justify a custom connector.
 
-Approach comparison
+Xero MCP guide
 AI data access
 
 ### Letting AI assistants query your data warehouse safely
@@ -8394,7 +8762,7 @@ Tell us about the work, your current systems and the people who will use the res
 
 URL: https://mvtech.solutions/services/reporting-automation/
 Description: Hire MV.tech Solutions to automate recurring reports from spreadsheets, databases or APIs and reconcile the results in Power BI or your preferred reporting tool.
-Last modified: 2026-12-01
+Last modified: 2026-12-18
 
 Engineering services
 
@@ -8500,6 +8868,10 @@ Related services
 
 ### Other ways we can help.
 
+#### Business Central Supplier Statement Reconciliation
+
+Automated supplier (vendor) statement reconciliation for Dynamics 365 Business Central: statement intake, matching to the vendor ledger, an exceptions list and a month-end record.
+
 #### Workflow Automation Consulting
 
 Reduce the manual work between your business systems.
@@ -8507,10 +8879,6 @@ Reduce the manual work between your business systems.
 #### Power BI Consulting
 
 Develop Power BI reports that give business teams a consistent view of performance.
-
-#### Business Intelligence & Dashboards
-
-Give business teams a consistent view of performance.
 
 Related guides
 
@@ -9564,7 +9932,7 @@ Connections to Xero use OAuth 2.0 with short-lived access tokens and refresh tok
 
 ### Is there an official Xero MCP server, and when would you build your own?
 
-Yes. Xero publishes two. Its hosted Remote MCP server signs each user in through Xero’s OAuth 2.0 flow with PKCE and works with any MCP-compatible client (Xero’s Remote MCP FAQ). Its open-source Xero MCP server runs on your own machine. Both include tools that change Xero data as well as read it. Start with those, and build your own only when you have a rule they do not let you keep.
+Yes. Xero publishes two. Its hosted Remote MCP server signs each user in through Xero’s OAuth 2.0 flow with PKCE and works with any MCP-compatible client (Xero’s Remote MCP FAQ). Its open-source Xero MCP server runs on your own machine. Both include tools that change Xero data as well as read it. Start with those, and build your own only when you have a rule they do not let you keep. Our guide to Xero’s MCP servers compares the two in detail, with limits and plans.
 
 - Read-only with nothing to switch off. With Xero’s server you limit an agent by granting only the scopes for the tools it should call. Xero’s FAQ also says its tools do not ask the user to confirm before changing data. A custom server can define no write tools at all, so there is no write access to grant by mistake.
 - Several organizations. On Xero’s hosted server a user can authorize several organizations, each tool call runs against one of them, and you tell the agent which one. A custom server can decide the organization from who is asking and refuse the rest, which is the ownership check described above.
@@ -9581,7 +9949,7 @@ The pattern is the same for other accounting and ERP systems that have an API: r
 Yes. Xero runs a hosted Remote MCP server that uses its OAuth 2.0 sign-in with PKCE, and it publishes an open-source MCP server you can run yourself. Apps on a free Xero developer plan can use the hosted server with the demo organization only; a real organization needs a paid plan. Both offer tools that read and write Xero data. A custom server is worth building when you need read-only tools only, a fixed rule for which organization each person may read, your own audit log, or hosting in your own cloud.
 
 **Can one Xero MCP connection cover several organizations?**
-Yes. On Xero’s hosted server one user can authorize several organizations, and each tool call runs against a single organization that you name to the agent. With the open-source server, a custom connection is tied to one organization and the bearer-token mode supports several accounts. Whichever you use, have the server check that the person asking is allowed to read the organization named in the call.
+Yes. On Xero’s hosted server one user can authorize several organizations, and each tool call runs against a single organization that you name to the agent. With the open-source server, a client ID and secret cover one organization and the bearer-token mode supports several accounts. Whichever you use, have the server check that the person asking is allowed to read the organization named in the call.
 
 **Can an AI assistant change records in our accounting system?**
 Not through a read-only connector. The server decides which operations exist, and this one defines only reads. Letting an assistant write, for example to draft an invoice, is a separate decision that needs approval steps and its own tests.
@@ -9634,6 +10002,13 @@ A Dynamics 365 Business Central integration that keeps amounts as exact decimals
 
 Our founder’s earlier engineering work · Developed and validated
 
+AI engineering
+
+#### Xero MCP server: the official options and when to build your own
+
+Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
+
+11 min read
 AI engineering
 
 #### What Is an MCP Server, and When Should a Business Build One?
@@ -9952,7 +10327,7 @@ Tell us what you have today and what you need to trust at the end. On a 30-minut
 
 URL: https://mvtech.solutions/work/business-central-finance-reconciliation/
 Description: A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
-Last modified: 2026-12-01
+Last modified: 2026-12-18
 
 Case study · Finance data integration
 
@@ -9960,7 +10335,7 @@ Case study · Finance data integration
 
 A Dynamics 365 Business Central integration with exact-decimal amounts and transaction and monthly snapshots, each reconciled to the ledger before use.
 
-Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · 3 min read
+Engineering work by Meet Vaghasia, Founder & Lead Engineer, in an earlier role · Published December 1, 2026 · Updated December 18, 2026 · 3 min read
 
 - Type of work
   ERP connector, snapshots and reconciliation
@@ -10005,7 +10380,7 @@ The reconciliation compared the same account and period in three places: the ent
 
 ### What would this look like for your team?
 
-Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. Reporting automation and data engineering describe how we scope it.
+Start with one company and one closed month. We extract ledger entries and accounts, build the two snapshots and reconcile them to your trial balance. When that month agrees, we add the open periods, then subledgers such as vendors and customers. For vendors, the next step is often supplier statement reconciliation. Reporting automation and data engineering describe how we scope it.
 
 ### Frequently asked questions
 
