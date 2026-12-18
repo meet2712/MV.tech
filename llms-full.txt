@@ -1451,7 +1451,7 @@ AI engineering
 
 Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
 
-Dec 18, 2026 · 10 min read
+Dec 18, 2026 · 11 min read
 Hiring models
 
 ### Contractor, employer of record or staff augmentation: how a US company adds engineers in India
@@ -3723,11 +3723,11 @@ AI engineering
 
 Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
 
-By Meet Vaghasia, Founder & Lead Engineer · Published December 18, 2026 · 10 min read
+By Meet Vaghasia, Founder & Lead Engineer · Published December 18, 2026 · 11 min read
 
 In brief
 
-- Xero publishes two MCP servers: a hosted Remote MCP server at https://api.xero.com/mcp/v1 and an open-source server you run yourself. Both can change Xero data as well as read it.
+- Xero publishes two MCP servers: a hosted Remote MCP server at https://api.xero.com/mcp/v1 and an open-source server you run yourself. Both can change Xero data as well as read it. A separate read-only Xero connector is listed in Claude’s directory for people who only want answers.
 - The hosted server signs each user in through OAuth 2.0, runs every call against one organization, and is included on Xero’s paid developer plans. You make it read-only by approving only the .read scopes.
 - Build your own server when you need something scopes cannot give you: no write tools at all, a fixed rule for who reads which organization, your own audit record, or totals worked out by the server.
 People look for a Xero MCP server because they want an AI assistant to answer from their books: what is overdue, what was spent with a supplier, what the trial balance says. Xero now publishes its own servers, so the first question is which of them to use and whether either is enough. This guide sets out what Xero’s documentation said in December 2026, and where a custom server still earns its cost. If the term is new, start with what an MCP server is.
@@ -3736,7 +3736,7 @@ People look for a Xero MCP server because they want an AI assistant to answer fr
 
 Yes, two. Xero runs a hosted server, the Developer Remote MCP Server, at https://api.xero.com/mcp/v1. It also publishes an open-source Xero MCP server that you run yourself. Both give an AI assistant tools that read Xero data and tools that change it.
 
-Xero’s Remote MCP FAQ separates both from the Xero connector offered inside Claude. The developer server, it says, is “for those building custom agents and apps”.
+A third thing has a similar name. Claude’s directory lists a Xero connector, made by Xero, which the listing describes as read-only. It suits a person who uses Claude and wants answers from their own Xero data. Xero’s Remote MCP FAQ says the developer server, by contrast, is “for those building custom agents and apps”. The rest of this guide is about the two developer servers.
 
 Xero’s two MCP servers compared with a custom server, December 2026
 | Question | Hosted Remote MCP | Open-source server | Your own server |
@@ -3760,7 +3760,16 @@ One change matters if you follow the open-source README. Its first sign-in mode 
 
 Any client that supports remote MCP servers and can start an OAuth sign-in. Xero says it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. The open-source README shows the configuration for Claude Desktop.
 
-For any other assistant, check two things in its own documentation: that it accepts a remote MCP server by URL, and that it can either run OAuth 2.0 with PKCE or send a bearer token in an Authorization header. The redirect address you register in Xero depends on the client, so look it up there as well.
+For other assistants, this is what each vendor’s own documentation said in December 2026 about adding a remote MCP server.
+
+Remote MCP server support by assistant, from each vendor’s documentation, December 2026
+| Assistant | What its documentation says |
+| Claude, Cowork and Claude Desktop | Custom connectors take a remote MCP server by URL on every plan, with one connector on the free plan. You can enter your own OAuth client ID, with or without a secret, and the redirect address to register is fixed |
+| Claude Code | Remote HTTP servers with OAuth, a client ID with no secret for a public client, and a fixed callback port to match a registered redirect address |
+| ChatGPT | Custom MCP server connections for Business, Enterprise and Edu workspaces on the web, with OAuth sign-in |
+| Gemini CLI | OAuth 2.0 for remote MCP servers, with the sign-in returning to an address on your own machine |
+| Gemini Enterprise | A custom MCP server connector over Streamable HTTP only. Its setup asks for an OAuth client ID and client secret, with PKCE as an option |
+None of these pages mentions Xero, and we have not tested every pairing. They show that the client can add a server by URL and sign in with OAuth, which is what Xero’s server asks of a client. Check two details before relying on one. The redirect address the client requires has to be registered on your Xero app. And where a client insists on a client secret, as Gemini Enterprise’s setup does, you are outside the PKCE app Xero recommends: Xero says an app with a secret works technically and advises against it. Try the pairing in the demo company first.
 
 Where an assistant cannot use Xero’s server directly, or the rules below matter more than convenience, a custom server is the other route. Our founder built one for Gemini Enterprise, described in the read-only Xero connector case study.
 
@@ -3829,6 +3838,12 @@ A custom server is production software, with sign-in, token refresh, tests and s
 
 **What is the Xero MCP server URL?**
 The hosted Remote MCP server is at https://api.xero.com/mcp/v1. Add it to your MCP client as a remote server and sign in when Xero prompts you. A quick test is to ask the agent to call get_connected_tenants, which should return your organization.
+
+**Does Xero’s MCP server work with ChatGPT or Gemini?**
+Xero says its hosted server works with any client that supports remote MCP servers and OAuth, and it has documented setup for Claude Desktop, Claude Code, Cursor and VS Code. OpenAI documents custom MCP server connections for ChatGPT Business, Enterprise and Edu workspaces, and Google documents them for Gemini CLI and Gemini Enterprise. Neither vendor’s page mentions Xero, so test the pairing in the demo company before relying on it.
+
+**Is there a Xero connector for Claude?**
+Yes. Claude’s directory lists a connector made by Xero, and the listing says Claude connects with read-only access. It is separate from Xero’s developer Remote MCP server, which is for people building their own agents and apps and includes tools that change data.
 
 **Is the Xero MCP server free?**
 The open-source server is MIT licensed and free to run. The hosted Remote MCP server is included on Xero’s paid developer plans, from Core upward. On the free Starter plan it works with the demo company only.
@@ -9993,7 +10008,7 @@ AI engineering
 
 Xero’s hosted Remote MCP server and its open-source server compared: clients, sign-in, several organizations, read-only use, logging, limits and plans.
 
-10 min read
+11 min read
 AI engineering
 
 #### What Is an MCP Server, and When Should a Business Build One?
