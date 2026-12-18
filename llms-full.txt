@@ -11,7 +11,7 @@ LinkedIn: https://www.linkedin.com/company/mv-tech-solutions/
 Offices: New York headquarters: 248-15 88th Rd, Bellerose, NY 11426, United States (+1 (516) 909-1020); Ahmedabad office: 16 Trishala Residency, S G Highway, Behind RC Technical, Opp. High Court, Near Harivila, Chandlodiya, Ahmedabad, Gujarat 380061, India. Staff work from both offices; India GSTIN 24BZMPV4008F1ZA belongs to the India office. Serves clients in the USA and worldwide with agreed time-zone overlap. Details: https://mvtech.solutions/contact/#offices
 Privacy and legal: https://mvtech.solutions/privacy/ · https://mvtech.solutions/terms/ · https://mvtech.solutions/accessibility/
 Examples of the founder’s work: Moving reporting into a cloud warehouse; Reconciling ledger and dashboard totals; Building read-only data connectors.
-Last generated: 2026-12-01. Short summary and answer guidance: https://mvtech.solutions/llms.txt
+Last generated: 2026-12-18. Short summary and answer guidance: https://mvtech.solutions/llms.txt
 
 This file is generated from the public pages listed below, so it always matches what visitors see. Each section is one page: title, canonical URL, meta description, then the page text.
 
@@ -426,7 +426,7 @@ Procurement, security and legal questions are easiest to answer at the scoping s
 
 URL: https://mvtech.solutions/contact/
 Description: Discuss software, data, BI, AI or automation requirements with MV.tech Solutions. Book a consultation or send a brief for a project, a team or a hire.
-Last modified: 2026-11-27
+Last modified: 2026-12-18
 
 Contact
 
@@ -474,6 +474,8 @@ Tell us what you’re launching, which formats you need and who will review the 
 Tell us which campaign and sales systems you want to compare and how your team defines a converted lead.
 
 Send a short enquiry in your browser. We’ll reply by email.
+
+Ask MV.tech Solutions in ChatGPT about our services or what to include in a project brief.
 
 #### Write a more detailed email brief
 
