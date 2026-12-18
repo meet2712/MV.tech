@@ -11,9 +11,21 @@ const origin = site.origin;
 const headquarters = site.offices.filter((office) => office.isHeadquarters);
 assert.equal(headquarters.length, 1, 'Identify exactly one headquarters in the office list');
 assert.equal(headquarters[0].countryCode, 'US', 'The company headquarters is in the United States');
-// Retired routes are redirect stubs (content/site.json -> redirects): checked separately, never treated as pages.
+// Retired routes and the standalone app policy have separate checks below.
 const redirects = site.redirects ?? {};
-const files = (await publicPages()).filter((file) => !(routeFor(file) in redirects));
+const appPrivacyRoute = '/busbaaz/privacy/';
+const pages = await publicPages();
+const files = pages.filter((file) => {
+  const route = routeFor(file);
+  return route !== appPrivacyRoute && !(route in redirects);
+});
+
+const appPrivacyFile = pages.find((file) => routeFor(file) === appPrivacyRoute);
+assert(appPrivacyFile, 'Missing standalone BusBaaz privacy policy');
+const appPrivacyNodes = walk(parse(await readFile(appPrivacyFile, 'utf8')));
+assert.equal(attr(appPrivacyNodes.find((node) => node.tagName === 'html'), 'lang'), 'en-IN', `${appPrivacyFile}: expected Indian English`);
+const appPrivacyCanonical = appPrivacyNodes.find((node) => node.tagName === 'link' && attr(node, 'rel') === 'canonical');
+assert.equal(attr(appPrivacyCanonical, 'href'), origin + appPrivacyRoute, `${appPrivacyFile}: wrong canonical URL`);
 // Company-name facts every page and every machine-readable file must agree on (see content/site.json).
 const legal = legalLine(site);
 
